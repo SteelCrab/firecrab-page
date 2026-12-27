@@ -1,0 +1,29 @@
+/* 9: tabs of the same width. So the mark below them slides by whole tabs. With the keyboard it is there at once. */
+.segs { position: relative; display: inline-grid; grid-template-columns: repeat(3,1fr); }
+.segs:before { content: ''; position: absolute; inset: 0; grid-area: 1/1/2/2; border-radius: 8px; background: var(--pane); transition: translate .22s var(--io); }
+.segs:has(#volume:checked):before { translate: calc(100% + 4px); }
+.segs:has(#image:checked):before { translate: calc(200% + 8px); }
+.segs:has(:focus-visible):before { transition: none; }
+.segs label,.segs :checked+label { position: relative; text-align: center; font-weight: 500; background: none; }
+/* The round button can be seen while the scene runs, and when somebody has pressed it. Its two bars become a triangle. */
+#c9 .replay { transition: opacity .2s; }
+#c9 .replay:is([data-state=running],:focus) { opacity: 1; }
+#c9 :is([data-state=running],[data-state=paused]) { font-size: 0; }
+#c9 :is([data-state=running],[data-state=paused]):before { content: ''; position: absolute; inset: 11px; background: var(--ink); transition: clip-path .16s;
+  clip-path: polygon(0 0,36% 0,36% 100%,0 100%,0 0,64% 0,100% 0,100% 100%,64% 100%,64% 0); }
+#c9 [data-state=paused]:before { clip-path: polygon(8% 0,54% 25%,54% 75%,8% 100%,8% 0,54% 25%,100% 50%,100% 50%,54% 75%,54% 25%); }
+/* A long name stays in its box. */
+[data-scene=network] use:has(+.host-name) { transform: translateX(-3px); }
+[data-scene=network] :is(.host-name,.host-name+text) { transform: translateX(-6px); }
+/* The disk is a little higher in its place, so that its name has room. On its way between the two lines of the image it is not. */
+[data-scene=image] [rx="4"]:not([y="138"]) { transform-box: fill-box; transform-origin: center; transform: scaleY(1.25); }
+/* On a phone the grey point stands 7 px lower. The green one that comes over it did not. The words are larger there:
+   they stand in the middle of their boxes, and the disk is as high as its name. */
+@container (width < 520px) {
+  [data-scene=network] .b+circle+circle { transform: translateY(7px); }
+  [data-scene=image] use[href="#film-net"]+.b { transform: translateX(28px); }
+  [data-scene=image] use[href="#film-net"]+.b+.s { transform: translate(28px,4px); }
+  [data-scene=image] .image-name+.s { text-anchor: middle; transform: translateX(58px); }
+  [data-scene=image] [rx="4"]:not([y="138"]) { transform: scaleY(1.5); }
+  [data-scene=image] .tiny { transform: translateY(2.5px); }
+}

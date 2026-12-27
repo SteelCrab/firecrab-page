@@ -1,29 +1,42 @@
-// docs-site(Docusaurus)의 빌드 산출물을 랜딩(Vite)의 dist/ 위에 병합한다.
-// 두 사이트가 한 도메인을 공유하므로 dist/docs, dist/blog, dist/en 이 여기서 채워진다.
-import {cpSync, existsSync, readdirSync} from 'node:fs';
-import {join} from 'node:path';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-const docsBuild = 'docs-site/build';
-const dist = 'dist';
-
-if (!existsSync(join(dist, 'index.html'))) {
-  throw new Error(`${dist}/index.html 이 없습니다. 랜딩(vite build)을 먼저 실행하세요.`);
+export function merge(source = 'docs-site/build', dist = 'dist') {
+  const read = path => readFileSync(path, 'utf8');
+  if (!existsSync(join(dist, 'index.html'))) throw Error('Build the main pages first.');
+  if (!existsSync(source)) throw Error('Build the docs first.');
+  const roots = dir => ['', ...readdirSync(dir, {
+    withFileTypes: true
+  }).filter(entry => entry.isDirectory()).map(entry => entry.name)];
+  for (const dir of roots(dist)) {
+    const path = join(dir, 'index.html');
+    if (existsSync(join(dist, path)) && existsSync(join(source, path))) {
+      throw Error(`Docs would overwrite ${path}.`);
+    }
+  }
+  const scripts = new Set();
+  const map = join(dist, 'sitemap.xml');
+  let xml = read(map);
+  for (const dir of roots(source)) {
+    const sitemap = join(source, dir, 'sitemap.xml');
+    if (!existsSync(sitemap)) continue;
+    const entries = read(sitemap).match(/<url>.*?<\/url>/gs) ?? [];
+    xml = xml.replace('</urlset>', entries.join('') + '</urlset>');
+    // Docusaurus puts its color mode bootstrap inline. Allow just that script.
+    const page = read(join(source, dir, 'docs/index.html'));
+    for (const [, body] of page.matchAll(/<script>(.*?)<\/script>/gs)) {
+      scripts.add("'sha256-" + createHash('sha256').update(body).digest('base64') + "'");
+    }
+  }
+  cpSync(source, dist, {
+    recursive: true,
+    filter: path => path !== join(source, 'sitemap.xml')
+  });
+  writeFileSync(map, xml);
+  const headers = join(dist, '_headers');
+  writeFileSync(headers, read(headers).replace("script-src 'self'", "script-src 'self' " + [...scripts].join(' ')));
+  console.log('Merged documentation and sitemap.');
 }
-if (!existsSync(docsBuild)) {
-  throw new Error(`${docsBuild} 이 없습니다. 문서 빌드를 먼저 실행하세요.`);
-}
-
-// Docusaurus 사이트 루트(/)는 랜딩이 차지하므로 문서 쪽에는 홈페이지 라우트가 없어야 한다.
-// src/pages/index.tsx 가 추가되면 여기서 index.html 이 생기고 랜딩을 덮어쓰게 된다.
-if (existsSync(join(docsBuild, 'index.html'))) {
-  throw new Error(
-    `${docsBuild}/index.html 이 생성되었습니다. 랜딩 index.html 을 덮어쓰므로 ` +
-      'docs-site 에 / 라우트를 만드는 페이지가 없는지 확인하세요.',
-  );
-}
-
-for (const entry of readdirSync(docsBuild)) {
-  cpSync(join(docsBuild, entry), join(dist, entry), {recursive: true});
-}
-
-console.log(`merged ${docsBuild} -> ${dist}`);
+if (import.meta.url === pathToFileURL(process.argv[1]).href) merge();

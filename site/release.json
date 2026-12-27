@@ -1,0 +1,39 @@
+{
+  "version": "v0.5.0",
+  "assets": [
+    "firecrab-cli-aarch64-linux-gnu.tar.gz",
+    "firecrab-cli-aarch64-linux-musl.tar.gz",
+    "firecrab-cli-aarch64-macos.tar.gz",
+    "firecrab-cli-aarch64-windows.zip",
+    "firecrab-cli-x86_64-linux-gnu.tar.gz",
+    "firecrab-cli-x86_64-linux-musl.tar.gz",
+    "firecrab-cli-x86_64-windows.zip",
+    "firecrab-desktop-0.5.0-1.aarch64.rpm",
+    "firecrab-desktop-0.5.0-1.x86_64.rpm",
+    "firecrab-desktop-aarch64-macos.dmg",
+    "firecrab-desktop-x86_64-windows.msi",
+    "firecrab-desktop_0.5.0_amd64.deb",
+    "firecrab-desktop_0.5.0_arm64.deb",
+    "firecrab-host-aarch64-gnu.tar.gz",
+    "firecrab-host-aarch64-musl.tar.gz",
+    "firecrab-host-x86_64-gnu.tar.gz",
+    "firecrab-host-x86_64-musl.tar.gz",
+    "GPL-2.0-only.txt",
+    "install-cli.ps1",
+    "install-cli.sh",
+    "install.sh",
+    "LICENSE",
+    "release-license-inventory.json",
+    "SHA256SUMS",
+    "THIRD_PARTY_NOTICES.txt"
+  ],
+  "files": {
+    "mac": "firecrab-desktop-aarch64-macos.dmg",
+    "deb64": "firecrab-desktop_0.5.0_amd64.deb",
+    "debArm": "firecrab-desktop_0.5.0_arm64.deb",
+    "rpm64": "firecrab-desktop-0.5.0-1.x86_64.rpm",
+    "rpmArm": "firecrab-desktop-0.5.0-1.aarch64.rpm",
+    "windows": "firecrab-desktop-x86_64-windows.msi",
+    "install": "install.sh"
+  }
+}

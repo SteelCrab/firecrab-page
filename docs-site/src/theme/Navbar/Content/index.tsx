@@ -1,56 +1,27 @@
-// eject: 원본은 [햄버거·로고·왼쪽 항목 | 오른쪽 항목·색상 토글·검색] 의 Infima 막대다.
-// 랜딩 헤더와 같은 [로고·버전 | 링크 | 언어·Star·설치하기 · 햄버거] 배치로 바꾼다.
-// 클래스(fc-*)는 src/shared/site-header.css 가 꾸민다.
-import type {ReactNode} from 'react';
-import {ErrorCauseBoundary, useThemeConfig} from '@docusaurus/theme-common';
-import {splitNavbarItems, useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
-import NavbarItem, {type Props as NavbarItemConfig} from '@theme/NavbarItem';
-import {MenuButton, Wordmark} from '@site/src/components/SiteHeader';
+import {useColorMode} from '@docusaurus/theme-common';
+import {useNavbarMobileSidebar} from '@docusaurus/theme-common/internal';
+import {Languages, useSite} from '@site/src/components/SiteHeader';
+import {GithubIcon, MenuIcon} from '@site/src/components/SiteHeader/icons';
 
-function useNavbarItems() {
-  return useThemeConfig().navbar.items as NavbarItemConfig[];
-}
-
-function NavbarItems({items}: {items: NavbarItemConfig[]}): ReactNode {
-  return (
-    <>
-      {items.map((item, i) => (
-        <ErrorCauseBoundary
-          key={i}
-          onError={(error) =>
-            new Error(
-              `A theme navbar item failed to render.
-Please double-check the following navbar item (themeConfig.navbar.items) of your Docusaurus config:
-${JSON.stringify(item, null, 2)}`,
-              {cause: error},
-            )
-          }
-        >
-          <NavbarItem {...item} />
-        </ErrorCauseBoundary>
-      ))}
-    </>
-  );
-}
-
-export default function NavbarContent(): ReactNode {
-  const mobileSidebar = useNavbarMobileSidebar();
-  const [leftItems, rightItems] = splitNavbarItems(useNavbarItems());
-
-  return (
-    <div className="fc-nav-shell">
-      <Wordmark />
-
-      {/* 바깥 <nav class="navbar"> 가 이미 내비게이션 랜드마크라 여기는 div 로 둔다. */}
-      <div className="fc-desktop-nav">
-        <NavbarItems items={leftItems} />
-      </div>
-
-      <div className="fc-nav-actions">
-        <NavbarItems items={rightItems} />
-      </div>
-
-      {!mobileSidebar.disabled && <MenuButton />}
-    </div>
-  );
+export default function NavbarContent() {
+  const {nav, menu, theme, langs, home, locale, prefix} = useSite();
+  const {colorMode, setColorMode} = useColorMode();
+  const sidebar = useNavbarMobileSidebar();
+  return <div className="fc-header">
+    <a className="brand" href={home}><img alt="" src="/icons/firecrab-icon-64.png" width="28" height="28"/>Firecrab</a>
+    <a className="wide" href={home + '#install'}>{nav[0]}</a>
+    <a className="wide" href={prefix + '/docs'}>{nav[1]}</a>
+    <a className="wide" href={prefix + '/blog'}>{nav[2]}</a>
+    <a href="https://github.com/SteelCrab/firecrab" aria-label="GitHub"><GithubIcon size={20}/></a>
+    <button aria-label={theme} onClick={() => setColorMode(colorMode === 'dark' ? 'light' : 'dark')}>
+      <svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M5 5l1.4 1.4M17.6 17.6 19 19M2 12h2M20 12h2M5 19l1.4-1.4M17.6 6.4 19 5"/>
+      </svg>
+    </button>
+    <details onKeyDown={e => {if (e.key === 'Escape') e.currentTarget.open = false}}>
+      <summary aria-label={langs}>{locale === 'ko' ? 'English' : '한국어'}</summary>
+      <div className="choices"><Languages/></div>
+    </details>
+    <button className="mobile" aria-label={menu} aria-expanded={sidebar.shown} onClick={sidebar.toggle}><MenuIcon size={19}/></button>
+  </div>;
 }

@@ -1,0 +1,9 @@
+/install.sh https://github.com/SteelCrab/firecrab/releases/latest/download/install.sh 302
+/docs/intro /docs/ 301
+/en/docs/intro /en/docs/ 301
+/ja/docs/intro /ja/docs/ 301
+/zh-Hans/docs/intro /zh-Hans/docs/ 301
+/es/docs/intro /es/docs/ 301
+/id/docs/intro /id/docs/ 301
+/img/micronetwork-og.png /img/og.png 301
+/img/microstorage-og.png /img/og.png 301

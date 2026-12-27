@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Install",
+    "Docs",
+    "Blog"
+  ],
+  "theme": "Light, dark",
+  "skip": "Skip to content",
+  "h1": [
+    "A little Linux",
+    "inside your",
+    "computer"
+  ],
+  "lead": "Pick a Linux and it starts. Break it, delete it, make another. Your computer stays as it is.",
+  "get": "Download for macOS",
+  "other": "Other systems",
+  "film": "Watch the film (0:43)",
+  "free": "Free · Open source · Apache 2.0",
+  "tryit": "Try it",
+  "pick": "Pick a Linux",
+  "back": "Another Linux",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Memory",
+  "filmh": "Firecrab in 43 seconds",
+  "pause": "Pause",
+  "play": "Play",
+  "ch": [
+    [
+      "Just pick",
+      "Name, CPU and memory are set for you. Type a few letters and Firecrab finds the images that fit, with their icons.",
+      "Finding images"
+    ],
+    [
+      "A real Linux",
+      "A sandbox is a small computer with its own kernel. When one breaks, the others go on.",
+      "Inside a sandbox"
+    ],
+    [
+      "The same on Mac, Windows and Linux",
+      "One app, one set of commands, the same Linux. The apps for Windows and Linux are still a preview.",
+      "Install"
+    ],
+    [
+      "Linux apps in ordinary windows",
+      "Click an app in the sandbox and it opens as a window on your screen.",
+      "Linux apps"
+    ],
+    [
+      "Containers start with a click",
+      "Images from Docker Hub work as they are. Open them at a localhost address.",
+      "Containers"
+    ],
+    [
+      "AI works inside the sandbox",
+      "Give work to Codex or Claude. You decide what they may do. For the rest they ask first.",
+      "AI and its limits"
+    ],
+    [
+      "Your files stay outside",
+      "A sandbox cannot see your photos, documents or passwords. Delete it, and they are still there.",
+      "What is kept apart"
+    ],
+    [
+      "Window, terminal, browser",
+      "See the same sandboxes where it suits you. On a server over SSH, use the terminal screen.",
+      "Three screens"
+    ],
+    [
+      "See how it fits together",
+      "Moving pictures in the app show how networks and storage connect.",
+      "Three-tier tutorial"
+    ]
+  ],
+  "q": "database",
+  "found": "Images that fit",
+  "defaults": "Name db · CPU 2 · Memory 4 GB",
+  "make": "Create and start",
+  "app": "Programs",
+  "sys": "System",
+  "kernel": "Kernel",
+  "broken": "Broken",
+  "mine": "Your computer",
+  "again": "Made again",
+  "preview": "Preview",
+  "apps": "Linux apps",
+  "appn": [
+    "Text Editor",
+    "GIMP",
+    "Calculator",
+    "LibreOffice"
+  ],
+  "hello": "Hello from a Linux app.",
+  "ct": "Containers",
+  "shop": "The shop is open",
+  "open": "Open",
+  "ask": "I get logged out after 30 seconds. Fix it.",
+  "did": [
+    "Read the logs",
+    "Changed session.ts",
+    "48 tests passed"
+  ],
+  "ques": "Restart api?",
+  "yes": "Allow once",
+  "no": "Deny",
+  "agent": "The agent is in control",
+  "ok": "Still logged in after 30 seconds",
+  "files": [
+    "Photos",
+    "Documents",
+    "Passwords"
+  ],
+  "box": "Sandbox",
+  "faces": [
+    "Window",
+    "Terminal",
+    "Browser"
+  ],
+  "on": "on",
+  "off": "off",
+  "cap9": [
+    "Networks",
+    "Volumes",
+    "Images"
+  ],
+  "moreh": "And more",
+  "more": [
+    [
+      "Schedules",
+      "Start and stop at the time you set."
+    ],
+    [
+      "Networks",
+      "Join sandboxes or keep them apart. Open only the ports you need."
+    ],
+    [
+      "Volumes",
+      "Keep your data when you delete the sandbox."
+    ],
+    [
+      "Images",
+      "Turns images from Docker Hub into Linux disks."
+    ],
+    [
+      "How-to films",
+      "A short moving picture for every command."
+    ],
+    [
+      "18 languages",
+      "The app and this page, in the same language."
+    ]
+  ],
+  "inst": "Install",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 or later, macOS 15 or later",
+      "Download (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 or arm64, KVM · .deb, .rpm",
+      "Download the preview"
+    ],
+    [
+      "Windows",
+      "Intel or AMD, WSL2",
+      "Download the preview"
+    ]
+  ],
+  "cli": "Command and service only, on a server (Linux)",
+  "copy": "Copy",
+  "check": "The app checks your computer when it starts for the first time.",
+  "doch": "Documentation",
+  "docs": [
+    [
+      "First steps",
+      "From the install to your first terminal"
+    ],
+    [
+      "Commands",
+      "The commands you use most, with their films"
+    ],
+    [
+      "Inside a sandbox",
+      "Sandboxes, kernels, networks, storage"
+    ],
+    [
+      "Known limits",
+      "What does not work yet"
+    ],
+    [
+      "Contributing",
+      "Code and documents"
+    ]
+  ],
+  "foot": "Firecrab is open source under the Apache License 2.0.",
+  "langs": "Other languages",
+  "find": "Find more",
+  "download": "Download",
+  "linux": "Linux preview",
+  "windows": "Windows preview",
+  "copied": "Copied",
+  "copyError": "Select the command to copy it",
+  "againLabel": "Replay",
+  "menu": "Menu",
+  "alt": [
+    "A search for database lists PostgreSQL first.",
+    "The dev and web sandboxes keep running while test is rebuilt.",
+    "The same Ubuntu terminal runs on all three systems.",
+    "Text Editor and GIMP open in separate windows.",
+    "Starting web and db opens the shop at localhost:8080.",
+    "The agent fixes a login problem and asks to restart api.",
+    "The dev sandbox reaches for photos, documents and passwords and stops at the wall.",
+    "The same three sandboxes appear in the window, terminal and browser.",
+    "Two networks connect to this computer through Firecrab."
+  ],
+  "scene": {
+    "scene.image.copy": "Own disk",
+    "scene.image.disk": "Disk 2.1 GB",
+    "scene.network.internet": "Internet",
+    "scene.network.local": "This computer",
+    "scene.volume.deleted": "Deleted"
+  },
+  "sceneAlt": [
+    "A volume is a disk that lives outside the sandbox.",
+    "Firecrab downloads the image from the registry in layers."
+  ]
+}

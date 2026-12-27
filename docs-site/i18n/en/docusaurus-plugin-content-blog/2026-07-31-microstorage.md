@@ -3,12 +3,9 @@ slug: microstorage
 title: "New feature: MicroStorage"
 authors: [steelcrab]
 tags: [release, firecracker, guide, storage, microstorage]
-image: /img/microstorage-og.png
 # Same-day sort key (display uses UTC date only)
 date: 2026-07-31T04:00
 ---
-
-![MicroStorage](/img/microstorage-icon.png)
 
 FireCrab now includes **MicroStorage**. You can register a physical disk or mounted path on the host
 and choose where each VM is stored.

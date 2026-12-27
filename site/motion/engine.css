@@ -1,0 +1,10 @@
+/* Parts that are only seen on the way to the last picture. */
+.way { opacity: 0; pointer-events: none; }
+.pointer { position: absolute; left: -3px; top: -2.5px; z-index: 9; }
+.pointer,.pointer svg { transform-origin: 3px 2.5px; }
+.pointer path { fill: #fff; stroke: #26251e; stroke-width: 1.5; stroke-linejoin: round; }
+.pointer.agent path { fill: #ff5b48; stroke: #fff; }
+/* What a pointer presses has a layer of its own. In a zoomed picture it would come back up to a pixel wider or narrower. */
+.sel,.ag,.sw,.qu span,.fd,.slot.now { will-change: scale; }
+/* On a phone the whole picture is half as large. */
+@container (width < 520px) { .pointer { scale: 1.6; } }

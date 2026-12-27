@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Instalar",
+    "Guias",
+    "Blog"
+  ],
+  "theme": "Claro ou escuro",
+  "skip": "Ir para o conteúdo",
+  "h1": [
+    "Um pequeno",
+    "Linux no seu",
+    "computador"
+  ],
+  "lead": "Escolha um Linux e ele inicia. Se der problema, exclua e crie outro. Seu computador continua como estava.",
+  "get": "Baixar para macOS",
+  "other": "Outros sistemas",
+  "film": "Ver o vídeo de 43 s",
+  "free": "Grátis · Código aberto · Apache 2.0",
+  "tryit": "Experimente",
+  "pick": "Escolha um Linux",
+  "back": "Outro Linux",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Memória",
+  "filmh": "Firecrab em 43 segundos",
+  "pause": "Pausar",
+  "play": "Ver",
+  "ch": [
+    [
+      "É só escolher",
+      "O Firecrab define o nome, a CPU e a memória. Digite algumas letras para ver as imagens que combinam com a busca e seus ícones.",
+      "Buscar imagens"
+    ],
+    [
+      "Linux de verdade",
+      "Um sandbox é um pequeno computador com seu próprio kernel. Se um falhar, os outros continuam funcionando.",
+      "Por dentro do sandbox"
+    ],
+    [
+      "Igual no Mac, no Windows e no Linux",
+      "O mesmo aplicativo, os mesmos comandos e o mesmo Linux. As versões para Windows e Linux ainda são preliminares.",
+      "Instalar"
+    ],
+    [
+      "Aplicativos Linux em janelas comuns",
+      "Clique em um aplicativo no sandbox e ele abre em uma janela na sua tela.",
+      "Aplicativos Linux"
+    ],
+    [
+      "Contêineres com um clique",
+      "Use as imagens do Docker Hub sem alterar nada. Depois de iniciar o contêiner, acesse o endereço dele em localhost.",
+      "Contêineres"
+    ],
+    [
+      "A IA trabalha no sandbox",
+      "Passe uma tarefa para o Codex ou o Claude. Você decide o que eles podem fazer. Para o resto, eles pedem permissão antes.",
+      "Permissões da IA"
+    ],
+    [
+      "Seus arquivos ficam de fora",
+      "Um sandbox não vê suas fotos, documentos nem senhas. Se você excluir o sandbox, tudo continua no lugar.",
+      "O que fica isolado"
+    ],
+    [
+      "Janela, terminal ou navegador",
+      "Veja os mesmos sandboxes na tela que preferir. Ao acessar um servidor por SSH, use o terminal.",
+      "Três telas"
+    ],
+    [
+      "Veja como tudo se conecta",
+      "Animações no aplicativo mostram como as redes e o armazenamento se conectam.",
+      "Tutorial de três camadas"
+    ]
+  ],
+  "q": "banco de dados",
+  "found": "Imagens encontradas",
+  "defaults": "Nome db · CPU 2 · Memória 4 GB",
+  "make": "Criar e ligar",
+  "app": "Programas",
+  "sys": "Sistema",
+  "kernel": "Kernel",
+  "broken": "Com falha",
+  "mine": "Seu computador",
+  "again": "Criado de novo",
+  "preview": "Prévia",
+  "apps": "Aplicativos Linux",
+  "appn": [
+    "Editor de texto",
+    "GIMP",
+    "Calculadora",
+    "LibreOffice"
+  ],
+  "hello": "Olá do Linux.",
+  "ct": "Contêineres",
+  "shop": "A loja está aberta",
+  "open": "Abrir",
+  "ask": "Minha sessão cai depois de 30 segundos. Corrija isso.",
+  "did": [
+    "Li os registros",
+    "Alterei session.ts",
+    "48 testes passaram"
+  ],
+  "ques": "Reiniciar api?",
+  "yes": "Permitir uma vez",
+  "no": "Negar",
+  "agent": "O agente está no controle",
+  "ok": "A sessão continua ativa após 30 segundos",
+  "files": [
+    "Fotos",
+    "Documentos",
+    "Senhas"
+  ],
+  "box": "Sandbox",
+  "faces": [
+    "Janela",
+    "Terminal",
+    "Navegador"
+  ],
+  "on": "Ligado",
+  "off": "Desligado",
+  "cap9": [
+    "Redes",
+    "Volumes",
+    "Imagens"
+  ],
+  "moreh": "Mais recursos",
+  "more": [
+    [
+      "Agendamentos",
+      "Defina a hora de ligar e desligar."
+    ],
+    [
+      "Redes",
+      "Conecte os sandboxes ou mantenha-os separados. Abra só as portas necessárias."
+    ],
+    [
+      "Volumes",
+      "Mantenha os dados mesmo ao excluir o sandbox."
+    ],
+    [
+      "Imagens",
+      "Transforme imagens do Docker Hub em discos Linux."
+    ],
+    [
+      "Vídeos de ajuda",
+      "Cada comando tem uma breve demonstração em vídeo."
+    ],
+    [
+      "18 idiomas",
+      "Use o aplicativo e esta página no mesmo idioma."
+    ]
+  ],
+  "inst": "Instalar",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 ou posterior, macOS 15 ou posterior",
+      "Baixar (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 ou arm64, KVM · .deb, .rpm",
+      "Baixar versão preliminar"
+    ],
+    [
+      "Windows",
+      "Intel ou AMD, WSL2",
+      "Baixar versão preliminar"
+    ]
+  ],
+  "cli": "Só a linha de comando e o serviço em um servidor Linux",
+  "copy": "Copiar",
+  "check": "Na primeira vez que abre, o aplicativo verifica se o computador é compatível.",
+  "doch": "Documentação",
+  "docs": [
+    [
+      "Primeiros passos",
+      "Da instalação ao primeiro terminal"
+    ],
+    [
+      "Comandos",
+      "Os comandos do firecrab mais usados, com seus vídeos"
+    ],
+    [
+      "Por dentro do sandbox",
+      "Sandboxes, kernels, redes e armazenamento"
+    ],
+    [
+      "Limitações conhecidas",
+      "O que ainda não funciona"
+    ],
+    [
+      "Como contribuir",
+      "Código e documentação"
+    ]
+  ],
+  "foot": "O Firecrab é um programa de código aberto sob a licença Apache License 2.0.",
+  "langs": "Outros idiomas",
+  "find": "Ver mais",
+  "download": "Baixar",
+  "linux": "Prévia para Linux",
+  "windows": "Prévia para Windows",
+  "copied": "Copiado",
+  "copyError": "Selecione o comando para copiar",
+  "againLabel": "Rever",
+  "menu": "Menu",
+  "alt": [
+    "Ao buscar “banco de dados”, o primeiro resultado é PostgreSQL.",
+    "Os sandboxes dev e web continuam funcionando enquanto test é recriado.",
+    "O mesmo terminal do Ubuntu abre nos três sistemas.",
+    "O editor de texto e o GIMP abrem em janelas separadas.",
+    "Ao iniciar web e db, a loja abre em localhost:8080.",
+    "O agente corrige um problema de login e pede permissão para reiniciar api.",
+    "O sandbox dev tenta alcançar fotos, documentos e senhas, mas para no limite.",
+    "A janela, o terminal e o navegador mostram os mesmos três sandboxes.",
+    "Duas redes se conectam a este computador pelo Firecrab."
+  ],
+  "scene": {
+    "scene.image.copy": "Disco próprio",
+    "scene.image.disk": "Disco 2,1 GB",
+    "scene.network.internet": "Internet",
+    "scene.network.local": "Esta máquina",
+    "scene.volume.deleted": "Excluído"
+  },
+  "sceneAlt": [
+    "Um volume é um disco que fica fora do sandbox.",
+    "O Firecrab baixa a imagem do registro em camadas."
+  ]
+}

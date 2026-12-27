@@ -1,0 +1,171 @@
+---
+sidebar_position: 2
+sidebar_label: Get started
+title: Get started
+description: From the install to your first terminal
+---
+
+# Get started
+
+This page shows how to install Firecrab and open a terminal in your first sandbox.
+A sandbox is a small Linux, apart from this computer.
+
+## What you need \{#requirements\}
+
+| Computer | What it needs |
+| --- | --- |
+| Mac | Apple silicon, macOS 15 or later, support for nested virtualization |
+| Linux (preview) | x86_64 or arm64, `/dev/kvm`. Debian 12, Ubuntu 24.04, Fedora 40 or later. Other systems need glibc 2.36 or later |
+| Windows (preview) | x64, WSL2, hardware virtualization |
+
+Apple documents nested virtualization for M3 and later.
+Setup needs the internet.
+The app checks your computer when it starts for the first time.
+
+## Install \{#install\}
+
+Choose a file from [Firecrab releases](https://github.com/SteelCrab/firecrab/releases).
+Check the downloaded file against the release's `SHA256SUMS`.
+
+### macOS \{#macos\}
+
+1. Download `firecrab-desktop-aarch64-macos.dmg`.
+2. Open the image.
+3. Drag Firecrab to Applications.
+4. Eject the image.
+
+#### Open an app that Apple has not checked \{#unsigned\}
+
+macOS blocks the first start of a build that Apple has not checked.
+First check the downloaded file against `SHA256SUMS`.
+
+1. Try to open Firecrab once.
+2. Go to **System Settings** > **Privacy & Security**.
+3. Choose **Open Anyway**.
+
+### Linux (preview) \{#linux\}
+
+Run `uname -m` to see the processor.
+Choose the amd64 file for x86_64 and the arm64 file for aarch64.
+
+| System | File |
+| --- | --- |
+| Systems with apt | `.deb` for amd64 or arm64 |
+| Systems with dnf | `.rpm` for x86_64 or aarch64 |
+
+Open the file with your software installer.
+You can also install it from a terminal.
+Use the name of the file you downloaded.
+
+```sh
+sudo apt install ./filename.deb
+sudo dnf install ./filename.rpm
+```
+
+You can also install only the `firecrab` command and the service.
+This is not a preview.
+Run it as your normal user, without `sudo`.
+The installer asks for privileges when it needs them.
+
+```sh
+curl -fsSL https://firecrab.dev/install.sh | bash
+```
+
+### Windows (preview) \{#windows\}
+
+1. Download `firecrab-desktop-x86_64-windows.msi`.
+2. Run the installer.
+3. Open Firecrab from Start.
+
+Firecrab runs in the `firecrab-debian` distribution of WSL2.
+When WSL is missing or too old, the setup page shows **Install WSL** or **Update WSL**.
+
+Windows can block a build that has not been checked.
+First check the file.
+Then choose **More info** > **Run anyway**.
+
+## Setup \{#setup\}
+
+1. Open Firecrab.
+2. On the **Set up Firecrab** page, choose **Start setup**.
+3. The app checks your computer. If needed, it downloads the `firecrab` command and installs the service. It reuses an existing installation.
+4. On Linux, finish the service installation in the terminal that opens. It needs administrator privileges.
+
+If the service is installed but off, choose **Start service**.
+If a check fails, follow the hint on that row.
+Choose **Show commands** to see what setup runs.
+Closing the app stops setup. Start again to continue.
+
+## Pick a Linux \{#pick\}
+
+1. In the sidebar, choose **+** (**New sandbox**) beside **Sandboxes**.
+2. Pick a Linux. If it is not in the list, choose **Find more**.
+3. Check the name and the size. The app sets the name, CPU, memory and disk for you. You can change them.
+4. Choose **Create and start**.
+
+A Linux is downloaded once, the first time you pick it. This can take a few minutes.
+
+## Finding images \{#images\}
+
+Type a few letters and Firecrab finds the images that fit, with their icons.
+Korean names work too, also their first consonants.
+With four letters or more, one wrong letter is fine.
+
+| What | Where |
+| --- | --- |
+| The Linux of a sandbox | **Find more** on the New sandbox page |
+| A container image | **Containers** > **Add container** > **Find an image** |
+| A container image to keep in a sandbox | The **Images** tab of the sandbox |
+
+**Manage** > **Linux images** in the sidebar lists the systems that sandboxes can be created from.
+
+The command finds and downloads images too.
+`image inspect` only looks; it does not download.
+
+```sh
+firecrab image list
+firecrab image inspect nginx:1.27
+firecrab image import nginx:1.27
+firecrab image import-status nginx-1.27
+```
+
+## Your first terminal \{#terminal\}
+
+1. Select your sandbox.
+2. Choose **Open terminal**.
+3. Run `uname -a`. You see the Linux of the sandbox.
+4. Type `exit` to leave the shell. The sandbox stays on.
+
+On macOS, `firecrab shell` opens a terminal too.
+The first time, it asks to create the Ubuntu sandbox `ubuntu`.
+
+```sh
+firecrab shell
+```
+
+## Turn off and delete \{#delete\}
+
+Turn off a sandbox that you do not use. Its files stay.
+
+To delete a sandbox, turn it off first.
+Then choose **Delete sandbox…** in the **…** menu of the sandbox.
+The sandbox and its disk are deleted. This cannot be undone.
+
+```sh
+firecrab vm stop ubuntu
+firecrab vm delete ubuntu
+```
+
+The command deletes without asking.
+What stays after a delete is in [Inside a sandbox](./sandbox.mdx#delete).
+
+## Remove the app \{#remove\}
+
+1. Remove the launchers of Linux apps first. In **Linux apps**, choose **Remove launcher** for each app that has one.
+2. Quit the app.
+3. macOS: move Firecrab from Applications to the Trash.
+4. Windows: use **Installed apps**.
+5. Linux: remove `firecrab-desktop` with your software manager.
+
+Your settings, the `firecrab` command, the service and your sandboxes stay.
+The commands that remove the service are in [Commands](./commands.mdx#service).

@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Instal",
+    "Panduan",
+    "Blog"
+  ],
+  "theme": "Terang atau gelap",
+  "skip": "Langsung ke isi",
+  "h1": [
+    "Linux kecil",
+    "di dalam",
+    "komputer Anda"
+  ],
+  "lead": "Pilih Linux dan sistemnya menyala. Kalau rusak, hapus lalu buat lagi. Komputer Anda tetap seperti semula.",
+  "get": "Unduh untuk macOS",
+  "other": "Sistem lain",
+  "film": "Tonton video 43 detik",
+  "free": "Gratis · Sumber terbuka · Apache 2.0",
+  "tryit": "Coba",
+  "pick": "Pilih Linux",
+  "back": "Linux lain",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Memori",
+  "filmh": "Firecrab dalam 43 detik",
+  "pause": "Jeda",
+  "play": "Putar",
+  "ch": [
+    [
+      "Tinggal pilih",
+      "Firecrab mengatur nama, jumlah CPU, dan memori. Ketik beberapa huruf untuk melihat image yang cocok beserta ikonnya.",
+      "Cari image"
+    ],
+    [
+      "Linux sungguhan",
+      "Sandbox adalah komputer kecil dengan kernel sendiri. Jika satu sandbox rusak, yang lain tetap berjalan.",
+      "Isi sandbox"
+    ],
+    [
+      "Sama di Mac, Windows, dan Linux",
+      "Aplikasi, perintah, dan Linux yang Anda pakai sama. Versi Windows dan Linux masih dalam tahap pratinjau.",
+      "Instal"
+    ],
+    [
+      "Aplikasi Linux di jendela biasa",
+      "Klik aplikasi di dalam sandbox. Aplikasi itu akan terbuka di jendela tersendiri di layar Anda.",
+      "Aplikasi Linux"
+    ],
+    [
+      "Jalankan kontainer dengan sekali klik",
+      "Langsung gunakan image dari Docker Hub tanpa mengubahnya. Setelah kontainer berjalan, buka alamatnya di localhost.",
+      "Kontainer"
+    ],
+    [
+      "AI bekerja di dalam sandbox",
+      "Beri tugas kepada Codex atau Claude. Anda menentukan apa yang boleh dilakukan. Untuk tindakan lain, agen akan meminta izin dulu.",
+      "Izin AI"
+    ],
+    [
+      "File Anda tetap di luar",
+      "Sandbox tidak bisa melihat foto, dokumen, atau kata sandi Anda. Meskipun sandbox dihapus, semuanya tetap di tempatnya.",
+      "Apa saja yang terpisah"
+    ],
+    [
+      "Jendela, terminal, atau peramban",
+      "Lihat sandbox yang sama di tampilan pilihan Anda. Jika terhubung ke server lewat SSH, gunakan terminal.",
+      "Tiga tampilan"
+    ],
+    [
+      "Lihat cara kerjanya",
+      "Animasi di aplikasi memperlihatkan bagaimana jaringan dan penyimpanan saling terhubung.",
+      "Tutorial tiga lapis"
+    ]
+  ],
+  "q": "basis data",
+  "found": "Image yang cocok",
+  "defaults": "Nama db · CPU 2 · Memori 4 GB",
+  "make": "Buat dan nyalakan",
+  "app": "Program",
+  "sys": "Sistem",
+  "kernel": "Kernel",
+  "broken": "Rusak",
+  "mine": "Komputer Anda",
+  "again": "Dibuat ulang",
+  "preview": "Pratinjau",
+  "apps": "Aplikasi Linux",
+  "appn": [
+    "Editor teks",
+    "GIMP",
+    "Kalkulator",
+    "LibreOffice"
+  ],
+  "hello": "Halo dari aplikasi Linux.",
+  "ct": "Kontainer",
+  "shop": "Toko sudah buka",
+  "open": "Buka",
+  "ask": "Sesi saya berakhir setelah 30 detik. Tolong perbaiki.",
+  "did": [
+    "Log sudah dibaca",
+    "session.ts diperbaiki",
+    "48 pengujian lulus"
+  ],
+  "ques": "Mulai ulang api?",
+  "yes": "Izinkan sekali",
+  "no": "Tolak",
+  "agent": "Agen memegang kendali",
+  "ok": "Sesi tetap aktif setelah 30 detik.",
+  "files": [
+    "Foto",
+    "Dokumen",
+    "Kata sandi"
+  ],
+  "box": "Sandbox",
+  "faces": [
+    "Jendela",
+    "Terminal",
+    "Peramban"
+  ],
+  "on": "Nyala",
+  "off": "Mati",
+  "cap9": [
+    "Jaringan",
+    "Daftar volume",
+    "Daftar image"
+  ],
+  "moreh": "Fitur lainnya",
+  "more": [
+    [
+      "Jadwal",
+      "Atur waktu untuk menyalakan dan mematikan."
+    ],
+    [
+      "Jaringan",
+      "Hubungkan atau pisahkan sandbox. Buka hanya port yang diperlukan."
+    ],
+    [
+      "Daftar volume",
+      "Data dapat disimpan meskipun sandbox dihapus."
+    ],
+    [
+      "Daftar image",
+      "Ubah image dari Docker Hub menjadi disk Linux."
+    ],
+    [
+      "Video panduan",
+      "Setiap perintah dilengkapi video singkat tentang cara memakainya."
+    ],
+    [
+      "18 bahasa",
+      "Gunakan bahasa yang sama di aplikasi dan halaman ini."
+    ]
+  ],
+  "inst": "Instal",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 atau lebih baru, macOS 15 atau lebih baru",
+      "Unduh (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 atau arm64, KVM · .deb, .rpm",
+      "Unduh versi pratinjau"
+    ],
+    [
+      "Windows",
+      "Intel atau AMD, WSL2",
+      "Unduh versi pratinjau"
+    ]
+  ],
+  "cli": "Hanya baris perintah dan layanan di server Linux",
+  "copy": "Salin",
+  "check": "Saat pertama kali dibuka, aplikasi memeriksa apakah komputer Anda kompatibel.",
+  "doch": "Dokumentasi",
+  "docs": [
+    [
+      "Langkah pertama",
+      "Dari instalasi hingga terminal pertama"
+    ],
+    [
+      "Perintah",
+      "Perintah firecrab yang sering dipakai beserta videonya"
+    ],
+    [
+      "Isi sandbox",
+      "Sandbox, kernel, jaringan, dan penyimpanan"
+    ],
+    [
+      "Batasan yang diketahui",
+      "Yang belum berfungsi"
+    ],
+    [
+      "Ikut berkontribusi",
+      "Kode dan dokumentasi"
+    ]
+  ],
+  "foot": "Firecrab adalah perangkat lunak sumber terbuka dengan lisensi Apache License 2.0.",
+  "langs": "Bahasa lain",
+  "find": "Cari lagi",
+  "download": "Unduh",
+  "linux": "Versi pratinjau untuk Linux",
+  "windows": "Versi pratinjau untuk Windows",
+  "copied": "Disalin",
+  "copyError": "Pilih perintah untuk menyalinnya",
+  "againLabel": "Ulangi",
+  "menu": "Menu",
+  "alt": [
+    "Pencarian “basis data” menampilkan PostgreSQL di urutan pertama.",
+    "Sandbox dev dan web tetap berjalan saat test dibuat ulang.",
+    "Terminal Ubuntu yang sama terbuka di ketiga sistem operasi.",
+    "Penyunting teks dan GIMP terbuka di jendela terpisah.",
+    "Saat web dan db dinyalakan, toko terbuka di localhost:8080.",
+    "Agen memperbaiki masalah saat masuk dan meminta izin untuk memulai ulang api.",
+    "Sandbox dev mencoba menjangkau foto, dokumen, dan kata sandi, tetapi berhenti di batas.",
+    "Jendela, terminal, dan peramban menampilkan tiga sandbox yang sama.",
+    "Dua jaringan terhubung ke komputer ini lewat Firecrab."
+  ],
+  "scene": {
+    "scene.image.copy": "Disk sendiri",
+    "scene.image.disk": "Disk 2,1 GB",
+    "scene.network.internet": "Internet",
+    "scene.network.local": "Komputer ini",
+    "scene.volume.deleted": "Dihapus"
+  },
+  "sceneAlt": [
+    "Volume adalah disk di luar sandbox.",
+    "Firecrab mengunduh image dari registri lapis demi lapis."
+  ]
+}

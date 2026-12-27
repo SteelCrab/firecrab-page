@@ -1,76 +1,49 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import '../../../site/common.css';
 
-/* 상단 헤더는 랜딩과 같은 스타일 파일을 쓴다. 두 앱이 한 파일을 공유하므로 막대가 어긋날 수 없다.
-   마크업(theme/Navbar/*, components/SiteHeader)은 이 파일의 클래스 규약을 따른다. */
-@import '../../../src/shared/site-header.css';
-
-/* 랜딩(src/landing/LandingPage.css)의 토큰을 그대로 옮겨온다. 값이 바뀌면 양쪽을 함께 고칠 것. */
-:root {
-  --fc-accent: #c74724;
-  --fc-accent-dark: #9f3217;
-  --fc-ink: #1b1712;
-  --fc-line: #e5e7eb;
-  --fc-code-border: #d8d2ca;
-  --fc-code-rail: #f0ece6;
-  --fc-code-label: #74685d;
-  --fc-code-background: #fbfaf8;
-  --fc-code-number: #766b61;
-  --fc-code-number-line: #ddd7d0;
-  --fc-code-shadow: 0 12px 30px -24px rgba(46, 34, 24, 0.58);
-  --fc-code-scroll-track: #ebe6df;
-  --fc-code-scroll-thumb: #aaa096;
-  /* 상단 헤더(.fc-nav-shell)와 같은 가로 규격 */
-  --fc-shell: min(1200px, calc(100% - 48px));
-
-  --ifm-color-primary: #c74724;
-  --ifm-color-primary-dark: #b34020;
-  --ifm-color-primary-darker: #a93c1f;
-  --ifm-color-primary-darkest: #8b3219;
-  --ifm-color-primary-light: #d9502a;
-  --ifm-color-primary-lighter: #da5834;
-  --ifm-color-primary-lightest: #e07052;
+:root, :root[data-theme] {
+  --fc-accent: var(--ink);
+  --fc-accent-dark: var(--ink2);
+  --fc-ink: var(--ink);
+  --fc-line: var(--line);
+  --fc-code-border: var(--edge);
+  --fc-code-rail: var(--soft);
+  --fc-code-label: var(--ink2);
+  --fc-code-background: var(--pane);
+  --fc-code-number: var(--mute);
+  --fc-code-number-line: var(--line);
+  --fc-code-shadow: none;
+  --fc-code-scroll-track: var(--soft);
+  --fc-code-scroll-thumb: var(--mute);
+  --fc-shell: min(1104px, calc(100% - 56px));
+  --ifm-color-primary: var(--ink);
+  --ifm-color-primary-dark: var(--ink2);
+  --ifm-color-primary-darker: var(--ink);
+  --ifm-color-primary-darkest: var(--ink);
+  --ifm-color-primary-light: var(--ink2);
+  --ifm-color-primary-lighter: var(--ink2);
+  --ifm-color-primary-lightest: var(--ink2);
+  --ifm-background-color: var(--bg);
+  --ifm-background-surface-color: var(--pane);
+  --ifm-font-color-base: var(--ink);
+  --ifm-heading-color: var(--ink);
+  --ifm-menu-color: var(--ink2);
   --ifm-code-font-size: 95%;
-  --ifm-font-family-base: "Pretendard Variable", Pretendard, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --ifm-heading-font-family: "Space Grotesk", "Pretendard Variable", Pretendard,
-    sans-serif;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
-
-  /* 헤더 높이는 shared/site-header.css 의 --fc-header-height(64px, 보더 포함)와 같다.
-     Infima 는 이 값으로 문서 사이드바 sticky 위치와 앵커 스크롤 여백을 잡는다. */
-  --ifm-navbar-height: 64px;
+  --ifm-font-family-base: var(--sans);
+  --ifm-font-family-monospace: var(--mono);
+  --ifm-heading-font-family: var(--head);
+  --ifm-navbar-height: 60px;
+  --ifm-navbar-background-color: var(--bg);
+  --ifm-navbar-shadow: none;
 }
-
-/* For readability concerns, you should choose a lighter palette in dark mode. */
-[data-theme='dark'] {
-  --fc-accent: #e2785a;
-  --fc-accent-dark: #db5732;
-  --fc-ink: #f2ece4;
-  --fc-line: rgba(255, 255, 255, 0.1);
-  --fc-code-border: #3d3833;
-  --fc-code-rail: #25221f;
-  --fc-code-label: #b7aca2;
-  --fc-code-background: #191715;
-  --fc-code-number: #a69b91;
-  --fc-code-number-line: #3b3530;
-  --fc-code-shadow: 0 16px 34px -24px rgba(0, 0, 0, 0.9);
-  --fc-code-scroll-track: #25211e;
-  --fc-code-scroll-thumb: #655c54;
-
-  --ifm-color-primary: #e2785a;
-  --ifm-color-primary-dark: #df6a4a;
-  --ifm-color-primary-darker: #de6442;
-  --ifm-color-primary-darkest: #db5732;
-  --ifm-color-primary-light: #e5856a;
-  --ifm-color-primary-lighter: #e68c72;
-  --ifm-color-primary-lightest: #e99983;
-  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+.navbar {padding: 0}
+.markdown a {text-decoration: underline; text-underline-offset: 3px}
+footer.fc-bottom {border-top: 1px solid var(--line)}
+.fc-note {text-align: center; padding: 8px; background: var(--soft)}
+@media (max-width: 996px) {
+  .fc-header .wide {display: none}
+  .fc-header .mobile {display: block}
+  .blog-list-page main.col {max-width: 100% !important; --ifm-col-width: 100% !important}
 }
-
 /* 본문도 헤더와 같은 가로 규격에 맞춰 로고와 좌측 정렬을 맞춘다. */
 .main-wrapper {
   width: var(--fc-shell);
@@ -211,7 +184,7 @@
   background: var(--fc-accent);
 }
 
-/* ── /blog 목록: 카드 그리드 (랜딩 .fc-stack-card 와 같은 카드 언어) ── */
+/* ── /blog 목록: 카드 그리드 ── */
 
 /* 사이드바(col--3)를 빼고 남는 폭을 전부 카드 그리드에 준다. 기본값 col--7 은
    오른쪽 2칸이 비어 카드가 좁아진다. */
@@ -237,7 +210,7 @@
 }
 
 .blog-list-page main > article:hover {
-  border-color: rgba(199, 71, 36, 0.7);
+  border-color: var(--ink2);
   box-shadow: 0 16px 36px -22px rgba(28, 23, 18, 0.42);
   transform: translateY(-3px);
 }

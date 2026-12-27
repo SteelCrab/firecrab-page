@@ -2,7 +2,7 @@ steelcrab:
   name: SteelCrab
   title: FireCrab maintainer
   url: https://github.com/SteelCrab
-  image_url: https://github.com/SteelCrab.png
+  image_url: /img/firecrab-icon.png
   page: true
   socials:
     github: SteelCrab

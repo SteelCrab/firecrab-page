@@ -3,11 +3,8 @@ slug: oci-images
 title: "새 기능 출시: OCI 이미지 가져오기"
 authors: [steelcrab]
 tags: [release, firecracker, guide]
-image: /img/oci-icon.png
 date: 2026-08-17T12:00
 ---
-
-![OCI images](/img/oci-icon.png)
 
 Firecrab이 **OCI 이미지**를 바로 가져와 MicroVM 템플릿으로 쓸 수 있게 되었습니다. `nginx:1.27`처럼 익숙한 컨테이너 이미지 참조 하나로, 커널과 rootfs를 직접 준비하지 않고도 부팅 가능한 M2Image를 만들 수 있습니다.
 
@@ -76,4 +73,4 @@ VM이 시작되면 `/proc/1/exe`는 이미지의 엔트리포인트가 아니라
 
 ### 참고
 
-- [OCI images (public-docs)](https://github.com/SteelCrab/firecrab/blob/main/public-docs/oci.md)
+- [OCI images (public-docs)](https://github.com/SteelCrab/firecrab/blob/main/public-docs/guides/oci.md)

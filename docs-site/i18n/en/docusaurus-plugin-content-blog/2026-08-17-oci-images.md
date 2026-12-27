@@ -3,11 +3,8 @@ slug: oci-images
 title: "New feature: importing OCI images"
 authors: [steelcrab]
 tags: [release, firecracker, guide]
-image: /img/oci-icon.png
 date: 2026-08-17T12:00
 ---
-
-![OCI images](/img/oci-icon.png)
 
 Firecrab can now pull an **OCI image** straight into a bootable MicroVM template. Point it at a familiar container reference like `nginx:1.27` and get a bootable M2Image without preparing a kernel or rootfs by hand.
 
@@ -76,4 +73,4 @@ You can now bring a container image you're already using straight in as a MicroV
 
 ### See also
 
-- [OCI images (public-docs)](https://github.com/SteelCrab/firecrab/blob/main/public-docs/oci.md)
+- [OCI images (public-docs)](https://github.com/SteelCrab/firecrab/blob/main/public-docs/guides/oci.md)

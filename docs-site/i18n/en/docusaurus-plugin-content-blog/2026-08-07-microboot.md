@@ -7,8 +7,6 @@ tags: [release, firecracker, guide]
 date: 2026-08-07T03:06
 ---
 
-![MicroBoot](/img/microboot-icon.svg)
-
 FireCrab now includes **MicroBoot**. Even a fresh installation with no templates can bootstrap
 Alpine, Ubuntu, and Rocky templates from the web interface.
 

@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Zainstaluj",
+    "Pomoc",
+    "Blog"
+  ],
+  "theme": "Jasny lub ciemny motyw",
+  "skip": "Przejdź do treści",
+  "h1": [
+    "Mały Linux",
+    "na twoim",
+    "komputerze"
+  ],
+  "lead": "Wybierz wersję systemu Linux, a się uruchomi. Jeśli coś się zepsuje, usuń ją i utwórz nową. Twój komputer pozostanie bez zmian.",
+  "get": "Pobierz na macOS",
+  "other": "Inne systemy",
+  "film": "Obejrzyj film (43 s)",
+  "free": "Za darmo · Otwarty kod · Apache 2.0",
+  "tryit": "Wypróbuj",
+  "pick": "Wybierz Linux",
+  "back": "Inny Linux",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Pamięć",
+  "filmh": "Firecrab w 43 sekundy",
+  "pause": "Pauza",
+  "play": "Start",
+  "ch": [
+    [
+      "Wystarczy wybrać",
+      "Firecrab dobierze nazwę, liczbę CPU i ilość pamięci. Wpisz kilka liter, a zobaczysz pasujące obrazy z ikonami.",
+      "Wyszukiwanie obrazów"
+    ],
+    [
+      "Prawdziwy Linux",
+      "Piaskownica to mały komputer z własnym jądrem. Gdy jedna przestanie działać, pozostałe nadal pracują.",
+      "Jak działa piaskownica"
+    ],
+    [
+      "Mac, Windows, Linux — jedna aplikacja",
+      "Ta sama aplikacja, te same polecenia i ten sam Linux. Wersje dla systemów Windows i Linux są jeszcze testowe.",
+      "Zainstaluj"
+    ],
+    [
+      "Aplikacje dla systemu Linux w oknach",
+      "Kliknij aplikację w piaskownicy. Na ekranie pojawi się jej okno.",
+      "Aplikacje dla systemu Linux"
+    ],
+    [
+      "Kontenery jednym kliknięciem",
+      "Obrazy z Docker Hub działają bez zmian. Po uruchomieniu kontenera otwórz jego adres na localhost.",
+      "Kontenery"
+    ],
+    [
+      "AI działa w piaskownicy",
+      "Zleć zadanie agentowi Codex lub Claude. Ty ustalasz, co wolno mu zrobić. Na pozostałe działania najpierw poprosi o zgodę.",
+      "Uprawnienia AI"
+    ],
+    [
+      "Twoje pliki zostają na zewnątrz",
+      "Piaskownica nie widzi twoich zdjęć, dokumentów ani haseł. Gdy usuniesz piaskownicę, wszystko zostanie na swoim miejscu.",
+      "Co jest odizolowane"
+    ],
+    [
+      "Okno, terminal lub przeglądarka",
+      "Te same piaskownice zobaczysz w dowolnym widoku. Po połączeniu z serwerem przez SSH użyj terminala.",
+      "Trzy widoki"
+    ],
+    [
+      "Jak to się łączy",
+      "Animacje w aplikacji pokazują połączenia sieci i pamięci masowej.",
+      "Samouczek: trzy warstwy"
+    ]
+  ],
+  "q": "baza danych",
+  "found": "Pasujące obrazy",
+  "defaults": "Nazwa db · CPU 2 · Pamięć 4 GB",
+  "make": "Utwórz i włącz",
+  "app": "Programy",
+  "sys": "System",
+  "kernel": "Jądro",
+  "broken": "Awaria",
+  "mine": "Twój komputer",
+  "again": "Utworzono od nowa",
+  "preview": "Wersja testowa",
+  "apps": "Aplikacje dla systemu Linux",
+  "appn": [
+    "Edytor tekstu",
+    "GIMP",
+    "Kalkulator",
+    "LibreOffice"
+  ],
+  "hello": "Pozdrowienia z aplikacji dla systemu Linux.",
+  "ct": "Kontenery",
+  "shop": "Sklep jest otwarty",
+  "open": "Otwórz",
+  "ask": "Po 30 sekundach mnie wylogowuje. Napraw to.",
+  "did": [
+    "Odczytano dzienniki",
+    "Zmieniono plik session.ts",
+    "Zaliczono 48 testów"
+  ],
+  "ques": "Uruchomić ponownie api?",
+  "yes": "Zezwól raz",
+  "no": "Odmów",
+  "agent": "Agent ma kontrolę",
+  "ok": "Po 30 sekundach sesja nadal jest aktywna",
+  "files": [
+    "Zdjęcia",
+    "Dokumenty",
+    "Hasła"
+  ],
+  "box": "Piaskownica",
+  "faces": [
+    "Okno",
+    "Terminal",
+    "Przeglądarka"
+  ],
+  "on": "Wł.",
+  "off": "Wył.",
+  "cap9": [
+    "Sieci",
+    "Woluminy",
+    "Obrazy"
+  ],
+  "moreh": "Więcej funkcji",
+  "more": [
+    [
+      "Harmonogramy",
+      "Wybierz porę włączania i wyłączania."
+    ],
+    [
+      "Sieci",
+      "Łącz piaskownice albo je rozdzielaj. Otwieraj tylko potrzebne porty."
+    ],
+    [
+      "Woluminy",
+      "Możesz zachować dane nawet po usunięciu piaskownicy."
+    ],
+    [
+      "Obrazy",
+      "Firecrab zamienia obrazy z Docker Hub w dyski systemu Linux."
+    ],
+    [
+      "Filmy instruktażowe",
+      "Każde polecenie ma krótki film z przykładem użycia."
+    ],
+    [
+      "18 języków",
+      "Używaj tego samego języka w aplikacji i na tej stronie."
+    ]
+  ],
+  "inst": "Zainstaluj",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 lub nowszy, macOS 15 lub nowszy",
+      "Pobierz (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 lub arm64, KVM · .deb, .rpm",
+      "Pobierz wersję testową"
+    ],
+    [
+      "Windows",
+      "Intel lub AMD, WSL2",
+      "Pobierz wersję testową"
+    ]
+  ],
+  "cli": "Tylko polecenia i usługa na serwerze Linux",
+  "copy": "Kopiuj",
+  "check": "Przy pierwszym uruchomieniu aplikacja sprawdzi, czy komputer spełnia wymagania.",
+  "doch": "Dokumentacja",
+  "docs": [
+    [
+      "Pierwsze kroki",
+      "Od instalacji do pierwszego terminala"
+    ],
+    [
+      "Polecenia",
+      "Najczęściej używane polecenia firecrab z filmami"
+    ],
+    [
+      "Jak działa piaskownica",
+      "Piaskownice, jądra, sieci i pamięć masowa"
+    ],
+    [
+      "Znane ograniczenia",
+      "Co jeszcze nie działa"
+    ],
+    [
+      "Jak pomóc",
+      "Kod i dokumentacja"
+    ]
+  ],
+  "foot": "Firecrab ma otwarty kod źródłowy na licencji Apache License 2.0.",
+  "langs": "Inne języki",
+  "find": "Znajdź więcej",
+  "download": "Pobierz",
+  "linux": "Wersja testowa na system Linux",
+  "windows": "Wersja testowa na Windows",
+  "copied": "Skopiowano",
+  "copyError": "Zaznacz polecenie, aby je skopiować",
+  "againLabel": "Powtórz",
+  "menu": "Menu",
+  "alt": [
+    "Po wpisaniu „baza danych” pierwszym wynikiem jest PostgreSQL.",
+    "Podczas ponownego tworzenia piaskownicy test piaskownice dev i web nadal działają.",
+    "W każdym z trzech systemów otwiera się taki sam terminal Ubuntu.",
+    "Edytor tekstu i GIMP otwierają się w osobnych oknach.",
+    "Po uruchomieniu web i db sklep otwiera się pod adresem localhost:8080.",
+    "Agent naprawia problem z logowaniem i pyta, czy uruchomić api ponownie.",
+    "Piaskownica dev sięga po zdjęcia, dokumenty i hasła, ale zatrzymuje się na granicy.",
+    "W oknie, terminalu i przeglądarce widać te same trzy piaskownice.",
+    "Dwie sieci łączą się z tym komputerem przez Firecrab."
+  ],
+  "scene": {
+    "scene.image.copy": "Własny dysk",
+    "scene.image.disk": "Dysk 2,1 GB",
+    "scene.network.internet": "Internet",
+    "scene.network.local": "Ten komputer",
+    "scene.volume.deleted": "Usunięto"
+  },
+  "sceneAlt": [
+    "Wolumin to dysk poza piaskownicą.",
+    "Firecrab pobiera obraz z rejestru warstwa po warstwie."
+  ]
+}

@@ -1,0 +1,89 @@
+---
+sidebar_position: 7
+sidebar_label: AI and its limits
+title: AI and its limits
+description: AI agents that work inside a sandbox, and what they may do
+---
+
+# AI and its limits
+
+Give work in a sandbox to Codex or Claude.
+You decide what they may do.
+For the rest they ask first.
+
+## Know this first \{#before\}
+
+- An agent runs as root in the sandbox.
+- It can read everything in the sandbox, also saved sign-ins.
+- So use a test account. Keep secrets out of this sandbox.
+- The real wall is the sandbox. Programs in it cannot reach the files on this computer.
+
+## Sign in \{#sign-in\}
+
+1. Open **AI** > **AI accounts** in the sidebar.
+2. Choose a running sandbox and an agent.
+3. Choose **Install**. It needs 1.5 GB of free disk space and 700 MB of available memory.
+4. Choose **Sign in**.
+
+| Agent | How to sign in |
+| --- | --- |
+| Codex | The provider's page opens in the browser. Enter the code that the app shows. |
+| Claude | A terminal opens on the computer running Firecrab. Sign in to Claude there. |
+
+Your sign-in stays inside the sandbox.
+Firecrab does not read passwords or tokens.
+**Sign out** stops the chats of that account.
+
+## Permissions \{#permissions\}
+
+Choose a mode in **AI** > **Permissions**.
+A change applies at once to every chat in that sandbox.
+
+| Mode | Meaning |
+| --- | --- |
+| View only | Only read files and logs. |
+| Ask me | Ask every time before making changes. |
+| Approve for me | Run commands and edit files without asking. Ask about containers, ports and turning off the sandbox. |
+| Allow all | Ask only before turning off the sandbox. |
+| Custom | Follow the table below. |
+
+The table has **Allow**, **Ask** or **Block** for each kind of work.
+
+| Work | Meaning |
+| --- | --- |
+| Screen | View, click and type |
+| Command | Use the shell inside the sandbox |
+| File | Create, edit and delete |
+| Container | Start, stop and delete; download images |
+| Linux apps | Open apps |
+| Internet | Downloads and external addresses |
+| Port | Open a port to this computer |
+| Sandbox | Turn off and restart |
+
+Codex does not ask for read-only commands.
+
+## Questions \{#questions\}
+
+Work set to **Ask** waits for your answer.
+These are questions an agent can ask.
+
+- Run this command in dev?
+- Edit the file app.js?
+- Delete the web container in dev?
+- Turn off the dev sandbox?
+
+| Answer | Meaning |
+| --- | --- |
+| Allow once | Do it this one time. |
+| Always allow | No more questions in that sandbox for the same work. |
+| Deny | Do not do it. |
+| Deny and stop | Do not do it, and stop the task. |
+
+Blocked work does not run. Firecrab tells the agent why.
+
+## Chats \{#chats\}
+
+- Give work with **New chat**.
+- Up to six chats can run at once.
+- **AI** > **At a glance** shows what runs now. **Stop all** stops everything.
+- Quitting Firecrab stops all running chats.

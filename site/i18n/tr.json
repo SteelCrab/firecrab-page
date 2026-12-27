@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Kur",
+    "Belgeler",
+    "Blog"
+  ],
+  "theme": "Açık veya koyu tema",
+  "skip": "İçeriğe geç",
+  "h1": [
+    "Bilgisayarınızın",
+    "içinde küçük",
+    "bir Linux"
+  ],
+  "lead": "Bir Linux seçin, başlasın. Bozulursa silip yenisini oluşturun. Bilgisayarınız olduğu gibi kalır.",
+  "get": "macOS için indir",
+  "other": "Diğer sistemler",
+  "film": "43 saniyelik videoyu izle",
+  "free": "Ücretsiz · Açık kaynak · Apache 2.0",
+  "tryit": "Deneyin",
+  "pick": "Linux seçin",
+  "back": "Başka Linux",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Bellek",
+  "filmh": "43 saniyede Firecrab",
+  "pause": "Duraklat",
+  "play": "Oynat",
+  "ch": [
+    [
+      "Seçmeniz yeterli",
+      "Adı, CPU sayısını ve belleği Firecrab belirler. Birkaç harf yazın, uygun imajlar simgeleriyle birlikte görünsün.",
+      "İmaj arama"
+    ],
+    [
+      "Gerçek bir Linux",
+      "Her korumalı alan kendi çekirdeği olan küçük bir bilgisayardır. Biri bozulsa da diğerleri çalışmaya devam eder.",
+      "Korumalı alanın yapısı"
+    ],
+    [
+      "Mac, Windows ve Linux’ta aynı",
+      "Aynı uygulama, aynı komutlar ve aynı Linux. Windows ve Linux sürümleri henüz önizleme aşamasında.",
+      "Kur"
+    ],
+    [
+      "Linux uygulamaları ayrı pencerelerde",
+      "Korumalı alandaki bir uygulamaya tıklayın. Uygulama ekranınızda ayrı bir pencerede açılır.",
+      "Linux uygulamaları"
+    ],
+    [
+      "Tek tıkla kapsayıcı başlatın",
+      "Docker Hub imajlarını değiştirmeden kullanın. Kapsayıcı başlayınca localhost adresini açın.",
+      "Kapsayıcılar"
+    ],
+    [
+      "Yapay zekâ korumalı alanda çalışır",
+      "Codex veya Claude aracına iş verin. Neler yapabileceğini siz belirlersiniz. Diğer işlemler için önce izin ister.",
+      "Yapay zekânın izinleri"
+    ],
+    [
+      "Dosyalarınız dışarıda kalır",
+      "Korumalı alan fotoğraflarınızı, belgelerinizi ve parolalarınızı göremez. Korumalı alanı silseniz bile hepsi yerinde kalır.",
+      "Neler ayrı tutulur"
+    ],
+    [
+      "Pencere, terminal veya tarayıcı",
+      "Aynı korumalı alanları istediğiniz görünümde açın. Sunucuya SSH ile bağlandığınızda terminali kullanın.",
+      "Üç görünüm"
+    ],
+    [
+      "Bağlantıları görün",
+      "Uygulamadaki animasyonlar ağların ve depolama alanlarının nasıl bağlandığını gösterir.",
+      "Üç katmanlı örnek"
+    ]
+  ],
+  "q": "veritabanı",
+  "found": "Eşleşen imajlar",
+  "defaults": "Ad db · CPU 2 · Bellek 4 GB",
+  "make": "Oluştur ve başlat",
+  "app": "Programlar",
+  "sys": "Sistem",
+  "kernel": "Çekirdek",
+  "broken": "Bozuk",
+  "mine": "Bilgisayarınız",
+  "again": "Yeniden oluşturuldu",
+  "preview": "Önizleme",
+  "apps": "Linux uygulamaları",
+  "appn": [
+    "Metin editörü",
+    "GIMP",
+    "Hesap makinesi",
+    "LibreOffice"
+  ],
+  "hello": "Linux uygulamasından merhaba.",
+  "ct": "Kapsayıcılar",
+  "shop": "Mağaza açıldı",
+  "open": "Aç",
+  "ask": "30 saniye sonra oturumum kapanıyor. Düzelt.",
+  "did": [
+    "Günlükler okundu",
+    "session.ts değiştirildi",
+    "48 test geçti"
+  ],
+  "ques": "api yeniden başlatılsın mı?",
+  "yes": "Bir kez izin ver",
+  "no": "Reddet",
+  "agent": "Kontrol aracıda",
+  "ok": "30 saniye sonra oturum hâlâ açık",
+  "files": [
+    "Fotoğraflar",
+    "Belgeler",
+    "Parolalar"
+  ],
+  "box": "Korumalı alan",
+  "faces": [
+    "Pencere",
+    "Terminal",
+    "Tarayıcı"
+  ],
+  "on": "Açık",
+  "off": "Kapalı",
+  "cap9": [
+    "Ağlar",
+    "Birimler",
+    "İmajlar"
+  ],
+  "moreh": "Diğer özellikler",
+  "more": [
+    [
+      "Zamanlamalar",
+      "Seçtiğiniz saatte başlatın veya durdurun."
+    ],
+    [
+      "Ağlar",
+      "Korumalı alanları birbirine bağlayın ya da ayrı tutun. Yalnızca gereken bağlantı noktalarını açın."
+    ],
+    [
+      "Birimler",
+      "Korumalı alanı silseniz bile verilerinizi saklayabilirsiniz."
+    ],
+    [
+      "İmajlar",
+      "Docker Hub imajlarını Linux disklerine dönüştürün."
+    ],
+    [
+      "Kullanım videoları",
+      "Her komutu kısa bir animasyonla öğrenin."
+    ],
+    [
+      "18 dil",
+      "Uygulamayı ve bu sayfayı aynı dilde kullanın."
+    ]
+  ],
+  "inst": "Kur",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 veya üstü, macOS 15 veya üstü",
+      "İndir (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 veya arm64, KVM · .deb, .rpm",
+      "Önizleme sürümünü indir"
+    ],
+    [
+      "Windows",
+      "Intel veya AMD, WSL2",
+      "Önizleme sürümünü indir"
+    ]
+  ],
+  "cli": "Linux sunucusunda yalnızca komut satırı ve hizmet",
+  "copy": "Kopyala",
+  "check": "Uygulama ilk açılışta bilgisayarınızın uygun olup olmadığını denetler.",
+  "doch": "Belgeler",
+  "docs": [
+    [
+      "İlk adımlar",
+      "Kurulumdan ilk terminale"
+    ],
+    [
+      "Komutlar",
+      "Sık kullanılan firecrab komutları ve videoları"
+    ],
+    [
+      "Korumalı alanın yapısı",
+      "Korumalı alanlar, çekirdekler, ağlar ve depolama"
+    ],
+    [
+      "Bilinen sınırlar",
+      "Henüz çalışmayan özellikler"
+    ],
+    [
+      "Katkıda bulunun",
+      "Kod ve belgeler"
+    ]
+  ],
+  "foot": "Firecrab, Apache License 2.0 ile sunulan açık kaynaklı bir yazılımdır.",
+  "langs": "Diğer diller",
+  "find": "Daha fazla ara",
+  "download": "İndir",
+  "linux": "Linux için önizleme",
+  "windows": "Windows için önizleme",
+  "copied": "Kopyalandı",
+  "copyError": "Kopyalamak için komutu seçin",
+  "againLabel": "Tekrarla",
+  "menu": "Menü",
+  "alt": [
+    "Veritabanı aramasında ilk sonuç PostgreSQL olur.",
+    "test yeniden oluşturulurken dev ve web çalışmayı sürdürür.",
+    "Üç sistemde de aynı Ubuntu terminali açılır.",
+    "Metin düzenleyici ve GIMP ayrı pencerelerde açılır.",
+    "web ve db başlatıldığında mağaza localhost:8080 adresinde açılır.",
+    "Aracı oturum açma sorununu giderir ve api hizmetini yeniden başlatmak için izin ister.",
+    "dev korumalı alanı fotoğraflara, belgelere ve parolalara ulaşmaya çalışır ama sınırda durur.",
+    "Pencerede, terminalde ve tarayıcıda aynı üç korumalı alan görünür.",
+    "İki ağ bu bilgisayara Firecrab üzerinden bağlanır."
+  ],
+  "scene": {
+    "scene.image.copy": "Kendi diski",
+    "scene.image.disk": "Disk 2,1 GB",
+    "scene.network.internet": "İnternet",
+    "scene.network.local": "Bu bilgisayar",
+    "scene.volume.deleted": "Silindi"
+  },
+  "sceneAlt": [
+    "Birim, korumalı alanın dışında bir disktir.",
+    "Firecrab imajı kayıt deposundan katman katman indirir."
+  ]
+}

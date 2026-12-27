@@ -1,0 +1,5 @@
+<symbol id="film-net" viewBox="0 0 24 24" preserveAspectRatio="none" overflow="visible"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM4 12h16M12 4c2.4 2.3 3.4 5 3.4 8s-1 5.700-3.400 8c-2.4-2.300-3.400-5-3.400-8s1-5.700 3.400-8"/></symbol>
+<symbol id="film-laptop" viewBox="0 0 24 24" preserveAspectRatio="none" overflow="visible"><path d="M5.5 6h13v9.500h-13zM3 18.500h18"/></symbol>
+<symbol id="film-file" viewBox="0 0 24 24" preserveAspectRatio="none" overflow="visible"><path d="M7 4h6.500L17 7.500V20H7z"/></symbol>
+<symbol id="film-cross" viewBox="0 0 16 16" preserveAspectRatio="none" overflow="visible"><path d="M-4-4 4 4M4-4-4 4"/></symbol>
+<symbol id="film-cylinder124" viewBox="0 0 124 72" preserveAspectRatio="none" overflow="visible"><path d="M0 9v54c0 5 27.28 9 62 9s62-4 62-9v-54" fill="var(--page)"/><ellipse cx="62" cy="9" rx="62" ry="9"/></symbol>

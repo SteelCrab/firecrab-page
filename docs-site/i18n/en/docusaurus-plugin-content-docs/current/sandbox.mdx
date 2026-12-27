@@ -1,0 +1,68 @@
+---
+sidebar_position: 4
+sidebar_label: Inside a sandbox
+title: Inside a sandbox
+description: The kernel, disk and network of a sandbox, and what is kept apart
+---
+
+# Inside a sandbox
+
+A sandbox is a small Linux, apart from this computer.
+Each sandbox has its own kernel, disk and network.
+
+## Its own kernel \{#kernel\}
+
+Firecrab starts one [Firecracker](https://firecracker-microvm.github.io/) process for each sandbox.
+So each sandbox boots its own kernel.
+Firecracker uses KVM to start small virtual machines (MicroVMs).
+
+## Its own disk \{#disk\}
+
+When you create a sandbox, it gets a disk of its own.
+You set the size of the disk when you create the sandbox.
+For more data, attach a [volume](./commands.mdx#volume).
+
+## Its own network \{#network\}
+
+A sandbox is connected to a network.
+A network is a subnet that sandboxes use.
+On the command line, `--egress` sets the internet access.
+
+| Value | Meaning |
+| --- | --- |
+| `internet` | Connect to the internet outside. This is the default. |
+| `isolated` | Use only DHCP and DNS of the gateway. |
+
+## Where it runs \{#where\}
+
+| Computer | Where the sandboxes run |
+| --- | --- |
+| Linux | Directly on the computer. |
+| macOS | Firecrab creates a Debian management VM with Apple's `Virtualization.framework`. The sandboxes run in it. |
+| Windows | In the `firecrab-debian` distribution of WSL2. |
+
+On macOS and Windows, stopping the service turns off the sandboxes that are on.
+On Linux, sandboxes that are on keep running when the service stops.
+
+## What is kept apart \{#kept-apart\}
+
+- Programs in a sandbox cannot reach the files on this computer.
+- A sandbox cannot see your photos, documents or passwords.
+- There are no folders that this computer and a sandbox share yet.
+- AI agents work only inside the sandbox too. The real wall is the sandbox. See [AI and its limits](./ai.mdx).
+
+The ports of containers open at `127.0.0.1` addresses on this computer.
+Other people who are signed in to this computer can open these addresses too.
+
+## What stays when it is off \{#stop\}
+
+- When you turn a sandbox off, the programs in it end.
+- Its files stay.
+- The sandbox stays on after you type `exit` in its terminal.
+
+## What stays when it is deleted \{#delete\}
+
+- Deleting a sandbox deletes the sandbox and its disk. This cannot be undone.
+- The files on this computer stay. They were never in the sandbox.
+- A detached volume keeps its data.
+- Removing the Firecrab app leaves your sandboxes in place.

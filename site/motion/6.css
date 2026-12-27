@@ -1,0 +1,20 @@
+/* 6: the box of the question is first the box in which the person writes. Its edge is amber only while it waits for an answer. */
+.say { align-self: flex-end; z-index: 1; }
+.st i { position: absolute; width: 17px; height: 17px; border: 2px solid var(--edge); border-top-color: var(--ink); border-radius: 50%; }
+.qu { position: relative; border-color: var(--edge); }
+.qu>i { position: absolute; inset: -1.5px; border: 1.5px solid var(--amber); border-radius: 12px; }
+.qu div { gap: 12px; }
+.qu span { position: relative; }
+/* The refused answer is pale, and it can still be read (4.5:1 in both themes). */
+.qu span+span { opacity: .66; }
+/* The check sits on the corner of the chosen answer, in room of its own: it never covers a letter. */
+.qu span:first-child { padding-right: 20px; }
+.qu b { position: absolute; right: -8px; top: -9px; width: 18px; height: 18px; display: grid; place-items: center; border-radius: 50%; background: var(--on); box-shadow: 0 0 0 2px var(--pane); }
+.qu .send { z-index: 2; inset: auto 10px 10px auto; width: 30px; height: 30px; background: var(--ink); }
+.form { height: 208px; padding: 0 34px; display: grid; align-content: center; gap: 9px; }
+.fd { display: flex; align-items: center; gap: 8px; margin: 0; }
+.fd span { flex: 1; }
+.fd:last-child { justify-content: center; background: var(--ink); }
+.done>* { will-change: scale; }
+/* The hand of the agent has a glow of its own colour. */
+#c6 .agent::before { content: ''; position: absolute; inset: -8px -5px -5px -8px; border-radius: 50%; background: #ff5b4838; }

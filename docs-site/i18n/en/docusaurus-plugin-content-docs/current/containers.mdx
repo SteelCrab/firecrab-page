@@ -1,0 +1,75 @@
+---
+sidebar_position: 6
+sidebar_label: Containers
+title: Containers
+description: Start images from Docker Hub in a sandbox and open them
+---
+
+# Containers
+
+Podbag runs containers inside a sandbox.
+Images from Docker Hub work as they are.
+Open a running container at a `127.0.0.1` address on this computer.
+
+## Set up \{#setup\}
+
+1. Open **Manage** > **Containers** in the sidebar.
+2. Select a sandbox.
+3. If the sandbox has no Podbag, choose **Set up**. It downloads the podbag file from GitHub.
+
+The app tells you when the kernel of a sandbox cannot run containers.
+A new sandbox can.
+
+## Get an image and start it \{#start\}
+
+1. Choose **Add container**.
+2. Type the name of an image in **Find an image**. For example nginx, database, Python.
+3. Check the name, the ports and the data path.
+4. Choose **Add and start**.
+
+For an image that needs a password, the app makes one.
+It shows the password only once. Save it then.
+
+## Open \{#open\}
+
+- The container row shows a `127.0.0.1:port` address.
+- Open that address in a browser on this computer.
+- Other people who are signed in to this computer can open these addresses too.
+
+The menu of a container has **Open terminal inside**, **Restart**, **Turn off**, **Log**, **Copy address** and **Delete**.
+Select the row of a new container to see its log.
+With **Start with the sandbox**, the container starts when the sandbox starts.
+
+## Images \{#images\}
+
+The **Images** tab of a sandbox lists its container images.
+Download an image by name, or use one to create a container.
+Images in use cannot be deleted.
+**Delete unused images** frees space.
+
+## Compose \{#compose\}
+
+In **Projects**, enter the path of a Compose file in the sandbox.
+**Start project** starts its services.
+
+## From the command line \{#cli\}
+
+Use the `podbag` command in the terminal of the sandbox.
+It downloads images, lists them and starts containers.
+
+```sh
+podbag pull nginx
+podbag images
+podbag run -d --name web -p 8080:80/tcp nginx
+```
+
+An image can also become a sandbox of its own.
+`firecrab image import` turns an OCI image into an image that can boot.
+
+```sh
+firecrab image import nginx:1.27
+firecrab image import-status nginx-1.27
+firecrab vm run --name web --template nginx-1.27 --network NETWORK -p 8081:80
+```
+
+`NETWORK` is a name or ID from `firecrab network list`.

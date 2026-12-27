@@ -1,0 +1,14 @@
+/* 3 */
+.desk .win { top: 32px; will-change: scale; }
+.desk .term { height: 150px; padding: 0; gap: 12px; align-content: center; font-size: 13.5px; line-height: 1.5; }
+.desk .term svg { will-change: rotate; }
+.desk .car { width: .55em; height: 1.1em; vertical-align: -.2em; }
+/* It takes no room: the lines stand in the middle. */
+.desk .way { margin-right: -.55em; }
+/* The sun of this wallpaper stands behind the window. */
+.desks>:first-child svg:first-child { left: -218px; }
+/* The words are large there. A little closer together, the line has air at both edges of its window. */
+@container (width < 520px) {
+  .desk .win { left: 8px; right: 8px; }
+  .desk .term { letter-spacing: -.04em; }
+}

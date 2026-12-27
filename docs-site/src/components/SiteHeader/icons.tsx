@@ -1,11 +1,8 @@
 import type {ReactNode} from 'react';
 
-// 랜딩 헤더가 쓰는 lucide-react(ISC) 아이콘과 같은 path 다. docs-site 에 의존성을 더하지 않으려고
-// 헤더에 쓰는 다섯 개만 옮겨 왔다. 아이콘을 바꾸면 랜딩(src/landing/SiteHeader.tsx)과 함께 고칠 것.
 function Icon({name, size = 24, children}: {name: string; size?: number; children: ReactNode}): ReactNode {
   return (
     <svg
-      xmlns="http://www.w3.org/2000/svg"
       width={size}
       height={size}
       viewBox="0 0 24 24"
@@ -39,36 +36,6 @@ export function MenuIcon({size}: IconProps): ReactNode {
       <line x1="4" x2="20" y1="12" y2="12" />
       <line x1="4" x2="20" y1="6" y2="6" />
       <line x1="4" x2="20" y1="18" y2="18" />
-    </Icon>
-  );
-}
-
-export function CloseIcon({size}: IconProps): ReactNode {
-  return (
-    <Icon name="x" size={size}>
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </Icon>
-  );
-}
-
-export function LanguagesIcon({size}: IconProps): ReactNode {
-  return (
-    <Icon name="languages" size={size}>
-      <path d="m5 8 6 6" />
-      <path d="m4 14 6-6 2-3" />
-      <path d="M2 5h12" />
-      <path d="M7 2h1" />
-      <path d="m22 22-5-10-5 10" />
-      <path d="M14 18h6" />
-    </Icon>
-  );
-}
-
-export function ChevronDownIcon({size}: IconProps): ReactNode {
-  return (
-    <Icon name="chevron-down" size={size}>
-      <path d="m6 9 6 6 6-6" />
     </Icon>
   );
 }

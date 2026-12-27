@@ -1,0 +1,7 @@
+footer { position: relative; }
+.walk { position: absolute; inset: auto 0 100%; height: 48px; max-width: 1104px; margin: 0 auto; padding: 0; pointer-events: none; }
+.walk i { position: absolute; inset-inline-end: 0; bottom: 0; width: 72px; height: 44px; will-change: translate; }
+/* On a flat ground the crab stands on both sides: its drawing leans by 12 degrees. */
+.walk .crab { position: absolute; left: 0; bottom: -12px; width: 72px; height: 72px; transform: rotate(-12deg); transform-origin: 48% 78%; will-change: rotate; }
+@media (max-width:1160px) { .walk { margin: 0 28px; } }
+@media (max-width:680px) { .walk { margin: 0 18px; } }

@@ -1,0 +1,206 @@
+---
+sidebar_position: 3
+sidebar_label: Commands
+title: Commands
+description: The firecrab commands you use most, and the films in the app
+---
+
+# Commands
+
+What you do in the app, you can also do with the `firecrab` command.
+The groups on this page are the groups of the command list in the app.
+Each command has one line and one example.
+The words in bold are the names in the app.
+
+## Find a command in the app \{#in-the-app\}
+
+- Choose **Find a command** at the top of the sidebar. On macOS press ⌘K, on other systems Ctrl+K.
+- **Menu** > **All commands** opens the same list.
+- Pick a command and a short film shows how to use it.
+- The film plays the first time you open that command. **Menu** > **Play instructions automatically** turns this on and off.
+- Choose **Run** to run the command. Dangerous commands ask once more before they run.
+- Choose **Run in a terminal** to run it in a terminal.
+
+Add `--help` to a command to see all its options.
+Most commands that show a list also take `--json`.
+
+## Sandboxes \{#sandbox\}
+
+The small Linux machines of this computer.
+Choose a sandbox by its name or ID.
+
+- **List sandboxes**: Show all sandboxes.\
+  `firecrab vm list`
+- **Create a sandbox**: Create a sandbox from an installed image. It is not turned on.\
+  `firecrab vm create --name dev --template IMAGE --network NETWORK`
+- **Create and turn on**: Create a sandbox and turn it on at once.\
+  `firecrab vm run --name web --template nginx-1.27 --network NETWORK -p 8080:80`
+- **Turn on**: Turn on a sandbox that is off.\
+  `firecrab vm start dev`
+- **Pause**: Stop the programs but keep the memory.\
+  `firecrab vm pause dev`
+- **Resume**: Let a paused sandbox go on.\
+  `firecrab vm resume dev`
+- **Turn off**: Turn off a sandbox that is on.\
+  `firecrab vm stop dev`
+- **Delete a sandbox**: Delete a sandbox that is off, and its disk.\
+  `firecrab vm delete dev`
+- **Show the log**: Show the console log of a sandbox and the output of its app.\
+  `firecrab vm logs dev --tail 50`
+- **Open the console**: Connect to the serial console of a sandbox. Ctrl+] leaves.\
+  `firecrab vm console dev`
+
+`IMAGE` is a name from `firecrab image list`.
+`NETWORK` is a name or ID from `firecrab network list`.
+`vm create` and `vm run` also take `--cpu`, `--ram` (MiB) and `--disk-gb`.
+
+## Terminal \{#terminal\}
+
+Open a terminal in a sandbox, or run one command there.
+`firecrab shell` works on macOS.
+
+- **Open a terminal**: Open a terminal in a sandbox. If there is no sandbox, a new one is created.\
+  `firecrab shell`
+
+To run one command, put it after `--`. Example: `firecrab shell dev -- uname -a`
+The first time, it asks to create the Ubuntu sandbox `ubuntu`.
+`--cpu`, `--ram` and `--disk-gb` set the size of a new sandbox.
+`--yes` (`-y`) answers yes to every question.
+
+## Networks \{#network\}
+
+The networks that sandboxes use.
+
+- **List networks**: Show all networks.\
+  `firecrab network list`
+- **Create a network**: Create a new network for sandboxes.\
+  `firecrab network create --name lab --subnet-cidr 172.31.20.0/24`
+- **Delete a network**: Delete an empty network. Use its ID.\
+  `firecrab network delete NETWORK_ID`
+
+## Linux images \{#image\}
+
+The Linux systems that new sandboxes start from.
+
+- **List images**: Show the images you can use and which ones are installed.\
+  `firecrab image list`
+- **Look up an image**: Look at an OCI image without downloading it.\
+  `firecrab image inspect nginx:1.27`
+- **Download an image**: Download an OCI image so that sandboxes can use it.\
+  `firecrab image import nginx:1.27`
+- **Download status**: Show how far the download of an image is.\
+  `firecrab image import-status nginx-1.27`
+- **Delete an image**: Delete an installed image.\
+  `firecrab image delete nginx-1.27`
+
+## Volumes \{#volume\}
+
+Data disks to attach to sandboxes.
+
+- **List volumes**: Show all volumes and the sandboxes they are attached to.\
+  `firecrab volume list`
+- **Create a volume**: Create an empty data volume. The size is in GiB.\
+  `firecrab volume create data --size 10`
+- **Show a volume**: Show the details of one volume.\
+  `firecrab volume inspect data`
+- **Attach to a sandbox**: Attach a volume to a sandbox that is off. Use the ID of the sandbox.\
+  `firecrab volume attach data --vm VM_ID --mount-path /data`
+- **Detach from a sandbox**: Detach a volume from a sandbox that is off. The data stays.\
+  `firecrab volume detach data`
+- **Delete a volume**: Delete a volume and its data.\
+  `firecrab volume delete data`
+
+## Pools and schedules \{#pool-schedule\}
+
+A pool keeps sandboxes ready to be lent.
+A schedule turns sandboxes on and off at set times.
+
+- **List pools**: Show all pools and how many sandboxes they have.\
+  `firecrab pool list`
+- **List schedules**: Show all schedules and when they run next.\
+  `firecrab schedule list`
+
+The other commands for pools and schedules are in **Find a command** in the app, or in `--help`.
+
+## Hosts \{#host\}
+
+Other computers that run Firecrab.
+
+- **Add a host**: Save the address of Firecrab on another computer.\
+  `firecrab host add NAME URL`
+- **List hosts**: Show the saved hosts and the current one.\
+  `firecrab host list`
+- **Make it the current host**: Make all commands use this host.\
+  `firecrab host use NAME`
+- **Check a host**: Check that a host can be reached.\
+  `firecrab host show NAME`
+- **Remove a host**: Remove a saved host from the list.\
+  `firecrab host remove NAME`
+
+`firecrab shell` always uses the service of this computer.
+
+## Service \{#service\}
+
+The Firecrab service that runs the sandboxes.
+On macOS and Windows the service runs in a management VM.
+
+### macOS and Windows \{#service-macos-windows\}
+
+- **Check the service on this computer**: Check that this computer can run the management VM.\
+  `firecrab service doctor`
+- **Install the service**: Install the management VM and the service. This takes a few minutes.\
+  `firecrab service install`
+- **Start the service**: Start the service and wait until it is ready.\
+  `firecrab service start`
+- **Stop the service**: Stop the service. Sandboxes that are on are turned off too.\
+  `firecrab service stop`
+- **Restart the service**: Stop the service and start it again.\
+  `firecrab service restart`
+- **Service status**: Show the state of the service and the management VM.\
+  `firecrab service status`
+- **Find problems**: Find problems of the management VM without changing anything.\
+  `firecrab service debug --logs --tail 100`
+- **Resources**: See or change the CPU, memory, disk and network of the management VM.\
+  `firecrab service resource`
+- **Repair the service**: Repair the service with the management VM and files that are there.\
+  `firecrab service repair`
+- **Remove the service**: Remove the service. With `--purge` the data is deleted too.\
+  `firecrab service uninstall`
+
+### Linux \{#service-linux\}
+
+- **Install the service**: Install the Firecrab service on this computer. This needs the administrator password.\
+  `firecrab service install`
+- **Start the service**: Start the service and wait until it is ready.\
+  `firecrab service start`
+- **Stop the service**: Stop the service. Sandboxes that are on keep running.\
+  `firecrab service stop`
+- **Start when the computer starts**: Start the service whenever the computer starts.\
+  `firecrab service enable`
+- **Remove the service**: Remove the service and the firecrab command. With `--purge` the data is deleted too.\
+  `firecrab service uninstall`
+
+## Checks \{#check\}
+
+How this computer and Firecrab are doing.
+These commands are for Linux.
+On macOS and Windows, use `firecrab service status` and `firecrab service doctor`.
+
+- **Status**: Show the state of the Firecrab service and its API.\
+  `firecrab status`
+- **Check this computer**: Check that this computer can run Firecrab.\
+  `firecrab doctor`
+- **Information**: Show the version and where the settings files are.\
+  `firecrab info`
+
+## Updates \{#update\}
+
+Look for a newer Firecrab and install it.
+
+- **Update**: Check for a new version.\
+  `firecrab update --check`
+- **Install the new version**: Install the new version. The service restarts.\
+  `firecrab update --apply`
+
+In the app, open **Update** from **Find a command**.
+Select **Install the new version** and choose **Run**.

@@ -1,0 +1,71 @@
+---
+sidebar_position: 8
+sidebar_label: Three screens
+title: Three screens
+description: See the same sandboxes in a window, a terminal or a browser
+---
+
+# Three screens
+
+See the same sandboxes in a window, a terminal or a browser.
+All three show the same sandboxes.
+
+## Window \{#window\}
+
+Open Firecrab and its window opens.
+If the tray or menu bar icon is visible, closing the window leaves the app there.
+Choose **Quit** to exit.
+Without a tray, closing the window exits the app. It asks first if work is unfinished.
+
+## Terminal \{#terminal\}
+
+Choose **Menu** > **Open in a terminal**.
+You can also run it in a terminal yourself.
+
+```sh title="macOS (Terminal)"
+/Applications/Firecrab.app/Contents/MacOS/firecrab-ui
+```
+
+```powershell title="Windows (PowerShell)"
+& "$env:ProgramFiles\Firecrab Desktop\firecrab-ui.exe"
+```
+
+```sh title="Linux"
+firecrab-ui
+```
+
+- `Tab` moves between the sidebar and the page.
+- The arrow keys and `Enter` choose an item.
+- `?` shows every key.
+- `w` opens the same view in your browser.
+
+## Browser \{#browser\}
+
+Choose **Menu** > **Open in a browser**.
+In a terminal, add `--web`.
+
+```sh
+firecrab-ui --web
+```
+
+- Keep the terminal open while you use the browser.
+- Press `Ctrl+C` in the terminal to stop the browser service.
+- `--web --no-open` prints the address and opens no browser.
+- `--web --port 7070` uses the port you choose.
+- This page opens on this computer only.
+
+## A server over SSH \{#ssh\}
+
+On a server that you reach over SSH, use the terminal screen.
+`firecrab-ui` comes with the Linux app package (preview).
+A server set up with `install.sh` has only the command and the service, so it does not have `firecrab-ui`.
+First install the Linux app package on that server. See [Install on Linux](./start.mdx#linux).
+Then run `firecrab-ui` in the SSH session.
+
+- The browser view opens only on that server.
+- The windows of Linux apps open only on the computer that runs Firecrab, not in the SSH session.
+
+## Language \{#language\}
+
+Choose **Menu** > **Language** to change the language.
+For one start only, add a language, such as `firecrab-ui --lang en`.

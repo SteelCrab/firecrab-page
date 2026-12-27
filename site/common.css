@@ -1,0 +1,32 @@
+@font-face{font-family:"Space Grotesk";font-weight:500 700;font-display:swap;src:url(./fonts/SpaceGrotesk.woff2)}
+@font-face{font-family:"JetBrains Mono";font-weight:400 700;font-display:swap;src:url(./fonts/JetBrainsMono.woff2)}
+@font-face{font-family:Inter;font-weight:400 700;font-display:swap;src:url(./fonts/Inter.woff2)}
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;unicode-range:U+AC00-D7A3;font-display:swap;src:url(./fonts/Pretendard.woff)}
+/* The colours of the film. Coral belongs to the crab and to the agent, to nothing else. */
+:root{color-scheme:light;--bg:#f7f7f4;--ink:#26251e;--ink2:#4c4a40;--mute:#696658;--edge:#d9d7cd;--line:#e6e4db;--soft:#eceae2;--pane:#fff;--bar:#f2f2ec;--term:#24231e;--tink:#f1efe8;--tmute:#a29e90;--coral:#de2f1c;--on:#2f9e5b;--amber:#b06a00;--ubuntu:#e95420;--alpine:#0d597f;--shadow:0 0 0 1px rgb(38 37 30/.1),0 4px 10px rgb(38 37 30/.05),0 26px 50px -26px rgb(38 37 30/.38);
+--out:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1);--head:"Space Grotesk","Pretendard Variable",sans-serif;--sans:Inter,"Pretendard Variable",system-ui,sans-serif;--mono:"JetBrains Mono","Pretendard Variable",monospace}
+:root[data-theme=dark]{color-scheme:dark;--bg:#171613;--ink:#f3f1ea;--ink2:#cfccc0;--mute:#a09c8f;--edge:#45433a;--line:#2d2b25;--soft:#34322b;--pane:#211f1b;--bar:#2a2823;--term:#0f0e0c;--coral:#ff5b48;--on:#4cc27c;--amber:#e6ab55;--ubuntu:#f0683a;--alpine:#58a6d0;--shadow:0 0 0 1px rgb(255 255 255/.12),0 26px 50px -26px #000}
+
+.fc-header,.fc-footer{max-width:1160px;margin:0 auto;padding:0 28px;font:400 15px/1.6 var(--sans);color:var(--ink2)}
+.fc-header{height:60px;display:flex;align-items:center;gap:26px;width:100%}
+.fc-header a,.fc-footer a{color:inherit;text-decoration:none}
+.fc-header .brand{color:var(--ink);font:700 20px var(--head);letter-spacing:-.02em;display:flex;gap:9px;align-items:center;margin-inline-end:auto}
+.fc-header button,.fc-header summary{color:inherit;cursor:pointer;font:inherit;list-style:none;background:none;border:0}
+.fc-header button{display:grid;place-items:center;padding:7px;border-radius:8px}
+.fc-header button:hover{background:var(--soft)}
+.fc-header svg{display:block}
+.fc-header details{position:relative}
+.fc-header summary::-webkit-details-marker{display:none}
+.fc-header .choices{position:absolute;inset-inline-end:0;top:36px;min-width:152px;max-height:70vh;overflow:auto;display:grid;padding:8px;background:var(--pane);border-radius:12px;box-shadow:var(--shadow)}
+.fc-header .choices a{padding:7px 10px;border-radius:7px}
+.fc-header .choices a:hover,.fc-header .choices a[aria-current]{background:var(--soft)}
+.fc-header :is(a,summary):hover,.fc-footer a:hover{color:var(--ink);text-decoration:underline}
+.fc-footer{padding-block:40px 60px;font-size:14.5px;color:var(--mute)}
+.fc-footer nav{margin-top:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.fc-header .mobile{display:none}
+@media(max-width:680px){
+ .fc-header,.fc-footer{padding-inline:18px}
+ .fc-header{gap:12px}
+ .fc-header .wide{display:none}
+ .fc-header .mobile{display:block}
+}

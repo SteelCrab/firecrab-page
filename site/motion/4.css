@@ -1,0 +1,11 @@
+/* 4: scaled, so they need a layer of their own. Else they jump by a pixel at the end. */
+.editor,.gimp { will-change: scale; }
+.editor .car { width: 2px; background: currentColor; }
+.tools { width: 42px; background: #3a3935; color: #ddd; padding: 10px 5px; display: grid; align-content: space-between; }
+.tools b { padding: 6px; border-radius: 7px; }
+.tools b:first-child { background: #55534d; }
+.cv svg { width: 132px; height: 132px; }
+.cv .crab { width: 100%; height: 100%; }
+/* The tip of the brush is the middle of its picture. */
+svg.brush { width: 72px; height: 72px; transform-origin: center; }
+.brush path:first-child { fill: #ec2323; }

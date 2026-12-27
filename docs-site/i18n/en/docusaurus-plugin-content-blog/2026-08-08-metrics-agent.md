@@ -3,11 +3,8 @@ slug: metrics-agent
 title: "New feature: Metrics Agent"
 authors: [steelcrab]
 tags: [release, firecracker, guide]
-image: /img/m2-icon.png
 date: 2026-08-08T12:00
 ---
-
-![M2](/img/m2-icon.png)
 
 FireCrab now includes **Metrics Agent**. It runs inside each M2 (microVM) guest, samples CPU and
 memory usage on a short interval, and surfaces those numbers in the dashboard list and detail views.

@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Cài đặt",
+    "Tài liệu",
+    "Blog"
+  ],
+  "theme": "Sáng, tối",
+  "skip": "Đến nội dung chính",
+  "h1": [
+    "Bản Linux",
+    "nhỏ gọn trong",
+    "máy của bạn"
+  ],
+  "lead": "Chọn một bản Linux là dùng được. Nếu có lỗi, chỉ cần xóa rồi tạo lại. Máy tính của bạn vẫn như cũ.",
+  "get": "Tải xuống cho macOS",
+  "other": "Hệ điều hành khác",
+  "film": "Xem video 43 giây",
+  "free": "Miễn phí · Mã nguồn mở · Apache 2.0",
+  "tryit": "Dùng thử",
+  "pick": "Chọn bản Linux",
+  "back": "Bản Linux khác",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Bộ nhớ",
+  "filmh": "Firecrab trong 43 giây",
+  "pause": "Tạm dừng",
+  "play": "Phát",
+  "ch": [
+    [
+      "Chỉ cần chọn",
+      "Firecrab tự đặt tên, chọn số CPU và dung lượng bộ nhớ. Gõ vài chữ để xem các image phù hợp cùng biểu tượng.",
+      "Tìm image"
+    ],
+    [
+      "Linux thực thụ",
+      "Mỗi sandbox là một máy tính nhỏ có nhân riêng. Nếu một sandbox hỏng, các sandbox khác vẫn chạy.",
+      "Bên trong sandbox"
+    ],
+    [
+      "Như nhau trên Mac, Windows và Linux",
+      "Cùng một ứng dụng, cùng bộ lệnh, cùng bản Linux. Bản Windows và Linux vẫn đang ở giai đoạn xem trước.",
+      "Cài đặt"
+    ],
+    [
+      "Ứng dụng Linux trong cửa sổ riêng",
+      "Nhấp vào ứng dụng trong sandbox để mở ứng dụng đó trong một cửa sổ trên màn hình.",
+      "Ứng dụng Linux"
+    ],
+    [
+      "Bật vùng chứa bằng một cú nhấp",
+      "Dùng ngay image từ Docker Hub mà không cần chỉnh sửa. Khi vùng chứa chạy, mở địa chỉ localhost của nó.",
+      "Vùng chứa"
+    ],
+    [
+      "AI làm việc trong sandbox",
+      "Giao việc cho Codex hoặc Claude. Bạn quyết định việc nào được làm. Với những việc khác, tác nhân sẽ hỏi trước.",
+      "Quyền của AI"
+    ],
+    [
+      "Tệp của bạn vẫn ở bên ngoài",
+      "Sandbox không thấy ảnh, tài liệu hay mật khẩu của bạn. Kể cả khi bạn xóa sandbox, mọi thứ vẫn còn nguyên.",
+      "Những gì được tách biệt"
+    ],
+    [
+      "Cửa sổ, terminal hoặc trình duyệt",
+      "Chọn giao diện thuận tiện để xem cùng một sandbox. Khi kết nối với máy chủ qua SSH, hãy dùng terminal.",
+      "Ba giao diện"
+    ],
+    [
+      "Xem cách kết nối",
+      "Hình động trong ứng dụng cho thấy mạng và nơi lưu trữ kết nối với nhau ra sao.",
+      "Hướng dẫn ba tầng"
+    ]
+  ],
+  "q": "cơ sở dữ liệu",
+  "found": "Image phù hợp",
+  "defaults": "Tên db · CPU 2 · Bộ nhớ 4 GB",
+  "make": "Tạo và bật",
+  "app": "Chương trình",
+  "sys": "Hệ thống",
+  "kernel": "Nhân",
+  "broken": "Bị hỏng",
+  "mine": "Máy tính của bạn",
+  "again": "Đã tạo lại",
+  "preview": "Xem trước",
+  "apps": "Ứng dụng Linux",
+  "appn": [
+    "Soạn thảo",
+    "GIMP",
+    "Máy tính",
+    "LibreOffice"
+  ],
+  "hello": "Xin chào từ một ứng dụng Linux.",
+  "ct": "Vùng chứa",
+  "shop": "Cửa hàng đã mở",
+  "open": "Mở",
+  "ask": "Tôi bị đăng xuất sau 30 giây. Sửa giúp tôi.",
+  "did": [
+    "Đã đọc nhật ký",
+    "Đã sửa session.ts",
+    "Đã qua 48 kiểm thử"
+  ],
+  "ques": "Khởi động lại api?",
+  "yes": "Cho phép một lần",
+  "no": "Từ chối",
+  "agent": "Tác nhân đang điều khiển",
+  "ok": "Sau 30 giây vẫn đăng nhập",
+  "files": [
+    "Ảnh",
+    "Tài liệu",
+    "Mật khẩu"
+  ],
+  "box": "Sandbox",
+  "faces": [
+    "Cửa sổ",
+    "Terminal",
+    "Trình duyệt"
+  ],
+  "on": "Đang bật",
+  "off": "Đã tắt",
+  "cap9": [
+    "Mạng",
+    "Ổ đĩa",
+    "Các image"
+  ],
+  "moreh": "Tính năng khác",
+  "more": [
+    [
+      "Lịch",
+      "Hẹn giờ bật và tắt."
+    ],
+    [
+      "Mạng",
+      "Kết nối hoặc tách riêng các sandbox. Chỉ mở những cổng cần thiết."
+    ],
+    [
+      "Ổ đĩa",
+      "Có thể giữ dữ liệu khi xóa sandbox."
+    ],
+    [
+      "Các image",
+      "Chuyển image từ Docker Hub thành đĩa Linux."
+    ],
+    [
+      "Video hướng dẫn",
+      "Mỗi lệnh đều có một video ngắn minh họa cách dùng."
+    ],
+    [
+      "18 ngôn ngữ",
+      "Dùng cùng ngôn ngữ cho ứng dụng và trang này."
+    ]
+  ],
+  "inst": "Cài đặt",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 trở lên, macOS 15 trở lên",
+      "Tải xuống (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 hoặc arm64, KVM · .deb, .rpm",
+      "Tải bản xem trước"
+    ],
+    [
+      "Windows",
+      "Intel hoặc AMD, WSL2",
+      "Tải bản xem trước"
+    ]
+  ],
+  "cli": "Chỉ dùng dòng lệnh và dịch vụ trên máy chủ Linux",
+  "copy": "Sao chép",
+  "check": "Khi khởi động lần đầu, ứng dụng sẽ kiểm tra xem máy tính có đáp ứng yêu cầu hay không.",
+  "doch": "Tài liệu",
+  "docs": [
+    [
+      "Các bước đầu tiên",
+      "Từ lúc cài đặt đến khi mở terminal đầu tiên"
+    ],
+    [
+      "Lệnh",
+      "Các lệnh firecrab và video hướng dẫn"
+    ],
+    [
+      "Bên trong sandbox",
+      "Sandbox, nhân, mạng và lưu trữ"
+    ],
+    [
+      "Giới hạn đã biết",
+      "Những gì chưa hoạt động"
+    ],
+    [
+      "Đóng góp",
+      "Mã nguồn và tài liệu"
+    ]
+  ],
+  "foot": "Firecrab là phần mềm mã nguồn mở theo giấy phép Apache License 2.0.",
+  "langs": "Ngôn ngữ khác",
+  "find": "Tìm thêm",
+  "download": "Tải xuống",
+  "linux": "Bản xem trước cho Linux",
+  "windows": "Bản xem trước cho Windows",
+  "copied": "Đã sao chép",
+  "copyError": "Chọn lệnh để sao chép",
+  "againLabel": "Xem lại",
+  "menu": "Trình đơn",
+  "alt": [
+    "Khi tìm “cơ sở dữ liệu”, PostgreSQL hiện đầu tiên.",
+    "Trong lúc tạo lại test, hai sandbox dev và web vẫn chạy.",
+    "Cùng một terminal Ubuntu mở trên cả ba hệ điều hành.",
+    "Trình soạn thảo văn bản và GIMP mở trong hai cửa sổ riêng.",
+    "Khi bật web và db, cửa hàng mở ở địa chỉ localhost:8080.",
+    "Tác nhân sửa lỗi đăng nhập rồi hỏi có được khởi động lại api hay không.",
+    "Sandbox dev vươn tới ảnh, tài liệu và mật khẩu nhưng dừng lại ở ranh giới.",
+    "Cửa sổ, terminal và trình duyệt hiển thị cùng ba sandbox.",
+    "Hai mạng kết nối với máy tính này qua Firecrab."
+  ],
+  "scene": {
+    "scene.image.copy": "Đĩa riêng",
+    "scene.image.disk": "Đĩa 2,1 GB",
+    "scene.network.internet": "Internet",
+    "scene.network.local": "Máy tính này",
+    "scene.volume.deleted": "Đã xóa"
+  },
+  "sceneAlt": [
+    "Ổ đĩa nằm bên ngoài sandbox.",
+    "Firecrab tải từng lớp của image từ kho đăng ký."
+  ]
+}

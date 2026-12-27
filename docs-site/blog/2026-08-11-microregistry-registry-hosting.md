@@ -3,11 +3,8 @@ slug: microregistry-registry-hosting
 title: "새 기능: MicroRegistry로 이미지 설치하기"
 authors: [steelcrab]
 tags: [release, firecracker, guide]
-image: /img/microregistry-icon.png
 date: 2026-08-11T12:00
 ---
-
-![MicroRegistry](/img/microregistry-icon.png)
 
 Firecrab에 **MicroRegistry**가 추가되었습니다.
 
@@ -114,4 +111,4 @@ MicroRegistry가 추가되면서 Firecrab 이미지를 준비하는 과정이 �
 
 ### 참고
 
-- [Firecrab 공개 Registry](https://registry.firecrab.dev/catalog.json)
+- [Firecrab 공개 Registry](https://registry.firecrab.dev/kernel/catalog.json)

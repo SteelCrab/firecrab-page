@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="{{lang}}" dir="{{dir}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{lead}}">
+  <link rel="canonical" href="{{url}}">
+  {{alternates}}
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{lead}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{posterURL}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/icons/firecrab-icon-64.png">
+  <script src="{{js}}"></script>
+  <link rel="stylesheet" href="{{css}}">
+  <script src="{{motion}}" async fetchpriority="low"></script>
+</head>
+<body id="features">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="top">
+  <nav class="fc-header">
+    <a class="brand" href="#features"><img src="/icons/firecrab-icon-64.png" width="28" height="28" alt="">Firecrab</a>
+    {{navigation}}
+    <a href="https://github.com/SteelCrab/firecrab" aria-label="GitHub">{{github}}</a>
+    <button id="theme" class="js" aria-label="{{theme}}" title="{{theme}}">{{sun}}</button>
+    <details><summary aria-label="{{langs}}">{{languageLabel}}</summary>
+      <div class="choices">{{languages}}</div>
+    </details>
+    <details class="mobile"><summary aria-label="{{menu}}">{{hamburger}}</summary>
+      <div class="choices">{{links}}</div>
+    </details>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero"><div class="wrap">
+    <div>
+      <h1>{{heading}}</h1>
+      <p class="lead">{{lead}}</p>
+      <div class="cta">
+        <a class="btn" id="get" href="#install" data-mac="{{get}}" data-linux="{{linux}}" data-windows="{{windows}}">{{arrow}}<span>{{download}}</span></a>
+        <a class="btn q js" href="#install">{{other}}</a>
+      </div>
+      <p class="under"><a href="#film">{{film}}</a><span>{{free}}</span></p>
+    </div>
+    <div class="tryw" id="try" dir="ltr">
+      {{crab}}
+      <div class="win" id="w">
+        <div id="picker">
+          <div class="bar"><i></i><i></i><i></i><span>{{pick}}</span><span class="hint js">{{tryit}}</span></div>
+          <div class="pickgrid">{{tiles}}<a class="pickb" style="--i:7" href="#c1">{{search}}{{find}}</a></div>
+        </div>
+        <div id="result" hidden>
+          <div class="bar"><i></i><i></i><i></i><span class="tab">{{tabLogo}}dev<b class="dot"></b></span>
+            <button class="hint" id="bk">{{back}}</button>
+          </div>
+          <div class="pane"><div class="term on">
+            <div class="id">{{largeLogo}}<div><b>dev</b>
+              <div><em>{{osl}}</em><span id="os-name"></span></div>
+              <div><em>{{cpu}}</em>{{cpus}}</div>
+              <div><em>{{mem}}</em>4 GB</div>
+            </div></div>
+            <div class="nw">dev:~$ <span id="ty"></span><i class="car"></i></div>
+            <div class="tm" id="an"></div>
+          </div></div>
+        </div>
+      </div>
+      <span class="sr" aria-live="polite" id="status"></span>
+    </div>
+  </div></section>
+  <section class="film" id="film"><div class="wrap">
+    <h2>{{filmh}}</h2>
+    <div class="filmbox">
+      <video muted loop playsinline preload="none" poster="{{poster}}" aria-label="{{filmh}}" data-media="{{media}}"></video>
+      <button class="hold js" aria-label="{{play}}" data-play="{{play}}" data-pause="{{pause}}">{{ring}}{{playIcon}}{{pauseIcon}}</button>
+    </div>
+  </div></section>
+  {{chapters}}
+  <section class="sec" id="more"><div class="wrap">
+    <h2>{{moreh}}</h2><div class="cards">{{cards}}</div>
+  </div></section>
+  <section class="sec" id="install"><div class="wrap">
+    <h2>{{inst}}</h2><div class="oss">{{systems}}</div>
+    <div class="cli">{{cli}}
+      <div class="code"><code dir="ltr"><span>curl -fsSL https://firecrab.dev/<wbr>install.sh | bash</span>{{caret}}</code>
+        <button class="js" data-copied="{{copied}}" data-error="{{copyError}}" aria-live="polite">{{copyIcon}}<span>{{copy}}</span></button>
+      </div>
+      <p class="requirements">{{check}}</p>
+    </div>
+  </div></section>
+  <section class="sec" id="docs"><div class="wrap">
+    <h2>{{doch}}</h2><ul class="docs">{{documents}}</ul>
+  </div></section>
+</main>
+<footer>{{walk}}<div class="fc-footer">{{foot}}<nav aria-label="{{langs}}">{{languages}}</nav></div></footer>
+</body>
+</html>

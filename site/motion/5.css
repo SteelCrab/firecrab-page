@@ -1,0 +1,15 @@
+/* 5: the line comes out of the row of web. On a phone the browser stands below, so it goes round the window. */
+.services { left: 0; top: 40px; width: 346px; }
+.store { left: 414px; right: 0; top: 54px; }
+.shop { height: 210px; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; font-weight: 600; }
+.shop svg { will-change: scale; }
+.cable { inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--ink); stroke-width: 2; }
+.cable path+path { display: none; }
+/* A dash without a length, with round ends: a point. */
+.cable .way { stroke: var(--on); stroke-width: 12; stroke-linecap: round; stroke-dasharray: 0 2; }
+@container (width < 520px) {
+  #c5 .services { left: 30px !important; top: 20px; width: 540px !important; }
+  #c5 .store { left: 110px !important; right: 110px !important; top: 404px !important; }
+  .cable path { display: none; }
+  .cable path+path { display: inline; }
+}

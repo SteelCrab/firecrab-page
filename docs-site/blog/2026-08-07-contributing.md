@@ -28,7 +28,7 @@ Firecracker 기반 단일 호스트 microVM 플랫폼 **firecrab**에 기여하�
 `install.sh`로 설치하다 중간에 실패해도 “내 환경만의 문제”로 넘기지 말고, 가능하면 Issue에 올려 주세요. 재현 환경·로그·어느 단계에서 막혔는지만 있어도 큰 도움이 됩니다.
 
 **서로를 존중해 주세요.**
-기여자 간에는 예의를 지켜 주세요. 부정적인 표현보다는 긍정적인 말과 가벼운 이모지를 권장합니다. 🙏
+기여자 간에는 예의를 지켜 주세요. 부정적인 표현보다는 긍정적인 말을 권장합니다.
 
 **겹치는 기여는 함께 맞춥니다.**
 비슷한 기능을 여러 분이 작업 중이면, SteelCrab이 직접 통합을 조율하고 함께 기여한 결과로 남기는 것을 목표로 합니다.
@@ -93,7 +93,7 @@ shellcheck install.sh scripts/firecrab-doctor.sh
 1. [SteelCrab/firecrab](https://github.com/SteelCrab/firecrab)을 fork 하거나 브랜치를 만듭니다.
 2. 가능하면 **한 가지 관심사**에 맞춘 PR을 열어 주세요.
 3. 무엇을 왜 바꿨는지 적고, 관련 Issue가 있으면 링크합니다.
-4. 자세한 절차는 저장소의 [CONTRIBUTING.md](https://github.com/SteelCrab/firecrab/blob/main/CONTRIBUTING.md) · [한국어](https://github.com/SteelCrab/firecrab/blob/main/CONTRIBUTING.ko.md)를 참고하세요.
+4. 자세한 절차는 저장소의 [CONTRIBUTING.md](https://github.com/SteelCrab/firecrab/blob/main/CONTRIBUTING.md)를 참고하세요.
 
 설치, 아키텍처, API 계약은 사이트 [Docs](/docs)와 GitHub 문서에서도 이어집니다.  
-작은 PR 하나, 설치 실패 로그 한 줄도 firecrab을 더 단단하게 만듭니다. 함께해 주세요. 🦀
+작은 PR 하나, 설치 실패 로그 한 줄도 firecrab을 더 단단하게 만듭니다. 함께해 주세요.

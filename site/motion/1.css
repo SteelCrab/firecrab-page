@@ -1,0 +1,17 @@
+/* 1 */
+.find .car { width: 2px; height: 20px; margin-left: -10px; background: currentColor; }
+.found { padding: 14px 14px 4px; font-size: 13.5px; color: var(--mute); }
+.res { height: 48px; }
+.before { position: absolute; inset: 94px 16px auto; }
+/* Scaled, so they need a layer of their own. */
+.found~.res svg { will-change: scale; }
+.plan { right: 0; bottom: 0; display: flex; align-items: center; gap: 18px; padding: 12px 12px 12px 18px; font-size: 14.5px; }
+/* The button and what becomes of it stand on one place: the bar keeps its width. */
+.plan .run { display: grid; align-items: center; }
+.plan .run>* { grid-area: 1/1; }
+.plan .btn { min-height: 40px; padding: 0 15px; font-size: 14.5px; }
+.live { justify-self: end; display: flex; align-items: center; gap: 8px; padding-right: 8px; font-weight: 600; color: var(--success); }
+/* A true circle also in the zoomed picture: the box is a little larger than what is seen of it. */
+.live .dot { margin: 0; clip-path: circle(4.5px); }
+.line { position: absolute; inset: auto 0 0; height: 3px; background: var(--ink); }
+@container (width < 520px) { .art .res { height: 46px; } }

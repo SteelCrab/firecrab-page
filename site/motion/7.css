@@ -1,0 +1,8 @@
+/* 7: the files, one wall close to them, and the three ways of the sandbox that end at the wall. */
+#c7 .vm>span { height: 48px; border-radius: 9px; background: #35332b; display: grid; place-items: center; }
+/* A long name breaks into two lines and stays before the wall. */
+#c7 .fi { width: 174px; height: 52px; line-height: 1.2; hyphens: auto; overflow-wrap: break-word; }
+#c7 .fi .gi { flex: none; }
+#c7 .fi:last-child .gi { will-change: rotate; }
+.reach { position: absolute; left: 214px; right: 262px; border-top: 4px dotted var(--mute); }
+.fence { left: 210px; top: 94px; width: 4px; height: 224px; border-radius: 2px; background: var(--ink); }

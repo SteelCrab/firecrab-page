@@ -7,8 +7,6 @@ tags: [release, firecracker, guide]
 date: 2026-08-07T03:06
 ---
 
-![MicroBoot](/img/microboot-icon.svg)
-
 Firecrab에 **MicroBoot**가 추가되었습니다. 이제 설치된 템플릿이 하나도 없는 새 환경에서도 웹에서 Alpine, Ubuntu, Rocky 템플릿을 부트스트랩할 수 있습니다.
 
 {/* truncate */}

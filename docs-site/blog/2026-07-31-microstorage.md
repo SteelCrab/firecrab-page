@@ -3,13 +3,9 @@ slug: microstorage
 title: "새 기능 출시: MicroStorage"
 authors: [steelcrab]
 tags: [release, firecracker, guide, storage, microstorage]
-# 링크 공유(OG/Twitter) 포스터 = 글 메인 이미지
-image: /img/microstorage-og.png
 # 같은 날 글 정렬용 (표시는 UTC 날짜만 사용)
 date: 2026-07-31T04:00
 ---
-
-![MicroStorage](/img/microstorage-icon.png)
 
 Firecrab에 **MicroStorage** 기능이 추가되었습니다. 이제 VM 디스크를 저장할 호스트의 물리 디스크 또는 마운트 경로를 직접 등록하고, VM별로 저장 위치를 선택할 수 있습니다.
 

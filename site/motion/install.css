@@ -1,0 +1,17 @@
+.os .pic { height: 96px; margin-bottom: 18px; border-radius: 10px; background: var(--bar); }
+.os svg { width: min(200px,100%); margin: auto; }
+.pic .crab { stroke: none; }
+.folder { transform-origin: 152px 85px; }
+.hop { transform-origin: 154px 39px; }
+.pic .inside { fill: var(--soft); }
+.flap { transform-origin: 70px 48px; vector-effect: non-scaling-stroke; }
+.rings { transform-origin: 100px 48px; }
+.os :is(.frame,.rings>*,.prompt) { fill: none; }
+/* Each letter in its own place: joined slashes look like a space in the address. */
+.code code { font: inherit; font-variant-ligatures: none; }
+.code button { display: flex; align-items: center; gap: 6px; }
+/* Copied: the two sheets go, then a check is drawn. */
+.code .ok { stroke-dasharray: 1 2; stroke-dashoffset: 1.01; }
+.code .two { transition: opacity .12s; }
+.code [data-state] .ok { stroke-dashoffset: 0; transition: stroke-dashoffset .3s .08s var(--out); }
+.code [data-state] .two { opacity: 0; }

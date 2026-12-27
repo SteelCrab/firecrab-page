@@ -1,0 +1,48 @@
+---
+sidebar_position: 5
+sidebar_label: Linux apps
+title: Linux apps
+description: Open the Linux apps of a sandbox as windows on your screen
+---
+
+# Linux apps
+
+Open the Linux apps of a sandbox as windows on your screen.
+The windows open on the computer that runs Firecrab.
+
+## What you need \{#requirements\}
+
+| Computer | What it needs |
+| --- | --- |
+| macOS | Install Homebrew. Install `cocoa-way` and `waypipe-darwin` with the command that the app shows. |
+| Linux | Use a Wayland session. Install `waypipe`. |
+| Windows | Use WSLg. Install `waypipe`. |
+
+The app tells you when something is missing.
+The sandbox needs to be set up too. When the app shows **Set up**, choose it.
+
+## Open \{#open\}
+
+1. Turn on the sandbox.
+2. Select **Linux apps** in the sandbox.
+3. Choose an app under **Installed**. Its window opens.
+
+## Add \{#add\}
+
+1. Choose **Add**.
+2. Type a name in **Find a program**. Linux programs have English names. Try gimp or inkscape.
+3. Choose **Install**.
+4. Check the download size and the changes, then go on.
+
+## Update and remove \{#update\}
+
+- **Updates** shows the apps that have a new version. **Update all** updates them at once.
+- **Uninstall** removes an app. Your files and settings in the sandbox home folder stay in place.
+- The launchers of apps are in Launchpad on macOS, in the Start menu on Windows and in the Applications menu on Linux. **Remove launcher** removes one.
+
+## What does not work yet \{#limits\}
+
+- Programs that need X11 cannot open. Firecrab does not show X11 windows yet.
+- You cannot type with an input method (Korean, Japanese, Chinese and others) into the window of a Linux app.
+- Packages that redirect to Snap are not installed. Choose the native package of the distribution.
+- No window opens where you are connected over SSH. Windows open only on the computer that runs Firecrab.

@@ -3,11 +3,8 @@ slug: microregistry-registry-hosting
 title: "New feature: Install images with MicroRegistry"
 authors: [steelcrab]
 tags: [release, firecracker, guide]
-image: /img/microregistry-icon.png
 date: 2026-08-11T12:00
 ---
-
-![MicroRegistry](/img/microregistry-icon.png)
 
 FireCrab now includes **MicroRegistry**.
 
@@ -126,4 +123,4 @@ create a MicroVM right away.
 
 ### Reference
 
-- [FireCrab public Registry](https://registry.firecrab.dev/catalog.json)
+- [FireCrab public Registry](https://registry.firecrab.dev/kernel/catalog.json)

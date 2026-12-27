@@ -28,7 +28,7 @@ The project is structurally complex and aims to be usable in enterprise-style en
 If `install.sh` fails mid-way, do not assume “it is only my machine.” Please open an Issue when you can. Repro environment, logs, and which step failed are already a big help.
 
 **Be kind to each other.**
-Please keep contributor discussion respectful. Prefer positive wording and a light emoji over harsh negatives. 🙏
+Please keep contributor discussion respectful. Prefer positive wording over harsh negatives.
 
 **Overlapping work is coordinated together.**
 When similar features are in flight, SteelCrab aims to integrate them and keep the result as shared credit.
@@ -93,7 +93,7 @@ shellcheck install.sh scripts/firecrab-doctor.sh
 1. Fork [SteelCrab/firecrab](https://github.com/SteelCrab/firecrab) or open a branch if you have write access.
 2. Prefer a focused PR — one concern per change when practical.
 3. Describe what changed and why, and link related issues.
-4. Full detail lives in the repo: [CONTRIBUTING.md](https://github.com/SteelCrab/firecrab/blob/main/CONTRIBUTING.md) · [한국어](https://github.com/SteelCrab/firecrab/blob/main/CONTRIBUTING.ko.md).
+4. Full detail lives in the repo: [CONTRIBUTING.md](https://github.com/SteelCrab/firecrab/blob/main/CONTRIBUTING.md).
 
 Architecture, install, and API contracts continue on [Docs](/docs) and in the GitHub repository.
-A small PR or a single install-failure log still makes firecrab sturdier. Welcome aboard. 🦀
+A small PR or a single install-failure log still makes firecrab sturdier. Welcome aboard.

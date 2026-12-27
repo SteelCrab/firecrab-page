@@ -1,0 +1,16 @@
+/* The pen that goes over a line. In the still picture its ink is dry. */
+.docs li { position: relative; }
+.docs li::before { content: ''; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--ink); opacity: 0; }
+.docs a::after { content: ''; display: inline-block; width: 15px; height: 11px; margin-inline: 9px -24px; background: currentColor; opacity: 0; translate: -6px 0; clip-path: polygon(0 41%,76% 41%,52% 9%,60% 0,100% 50%,60% 100%,52% 91%,76% 59%,0 59%); }
+[dir=rtl] .docs a::after { scale: -1 1; translate: 6px 0; }
+/* The whole row is the link. */
+@media (min-width:681px) {
+  .docs li { padding: 0; }
+  .docs a { grid-area: 1/1/2/-1; padding: 15px 0; padding-inline-end: calc(100% - 230px); }
+  .docs span { grid-area: 1/2; padding: 15px 0; pointer-events: none; }
+}
+@media (hover:hover) {
+  .docs :is(a,span),.docs a::after { transition: translate .2s var(--out),opacity .2s ease; }
+  .docs li:hover :is(a,span) { translate: 6px 0; }
+  .docs li:hover a::after { opacity: 1; translate: 0; }
+}

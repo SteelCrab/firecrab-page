@@ -1,140 +1,62 @@
-# FireCrab Page
+# Firecrab Page
 
-FireCrab promotional page for a Firecracker-focused lightweight MicroVM management platform.
+Firecrab's main pages, documentation and blog share one static output directory.
+The homepage generator runs on Node.js 22. Docusaurus has its own lock file in `docs-site/`.
 
-Two apps live in this repository and are served from one domain:
+| Path | Source |
+| --- | --- |
+| `/`, `/en/` | `site/page.html`, `site/i18n/`, `site/art/` |
+| `/docs`, `/blog` | `docs-site/docs/`, `docs-site/blog/` |
+| `/en/docs`, `/en/blog` | `docs-site/i18n/en/` |
+| `/ja/`, `/zh-Hans/`, `/id/`, `/es/` docs and blog routes | English content with a language notice |
 
-| Path | App | Source |
-| --- | --- | --- |
-| `/` | Landing page (Vite + React SPA) | `src/` |
-| `/docs` | Documentation (Docusaurus) | `docs-site/docs/` |
-| `/blog` | Blog (Docusaurus) | `docs-site/blog/` |
-| `/en/docs`, `/en/blog` | English locale | `docs-site/i18n/en/` |
-| `/ja/…`, `/zh-Hans/…`, `/id/…`, `/es/…` | Japanese, Chinese, Indonesian, Spanish locales | English content for now, see [Languages](#languages) |
+## Local preview
 
-The docs site runs at `baseUrl: '/'` and splits its two plugins with
-`docs.routeBasePath: '/docs'` and `blog.routeBasePath: '/blog'`, so docs and blog are
-sibling top-level routes. Because both apps then share the site root, Vite emits its
-bundle to `app-assets/` (`vite.config.ts`) and leaves `assets/` to Docusaurus.
-Korean is the default locale. Both apps share one top navigation, see
-[Shared header](#shared-header).
-
-## Development
-
-```bash
-npm install
-npm run dev        # landing + prebuilt docs/blog (all languages) on port 5173
-
-npm run dev:landing # landing only; expects an existing docs-site/build for docs routes
-npm run dev:docs    # live Docusaurus editing for the default Korean locale
+```sh
+npm ci
+npm run build:preview
+npm test
+npm run preview
 ```
 
-The unified `npm run dev` builds every Docusaurus locale once, then serves `/`, `/docs`,
-`/blog`, and the same routes under each language prefix (`/en/docs`, `/ja/blog`, …) from the
-Vite origin. Restart it after editing docs or blog content. Use `npm run dev:docs` when live-reloading documentation is more important
-than testing the unified origin.
+Open `http://127.0.0.1:5173/`. The tests need the combined build and headless Chromium. Set `CHROMIUM_PATH` to the executable if Playwright cannot find it. The tests start and stop their own loopback server.
 
-`docs-site/` has its own `package.json` so the landing page (React 18) and Docusaurus
-(React 19) do not share a dependency tree.
+- `npm run build:site` generates just the homepages. This replaces `dist/`.
+- `npm run build:docs` installs locked documentation dependencies when absent and builds all six existing locales.
+- `node scripts/merge-docs-build.mjs` combines the two builds. It checks for conflicting index pages before copying anything. It combines the sitemaps and allows the Docusaurus theme script by its content hash.
+- `npm run dev:docs` starts the Docusaurus development server.
 
-## Build
+## Main pages
 
-```bash
-npm run build      # landing + docs, merged into dist/
-npm run build:docs # docs site only
+The 18 language tags and labels live in `site/languages.json`. Only languages with a matching JSON file in `site/i18n/` appear in navigation and alternate links. Korean lives at the root. The language selector stores the choice in `firecrab-language`. Only the root negotiates the browser language.
+
+`site/common.css` supplies the color palette, fonts and navigation for both builds. The main page loads one stylesheet and one script, then a second script for the moving pictures. The HTML includes each illustration's final frame. The three app scenes in `site/scenes/` use the same time evaluator in Node and the browser. Their labels live under `scene` in the translations. Update the Korean font subset when adding Hangul.
+
+`site/motion/engine.mjs` plays the moving pictures with the Web Animations API. Each file `site/motion/<name>.mjs` describes the way to the final frame of `site/art/<name>.mjs`. A `site/motion/<name>.css` beside it goes into the one stylesheet: start its selectors with a class or an `id` of its own section. Scenes take their curves from `site/motion/curves.mjs`. The page stays complete without the second script and with reduced motion. Look at a scene without waiting for it:
+
+```sh
+npm run build:site
+node scripts/motion-shots.mjs 4 --lang ko --theme light --width 1280 --at 0,400,900,end --out sheet.png
+node scripts/motion-shots.mjs 4 --film scene.webp
 ```
 
-`npm run build` checks the landing translations (`npm run check:i18n`), type-checks and
-builds the SPA, installs and builds the docs site (six locales), then merges
-`docs-site/build` into `dist/` via `scripts/merge-docs-build.mjs`. The merge must stay
-after `vite build` because Vite empties `dist/` first. The script refuses to run if the
-docs build produced an `index.html`, which would overwrite the landing page.
+The tool needs `uv` to join the frames. `scripts/engine.test.mjs` checks the engine with small test scenes. `scripts/motion.test.mjs` checks every scene of the page: final frame, reduced motion, no script, playing time, edges and script sizes.
 
-## Deployment (Cloudflare Workers + static assets)
+Replace the Korean and English posters, WebM and MP4 files together in `public/media/`. Keep the filenames stable. Check the localized descriptions whenever the film changes.
 
-Git-connected Workers Builds (dashboard) runs:
+## Release builds
 
-| Setting | Value |
-| --- | --- |
-| Build command | `npm run build` |
-| Deploy command | `npx wrangler deploy` |
-| Root directory | repository root |
-| Production branch | `main` |
-| Node.js version | from `.node-version` (22) |
+The preview uses the project's release listing until a release manifest is available. A production build requires a release. Publish the release first, then get its JSON from the REST API. `gh release view --json` gives another shape, which the importer refuses.
 
-Repo config lives in `wrangler.jsonc`:
+```sh
+gh api repos/SteelCrab/firecrab/releases/tags/v0.5.0 > /tmp/firecrab-release.json
+node scripts/release.mjs /tmp/firecrab-release.json
+npm run build
+npm test
+```
 
-| Field | Value | Why |
-| --- | --- | --- |
-| `assets.directory` | `./dist` | Final merge of Vite landing + Docusaurus |
-| `assets.not_found_handling` | `404-page` | Serve Docusaurus `404.html` for missing paths |
+The importer checks the archive names for each processor and package format and rejects drafts. It records the tag, asset inventory and selected filenames in `site/release.json`. The build validates every selected file against that inventory without network access. Refresh the manifest if the assets change. Confirm the packaging conventions in `scripts/release.mjs` before release.
 
-Do **not** set `not_found_handling` to `single-page-application`. That rewrites every
-unknown path to the landing `index.html` and would hide `/docs` and `/blog` when a
-file is missing (and break real 404s). Workers also apply `dist/_headers` natively
-(same rules as Pages); Vite copies `public/_headers` into `dist/`.
+## Hosting
 
-After the first successful deploy, attach the custom domain `firecrab.dev` to this
-Worker in the dashboard (or via routes) so production traffic hits the new deployment.
-
-## Content sources
-
-The landing page and docs overview track [SteelCrab/firecrab](https://github.com/SteelCrab/firecrab)
-(`README*.md`, `CHANGELOG.md`, `public-docs/`). When that project ships a release, update these together:
-
-| What | Where |
-| --- | --- |
-| Version pill (landing and docs header) and release link | `version` in `src/shared/siteHeader.json`, plus `version` in `package.json` |
-| Feature, component, and comparison copy | `src/landing/landingData.ts` (Korean/English inline, other languages in `src/landing/i18n/messages.ts`) |
-| Install and run guide (Linux, macOS, Windows) | `src/landing/installGuide.ts`, taken from the firecrab `README.md` |
-| Architecture: intro animation and the two diagrams | `public/firecrab-demo.gif` and `public/architecture/*.svg`, copied from `assets/dashboard/` and `assets/architecture/` in the firecrab repository; text in `architectureBlocks` of `src/landing/landingData.ts` |
-| Docs overview | `docs-site/docs/intro.mdx` and `docs-site/i18n/en/.../current/intro.mdx` |
-
-Only the two architecture diagrams have Korean variants (the firecrab `README.ko.md` uses them);
-every other language shows the English diagrams, like the other READMEs. Boot-time and memory
-figures quote Firecracker's published specification (boot ≤ 125 ms, VMM overhead ≤ 5 MiB), not a
-FireCrab measurement.
-
-## Languages
-
-Six languages: Korean (default), English, Japanese, Chinese, Indonesian, Spanish. The list
-(`languages` in `src/shared/siteHeader.json`) is the one source for the landing, the docs/blog
-build, the language menus, and the dev server routing; `src/shared/language.ts` holds the shared
-language preference, so both apps pick the same language (saved choice, else browser language).
-To add a language, add it to the JSON, translate the labels there, add its rows to
-`src/landing/i18n/messages.ts` (the check script lists what is missing), and give it a
-`docs-site/i18n/<locale>/code.json`.
-
-| Part | How it is translated |
-| --- | --- |
-| Landing | Korean and English inline, `t('한국어', 'English')`. Japanese, Chinese, Indonesian and Spanish are looked up by the English text in `src/landing/i18n/messages.ts`. `npm run check:i18n` (part of `npm run build`) fails when a string is missing or a translation changes `` `code` ``, links, `**bold**` or `{placeholders}`. |
-| Docs and blog pages | Korean in `docs-site/docs/` and `docs-site/blog/`, English in `docs-site/i18n/en/`. The other four languages have no translated pages yet, so `docusaurus.config.ts` points them at the English files (`docsPath`, `blogPath`). A file placed in `docs-site/i18n/<locale>/docusaurus-plugin-content-{docs,blog}/` overrides the English one for that language only. |
-| Docs and blog chrome | Docusaurus' built-in theme translations, `siteHeader.json` (header), the `tx()` strings in `docs-site/docusaurus.config.ts` (footer, blog title), and `docs-site/i18n/<locale>/code.json` (the share button). |
-
-Write internal Markdown links without a language prefix (`/docs`, not `/en/docs`): Docusaurus
-adds the prefix of the current language, and a hard-coded one breaks every other language.
-
-## Shared header
-
-The landing page and the docs/blog show the same top navigation, so it is defined once:
-
-| What | Where |
-| --- | --- |
-| Content: version, repository, languages, links, labels in every language | `src/shared/siteHeader.json` |
-| Style, including the breakpoints (menu button at 996px, Docusaurus' own mobile threshold) | `src/shared/site-header.css`, imported by `src/landing/LandingPage.tsx` and `docs-site/src/css/custom.css` |
-| Markup, landing | `src/landing/SiteHeader.tsx`, `src/landing/LanguageMenu.tsx` |
-| Markup, docs/blog | `docs-site/src/components/SiteHeader/`, wired in by `navbar.items` (`custom-fc*`) in `docusaurus.config.ts` and the `Navbar/Content`, `Navbar/MobileSidebar/*` and `NavbarItem/ComponentTypes` theme overrides |
-
-Both render the same class names (`fc-*`), so a change to the markup contract has to be made in
-both places. The docs copy of the five icons is in `components/SiteHeader/icons.tsx` (the
-landing uses `lucide-react`). Links from the docs header to the landing page are plain `<a>`
-elements, because `/` is not a Docusaurus route.
-
-## Stack
-
-- React
-- TypeScript
-- Vite
-- Docusaurus
-- Lucide React
-- Simple Icons
+Cloudflare Workers serves `dist/` with the `404-page` behavior in `wrangler.jsonc`. The production branch is `main`. Merging into it triggers deployment. The build copies `public/_headers` and `public/_redirects`. Only content-hashed asset directories use immutable caching.

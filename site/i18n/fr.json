@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Installer",
+    "Docs",
+    "Blog"
+  ],
+  "theme": "Clair ou sombre",
+  "skip": "Aller au contenu",
+  "h1": [
+    "Un petit Linux",
+    "dans votre",
+    "ordinateur"
+  ],
+  "lead": "Choisissez un Linux, il démarre. En cas de panne, supprimez-le et créez-en un autre. Rien ne change sur votre ordinateur.",
+  "get": "Télécharger pour macOS",
+  "other": "Autres systèmes",
+  "film": "Voir la vidéo (43 s)",
+  "free": "Gratuit · Open source · Apache 2.0",
+  "tryit": "Essayez",
+  "pick": "Choisir un Linux",
+  "back": "Autre Linux",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Mémoire",
+  "filmh": "Firecrab en 43 secondes",
+  "pause": "Pause",
+  "play": "Lire",
+  "ch": [
+    [
+      "Il suffit de choisir",
+      "Firecrab choisit le nom, le nombre de CPU et la mémoire. Tapez quelques lettres pour voir les images qui correspondent, avec leurs icônes.",
+      "Trouver des images"
+    ],
+    [
+      "Un vrai Linux",
+      "Un bac à sable est un petit ordinateur avec son propre noyau. Si l’un tombe en panne, les autres continuent de fonctionner.",
+      "Dans un bac à sable"
+    ],
+    [
+      "Pareil sur Mac, Windows et Linux",
+      "La même app, les mêmes commandes, le même Linux. Les versions Windows et Linux sont encore en préversion.",
+      "Installer"
+    ],
+    [
+      "Vos apps Linux dans des fenêtres",
+      "Cliquez sur une app dans le bac à sable. Elle s’ouvre dans une fenêtre sur votre écran.",
+      "Apps Linux"
+    ],
+    [
+      "Des conteneurs en un clic",
+      "Utilisez les images de Docker Hub telles quelles. Une fois le conteneur démarré, ouvrez son adresse sur localhost.",
+      "Conteneurs"
+    ],
+    [
+      "L’IA travaille dans le bac à sable",
+      "Confiez une tâche à Codex ou à Claude. Vous décidez des actions autorisées. Pour le reste, ils vous demandent d’abord votre accord.",
+      "Les droits de l’IA"
+    ],
+    [
+      "Vos fichiers restent à l’extérieur",
+      "Un bac à sable ne voit ni vos photos, ni vos documents, ni vos mots de passe. Même si vous supprimez le bac à sable, ils restent en place.",
+      "Ce qui reste isolé"
+    ],
+    [
+      "Fenêtre, terminal ou navigateur",
+      "Retrouvez les mêmes bacs à sable dans la vue de votre choix. Sur un serveur accessible par SSH, utilisez le terminal.",
+      "Trois vues"
+    ],
+    [
+      "Comment tout est relié",
+      "Des animations dans l’app montrent les liens entre les réseaux et le stockage.",
+      "Tutoriel à trois niveaux"
+    ]
+  ],
+  "q": "base de données",
+  "found": "Images correspondantes",
+  "defaults": "Nom db · CPU 2 · Mémoire 4 Go",
+  "make": "Créer et allumer",
+  "app": "Programmes",
+  "sys": "Système",
+  "kernel": "Noyau",
+  "broken": "En panne",
+  "mine": "Votre ordinateur",
+  "again": "Recréé",
+  "preview": "Aperçu",
+  "apps": "Apps Linux",
+  "appn": [
+    "Éditeur de texte",
+    "GIMP",
+    "Calculatrice",
+    "LibreOffice"
+  ],
+  "hello": "Bonjour depuis Linux.",
+  "ct": "Conteneurs",
+  "shop": "La boutique est ouverte",
+  "open": "Ouvrir",
+  "ask": "Ma session se ferme au bout de 30 secondes. Corrige ça.",
+  "did": [
+    "J’ai lu les journaux",
+    "J’ai modifié session.ts",
+    "48 tests réussis"
+  ],
+  "ques": "Relancer api ?",
+  "yes": "Autoriser une fois",
+  "no": "Refuser",
+  "agent": "L’agent a la main",
+  "ok": "La session reste ouverte après 30 secondes",
+  "files": [
+    "Photos",
+    "Documents",
+    "Mots de passe"
+  ],
+  "box": "Bac à sable",
+  "faces": [
+    "Fenêtre",
+    "Terminal",
+    "Navigateur"
+  ],
+  "on": "Allumé",
+  "off": "Éteint",
+  "cap9": [
+    "Réseaux",
+    "Volumes",
+    "Images"
+  ],
+  "moreh": "Autres fonctions",
+  "more": [
+    [
+      "Planifications",
+      "Programmez le démarrage et l’arrêt."
+    ],
+    [
+      "Réseaux",
+      "Reliez les bacs à sable ou isolez-les. N’ouvrez que les ports nécessaires."
+    ],
+    [
+      "Volumes",
+      "Conservez vos données même si vous supprimez le bac à sable."
+    ],
+    [
+      "Images",
+      "Transformez les images de Docker Hub en disques Linux."
+    ],
+    [
+      "Vidéos d’aide",
+      "Une courte animation explique chaque commande."
+    ],
+    [
+      "18 langues",
+      "Utilisez la même langue dans l’app et sur cette page."
+    ]
+  ],
+  "inst": "Installer",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 ou ultérieur, macOS 15 ou ultérieur",
+      "Télécharger (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 ou arm64, KVM · .deb, .rpm",
+      "Télécharger la préversion"
+    ],
+    [
+      "Windows",
+      "Intel ou AMD, WSL2",
+      "Télécharger la préversion"
+    ]
+  ],
+  "cli": "Ligne de commande et service seuls sur un serveur Linux",
+  "copy": "Copier",
+  "check": "Au premier démarrage, l’app vérifie si votre ordinateur est compatible.",
+  "doch": "Documentation",
+  "docs": [
+    [
+      "Premiers pas",
+      "De l’installation au premier terminal"
+    ],
+    [
+      "Commandes",
+      "Les commandes firecrab les plus utiles et leurs vidéos"
+    ],
+    [
+      "Dans un bac à sable",
+      "Bacs à sable, noyaux, réseaux, stockage"
+    ],
+    [
+      "Limites connues",
+      "Ce qui ne fonctionne pas encore"
+    ],
+    [
+      "Contribuer",
+      "Code et documentation"
+    ]
+  ],
+  "foot": "Firecrab est un logiciel open source sous licence Apache License 2.0.",
+  "langs": "Autres langues",
+  "find": "Voir plus",
+  "download": "Télécharger",
+  "linux": "Préversion pour Linux",
+  "windows": "Préversion pour Windows",
+  "copied": "Copié",
+  "copyError": "Sélectionnez la commande pour la copier",
+  "againLabel": "Revoir",
+  "menu": "Menu",
+  "alt": [
+    "La recherche « base de données » affiche PostgreSQL en premier.",
+    "Les bacs à sable dev et web continuent de fonctionner pendant la recréation de test.",
+    "Le même terminal Ubuntu s’ouvre sur les trois systèmes.",
+    "L’éditeur de texte et GIMP s’ouvrent dans deux fenêtres distinctes.",
+    "Au démarrage de web et db, la boutique s’ouvre sur localhost:8080.",
+    "L’agent corrige un problème de connexion et demande à redémarrer api.",
+    "Le bac à sable dev tente d’atteindre les photos, les documents et les mots de passe, mais s’arrête à la barrière.",
+    "Les mêmes trois bacs à sable apparaissent dans la fenêtre, le terminal et le navigateur.",
+    "Deux réseaux sont reliés à cet ordinateur par Firecrab."
+  ],
+  "scene": {
+    "scene.image.copy": "Disque dédié",
+    "scene.image.disk": "Disque 2,1 Go",
+    "scene.network.internet": "Internet",
+    "scene.network.local": "Cet ordi",
+    "scene.volume.deleted": "Supprimé"
+  },
+  "sceneAlt": [
+    "Un volume est un disque extérieur au bac à sable.",
+    "Firecrab télécharge l’image depuis le registre, couche par couche."
+  ]
+}

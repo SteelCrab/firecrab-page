@@ -1,0 +1,15 @@
+/* What turns or grows does it around its own point. */
+.beat,.play,.play path,.hour { transform-box: fill-box; transform-origin: center; }
+.beat { vector-effect: non-scaling-stroke; }
+.cards .pic { position: relative; width: 132px; height: 76px; margin-bottom: 16px; }
+.rays { transform-origin: 108px 20px; }
+.pic .shade { fill: var(--bg); }
+.hand { transform-origin: 31px 44px; }
+.door { transform-origin: 68px 30px; }
+.box { transform-origin: 64px 51px; }
+.play { fill: var(--ink); }
+.pic .all { stroke-width: 3.4; stroke-dasharray: 0 7.4; }
+.pic b { position: absolute; inset: 2px 0 auto; font: 600 17px/44px var(--sans); text-align: center; }
+/* From right to left the narrow pictures stand flush with their heading too. */
+[dir=rtl] .cards :is(:nth-child(3),:nth-child(4)) .pic { left: 43px; }
+[dir=rtl] .cards :nth-child(5) .pic { left: 32px; }

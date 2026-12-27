@@ -1,0 +1,21 @@
+/* 8: the point is the same element in all three faces: one move changes all of them. Its ring is drawn in the last size, so the line stays thin. */
+#c8 { --lit: var(--on); }
+#c8 .term { --lit: #6fcf97; }
+/* Each point has its own layer: so it is round also when the picture is zoomed. */
+#c8 .dot { position: relative; margin: 0 0 0 auto; width: 9px; height: 9px; border-radius: 50%; clip-path: none; background: var(--lit); will-change: scale; }
+#c8 .now .dot:after { content: ''; position: absolute; inset: -7px; border: 1.5px solid var(--lit); border-radius: 50%; opacity: 0; }
+#c8 .l1 { padding: 0 6px; }
+#c8 .slot { flex: 1; display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border-radius: 8px; }
+.tuib p { position: relative; }
+.tuib p span { display: grid; grid-template-columns: auto auto; gap: 8px; align-items: center; color: var(--lit); }
+.tuib p i { grid-area: 1/2; font-style: normal; }
+.tuib p .way { color: var(--tmute); }
+/* The last key lights up when it is pressed: the same arrow, dark on light. */
+#c8 .keys { position: relative; font-style: normal; }
+#c8 .keys b { position: absolute; inset: -1px -5px -1px auto; padding: 0 5px; border-radius: 4px; background: var(--tink); color: #0f0e0c; }
+@container (width < 520px) {
+  #c8 .art { height: auto; }
+  #c8 :is(.tag,.face) { position: static; margin: 0 48px 8px; }
+  #c8 .face+.tag { margin-top: 36px; }
+  #c8 .dot { width: 12px; height: 12px; }
+}

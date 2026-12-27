@@ -1,0 +1,230 @@
+{
+  "nav": [
+    "Installieren",
+    "Doku",
+    "Blog"
+  ],
+  "theme": "Hell oder dunkel",
+  "skip": "Zum Inhalt",
+  "h1": [
+    "Ein kleines",
+    "Linux auf",
+    "Ihrem Rechner"
+  ],
+  "lead": "Wählen Sie ein Linux aus. Es startet. Geht etwas schief, löschen Sie es und erstellen ein neues. Ihr Rechner bleibt unverändert.",
+  "get": "Für macOS herunterladen",
+  "other": "Andere Systeme",
+  "film": "Film ansehen (43 Sek.)",
+  "free": "Kostenlos · Open Source · Apache 2.0",
+  "tryit": "Ausprobieren",
+  "pick": "Linux auswählen",
+  "back": "Anderes Linux",
+  "osl": "Linux",
+  "cpu": "CPU",
+  "cpus": "2",
+  "mem": "Arbeitsspeicher",
+  "filmh": "Firecrab in 43 Sekunden",
+  "pause": "Pause",
+  "play": "Start",
+  "ch": [
+    [
+      "Einfach auswählen",
+      "Firecrab legt Name, CPU und Arbeitsspeicher fest. Tippen Sie ein paar Buchstaben ein, um passende Images mit ihren Symbolen zu sehen.",
+      "Images finden"
+    ],
+    [
+      "Ein echtes Linux",
+      "Jede Sandbox ist ein kleiner Rechner mit eigenem Kernel. Fällt eine aus, laufen die anderen weiter.",
+      "So ist eine Sandbox aufgebaut"
+    ],
+    [
+      "Gleich auf Mac, Windows und Linux",
+      "Dieselbe App, dieselben Befehle, dasselbe Linux. Unter Windows und Linux ist die App noch eine Vorabversion.",
+      "Installieren"
+    ],
+    [
+      "Linux-Apps im eigenen Fenster",
+      "Ein Klick auf eine App in der Sandbox öffnet sie in einem Fenster auf Ihrem Bildschirm.",
+      "Linux-Apps"
+    ],
+    [
+      "Container per Klick starten",
+      "Images von Docker Hub lassen sich direkt verwenden. Nach dem Start ist der Container unter seiner localhost-Adresse erreichbar.",
+      "Container"
+    ],
+    [
+      "Die KI arbeitet in der Sandbox",
+      "Geben Sie Codex oder Claude eine Aufgabe. Sie entscheiden, was erlaubt ist. Für alles andere fragen die Agenten vorher nach.",
+      "Berechtigungen der KI"
+    ],
+    [
+      "Ihre Dateien bleiben draußen",
+      "Eine Sandbox sieht Ihre Fotos, Dokumente und Passwörter nicht. Auch wenn Sie die Sandbox löschen, bleibt all das erhalten.",
+      "Was getrennt bleibt"
+    ],
+    [
+      "Fenster, Terminal oder Browser",
+      "In jeder Ansicht sehen Sie dieselben Sandboxen. Auf einem Server nutzen Sie über SSH die Terminalansicht.",
+      "Drei Ansichten"
+    ],
+    [
+      "So hängt alles zusammen",
+      "Animationen in der App zeigen, wie Netzwerke und Speicher verbunden sind.",
+      "Drei-Schichten-Tutorial"
+    ]
+  ],
+  "q": "Datenbank",
+  "found": "Passende Images",
+  "defaults": "Name db · CPU 2 · RAM 4 GB",
+  "make": "Erstellen und einschalten",
+  "app": "Programme",
+  "sys": "System",
+  "kernel": "Kernel",
+  "broken": "Defekt",
+  "mine": "Ihr Rechner",
+  "again": "Neu erstellt",
+  "preview": "Vorschau",
+  "apps": "Linux-Apps",
+  "appn": [
+    "Texteditor",
+    "GIMP",
+    "Taschenrechner",
+    "LibreOffice"
+  ],
+  "hello": "Hallo aus einer Linux-App.",
+  "ct": "Container",
+  "shop": "Der Shop ist geöffnet",
+  "open": "Öffnen",
+  "ask": "Nach 30 Sekunden werde ich abgemeldet. Behebe das.",
+  "did": [
+    "Protokolle gelesen",
+    "session.ts geändert",
+    "48 Tests bestanden"
+  ],
+  "ques": "api neu starten?",
+  "yes": "Einmal erlauben",
+  "no": "Ablehnen",
+  "agent": "Der Agent hat die Kontrolle",
+  "ok": "Nach 30 Sekunden noch angemeldet",
+  "files": [
+    "Fotos",
+    "Dokumente",
+    "Passwörter"
+  ],
+  "box": "Sandbox",
+  "faces": [
+    "Fenster",
+    "Terminal",
+    "Webbrowser"
+  ],
+  "on": "Ein",
+  "off": "Aus",
+  "cap9": [
+    "Netzwerke",
+    "Volumes",
+    "Images"
+  ],
+  "moreh": "Weitere Funktionen",
+  "more": [
+    [
+      "Zeitpläne",
+      "Start und Stopp zur gewünschten Zeit."
+    ],
+    [
+      "Netzwerke",
+      "Sandboxen verbinden oder voneinander trennen. Nur die nötigen Ports öffnen."
+    ],
+    [
+      "Volumes",
+      "Die Daten können beim Löschen der Sandbox erhalten bleiben."
+    ],
+    [
+      "Images",
+      "Firecrab macht aus Images von Docker Hub Linux-Datenträger."
+    ],
+    [
+      "Kurzanleitungen",
+      "Ein kurzer Film erklärt jeden Befehl."
+    ],
+    [
+      "18 Sprachen",
+      "Nutzen Sie die App und diese Seite in derselben Sprache."
+    ]
+  ],
+  "inst": "Installieren",
+  "os": [
+    [
+      "macOS",
+      "Apple M3 oder neuer, macOS 15 oder neuer",
+      "Herunterladen (.dmg)"
+    ],
+    [
+      "Linux",
+      "x86_64 oder arm64, KVM · .deb, .rpm",
+      "Vorabversion herunterladen"
+    ],
+    [
+      "Windows",
+      "Intel oder AMD, WSL2",
+      "Vorabversion herunterladen"
+    ]
+  ],
+  "cli": "Nur Befehlszeile und Dienst auf einem Linux-Server",
+  "copy": "Kopieren",
+  "check": "Beim ersten Start prüft die App, ob Ihr Rechner die Voraussetzungen erfüllt.",
+  "doch": "Dokumentation",
+  "docs": [
+    [
+      "Erste Schritte",
+      "Von der Installation bis zum ersten Terminal"
+    ],
+    [
+      "Befehle",
+      "Die wichtigsten firecrab-Befehle mit Kurzfilmen"
+    ],
+    [
+      "So ist eine Sandbox aufgebaut",
+      "Sandboxen, Kernel, Netzwerke und Speicher"
+    ],
+    [
+      "Bekannte Einschränkungen",
+      "Was noch nicht funktioniert"
+    ],
+    [
+      "Mitmachen",
+      "Code und Dokumentation"
+    ]
+  ],
+  "foot": "Firecrab ist Open Source und steht unter der Apache License 2.0.",
+  "langs": "Weitere Sprachen",
+  "find": "Mehr",
+  "download": "Herunterladen",
+  "linux": "Vorabversion für Linux",
+  "windows": "Vorabversion für Windows",
+  "copied": "Kopiert",
+  "copyError": "Befehl zum Kopieren auswählen",
+  "againLabel": "Nochmal",
+  "menu": "Menü",
+  "alt": [
+    "Bei der Suche nach „Datenbank“ steht PostgreSQL an erster Stelle.",
+    "Die Sandboxen dev und web laufen weiter, während test neu erstellt wird.",
+    "Auf allen drei Systemen öffnet sich dasselbe Ubuntu-Terminal.",
+    "Texteditor und GIMP öffnen sich in getrennten Fenstern.",
+    "Nach dem Start von web und db öffnet sich der Shop unter localhost:8080.",
+    "Der Agent behebt ein Anmeldeproblem und fragt, ob er api neu starten darf.",
+    "Die Sandbox dev greift nach Fotos, Dokumenten und Passwörtern und bleibt an der Grenze stehen.",
+    "In Fenster, Terminal und Browser sind dieselben drei Sandboxen zu sehen.",
+    "Zwei Netzwerke sind über Firecrab mit diesem Rechner verbunden."
+  ],
+  "scene": {
+    "scene.image.copy": "Eigene Platte",
+    "scene.image.disk": "Platte 2,1 GB",
+    "scene.network.internet": "Internet",
+    "scene.network.local": "Mein Rechner",
+    "scene.volume.deleted": "Gelöscht"
+  },
+  "sceneAlt": [
+    "Ein Volume ist eine Festplatte außerhalb der Sandbox.",
+    "Firecrab lädt das Image Schicht für Schicht aus der Registry herunter."
+  ]
+}
