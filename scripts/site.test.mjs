@@ -156,6 +156,8 @@ test('sitemap, redirects, cache and script policy survive the docs merge', () =>
     headers = read('dist/_headers');
   for (const path of ['/', '/en/', '/ar/', '/th/', '/docs', '/en/blog', '/docs/start', '/en/docs/sandbox']) assert.ok(xml.includes('<loc>https://firecrab.dev' + path), path);
   assert.match(headers, /script-src 'self'/);
+  // Cloudflare adds its visitor statistics script to every page.
+  assert.match(headers, /script-src [^;]*https:\/\/static\.cloudflareinsights\.com[ ;]/);
   assert.doesNotMatch(headers, /script-src [^;]*'unsafe-inline'/);
   assert.match(headers, /immutable/);
   assert.match(read('dist/_redirects'), /^\/install.sh https:\/\/github.com\/SteelCrab\/firecrab\/releases\/latest\/download\/install.sh 302/m);
