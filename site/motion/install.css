@@ -1,12 +1,14 @@
-.os .pic { height: 96px; margin-bottom: 18px; border-radius: 10px; background: var(--bar); }
-.os svg { width: min(200px,100%); margin: auto; }
-.pic .crab { stroke: none; }
-.folder { transform-origin: 152px 85px; }
-.hop { transform-origin: 154px 39px; }
-.pic .inside { fill: var(--soft); }
-.flap { transform-origin: 70px 48px; vector-effect: non-scaling-stroke; }
-.rings { transform-origin: 100px 48px; }
-.os :is(.frame,.rings>*,.prompt) { fill: none; }
+/* The head of the crab has room above the box: 8 px inside, above and below. */
+.os .pic { height: 112px; padding: 8px 0; margin-bottom: 18px; border-radius: 10px; background: var(--bar); }
+.os .pic>svg { width: min(200px,100%); margin: auto; }
+.os .logo { fill: var(--ink); stroke: none; transform-origin: 34px 84px; }
+.os .trail { fill: none; stroke: var(--mute); stroke-dasharray: .1 5.2; opacity: .75; }
+.os .box { transform-origin: 146px 84px; }
+.os .inside { fill: var(--soft); }
+.os .flap { vector-effect: non-scaling-stroke; }
+.os .hop { transform-origin: 147px 35px; }
+.os .crab { stroke: none; }
+.os text { fill: var(--ink); stroke: none; font: 600 10.5px var(--mono); text-anchor: middle; }
 /* Each letter in its own place: joined slashes look like a space in the address. */
 .code code { font: inherit; font-variant-ligatures: none; }
 .code button { display: flex; align-items: center; gap: 6px; }

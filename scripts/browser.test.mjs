@@ -75,12 +75,14 @@ test('no language is wider than the window, and its headline keeps to three line
   assert.equal(ids.length, 18);
   const problems = [];
   await Promise.all(ids.map(async lang => {
-    for (const width of [360, 1280]) {
+    for (const width of [360, 735, 961, 1280]) {
       const p = await open(t, { locale: lang, reducedMotion: 'reduce', viewport: { width, height: 800 } }, lang === 'ko' ? '/' : `/${lang}/`);
       const found = await p.evaluate(async () => {
         await document.fonts.ready;
         const width = innerWidth, wrong = [];
         if (document.documentElement.scrollWidth !== width) wrong.push('page ' + document.documentElement.scrollWidth);
+        const systems = [...document.querySelectorAll('.os')].map(card => Math.round(card.getBoundingClientRect().width));
+        if (Math.max(...systems) - Math.min(...systems) > 1) wrong.push('systems ' + systems);
         const lines = [...document.querySelectorAll('h1 span')];
         if (lines.length > 3) wrong.push(lines.length + ' headline lines');
         for (const line of lines) {

@@ -7,6 +7,8 @@ import { serve } from './serve.mjs';
 const files = readdirSync('site/motion').filter(file => file.endsWith('.mjs') && file !== 'engine.mjs');
 const modules = await Promise.all(files.map(file => import('../site/motion/' + file)));
 const roots = modules.flatMap(module => module.default ?? []).map(scene => scene.root);
+// The scenes of a file that start one after the other: the engine starts each one the sum of "apart" of those before it later.
+const rows = files.map((file, i) => [file, [modules[i].default ?? []].flat().filter(scene => scene.apart)]).filter(([, row]) => row.length > 1);
 // Arabic too: the page goes from right to left, the stages stay from left to right.
 const variants = ['ko', 'en', 'ar'].flatMap(lang => [1280, 360].map(width => [lang, width]));
 const each = check => Promise.all(variants.map(([lang, width]) => check(lang, width, `${lang} ${width}`)));
@@ -105,6 +107,13 @@ test('each scene ends in time, and in its still picture', () => each(async (lang
   const p = await open(lang, width);
   const slow = (await scenes(p, root => root.__scene.length)).filter(scene => !(scene.is <= 5000) && !scene.name.startsWith('c9'));
   assert.deepEqual(slow, [], name);
+  // A row is one picture for the eye: it ends in time as a whole. The three systems to install: each below 3.3 s, all three below 5.0 s.
+  for (const [file, row] of rows) {
+    const lengths = await p.evaluate(roots => roots.map(root => document.querySelector(root).__scene.length), row.map(scene => scene.root));
+    const end = Math.max(...lengths.map((length, i) => length + row.slice(0, i).reduce((wait, scene) => wait + scene.apart, 0)));
+    assert.ok(end <= 5000, `${name}: the row of ${file} ends at ${end} ms`);
+    if (file === 'install.mjs') assert.ok(end < 5000 && Math.max(...lengths) < 3300, `${name}: the systems take ${lengths} ms and end at ${end} ms`);
+  }
   await scenes(p, root => root.__scene.seek(0));
   assert.equal(await p.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 0);
   // The browser draws a scaled or turned part from whole pixels, and with its fraction again when it lets go.

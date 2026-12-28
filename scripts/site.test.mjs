@@ -56,10 +56,13 @@ test('language keys, usage, available links, metadata and byte budgets', () => {
     for (const [, ref] of page.matchAll(/(?:href|poster|src|data-scenes)="([^"]+)"/g)) {
       if (ref.startsWith('#')) assert.ok(page.includes('id="' + ref.slice(1) + '"'), ref);else if (ref.startsWith('/') || ref.startsWith('https://firecrab.dev/')) {
         const {
-          pathname
+          pathname,
+          hash
         } = new URL(ref, 'https://firecrab.dev');
         const file = 'dist' + pathname + (pathname.endsWith('/') ? 'index.html' : '');
         assert.ok(existsSync(file), file + ' missing. Run npm run build:preview first.');
+        // A symbol that is not in the sprite leaves an empty place, and nothing else fails.
+        if (hash && file.endsWith('.svg')) assert.ok(read(file).includes(`id="${hash.slice(1)}"`), `${lang}: ${ref} is not in ${file}`);
       }
     }
     for (const ext of ['webm', 'mp4']) assert.ok(size('dist/media/firecrab-main-' + (lang === 'ko' ? 'ko' : 'en') + '.' + ext) > 0);
