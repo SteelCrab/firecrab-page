@@ -6,6 +6,8 @@ tags: [release, firecracker, guide]
 date: 2026-08-11T12:00
 ---
 
+> Firecrab 0.5.3부터 이 글에 나온 이미지는 더 이상 배포하지 않습니다. `firecrab image import alpine:3.24`로 이미지를 가져옵니다. [이미지 가져오기](/docs/commands#image)
+
 Firecrab에 **MicroRegistry**가 추가되었습니다.
 
 이제 배포판 이미지를 직접 찾아서 복사하지 않아도 됩니다. 대시보드에서 원하는 이미지를 고르고 다운로드한 뒤 바로 설치할 수 있습니다.

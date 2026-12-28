@@ -17,7 +17,21 @@ If the tray or menu bar icon is visible, closing the window leaves the app there
 Choose **Quit** to exit.
 Without a tray, closing the window exits the app. It asks first if work is unfinished.
 
-## Terminal \{#terminal\}
+## Open a terminal in the app \{#terminal-tabs\}
+
+1. Choose **Open terminal** in a running sandbox. The **Terminal** tab opens.
+2. Choose **＋** to add a terminal. You can open up to eight per sandbox.
+3. Select a terminal by name to switch to it. Choose **×** beside its name to close it.
+
+**Open terminal inside** on a container opens a terminal in the same tab.
+The browser and the app window share the same terminals.
+Turning off the sandbox or quitting Firecrab ends its open terminals.
+
+For a separate window, choose **Open in the terminal app** at the right of the tab.
+A sandbox on another computer cannot open a terminal in this tab.
+For an older service, choose **Update** or select **Open in the terminal app** from the **…** menu.
+
+## Open Firecrab in a terminal \{#terminal\}
 
 Choose **Menu** > **Open in a terminal**.
 You can also run it in a terminal yourself.
@@ -48,7 +62,8 @@ In a terminal, add `--web`.
 firecrab-ui --web
 ```
 
-- Keep the terminal open while you use the browser.
+- Use **＋** and **×** to open and close sandbox terminals. Tab shortcuts stay with the browser.
+- If you started the browser from a terminal, keep that terminal open.
 - Press `Ctrl+C` in the terminal to stop the browser service.
 - `--web --no-open` prints the address and opens no browser.
 - `--web --port 7070` uses the port you choose.

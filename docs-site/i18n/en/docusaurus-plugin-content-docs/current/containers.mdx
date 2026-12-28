@@ -11,34 +11,38 @@ Podbag runs containers inside a sandbox.
 Images from Docker Hub work as they are.
 Open a running container at a `127.0.0.1` address on this computer.
 
-## Set up \{#setup\}
+## Install the engine \{#setup\}
 
-1. Open **Manage** > **Containers** in the sidebar.
-2. Select a sandbox.
-3. If the sandbox has no Podbag, choose **Set up**. It downloads the podbag file from GitHub.
+1. Open the **Containers** tab in a running sandbox.
+2. Check the engine version in the Podbag panel at the top.
+3. Choose **Install** or **Update** if it appears. Review the changes.
 
-The app tells you when the kernel of a sandbox cannot run containers.
-A new sandbox can.
+The engine’s **…** menu opens **Storage** and **Settings**.
+The container list appears separately below the engine.
 
-## Get an image and start it \{#start\}
+## Add a container \{#start\}
 
-1. Choose **Add container**.
-2. Type the name of an image in **Find an image**. For example nginx, database, Python.
-3. Check the name, the ports and the data path.
+1. Choose **＋** beside **Containers**.
+2. Enter an image name such as `nginx` in **Find an image**.
+3. Check the name and ports. Check where the data will be stored.
 4. Choose **Add and start**.
 
-For an image that needs a password, the app makes one.
-It shows the password only once. Save it then.
+Firecrab shows a generated password only once. Save it then.
 
-## Open \{#open\}
+## Open a container \{#open\}
 
-- The container row shows a `127.0.0.1:port` address.
-- Open that address in a browser on this computer.
-- Other people who are signed in to this computer can open these addresses too.
+Point to a row to see the full address, running time and health.
+Select the row to see the log.
 
-The menu of a container has **Open terminal inside**, **Restart**, **Turn off**, **Log**, **Copy address** and **Delete**.
-Select the row of a new container to see its log.
-With **Start with the sandbox**, the container starts when the sandbox starts.
+- Choose **Open** to open a web service in your browser.
+- Choose **Copy** to copy the `127.0.0.1:port` address. You can also choose **Copy address** from the **…** menu.
+- Choose **Turn on** to start a stopped container.
+
+Other people signed in to this computer can open the address too.
+
+Choose **Open terminal inside** from the **…** menu to use the sandbox’s [Terminal tab](./screens.mdx#terminal-tabs).
+The same menu offers **Restart**, **Turn off**, **Log**, **Change the icon** and **Delete**.
+In the engine settings, enable **Start with the sandbox** to start containers when the sandbox starts.
 
 ## Images \{#images\}
 
@@ -63,7 +67,7 @@ podbag images
 podbag run -d --name web -p 8080:80/tcp nginx
 ```
 
-An image can also become a sandbox of its own.
+In a terminal on this computer, you can also turn an image into a sandbox.
 `firecrab image import` turns an OCI image into an image that can boot.
 
 ```sh

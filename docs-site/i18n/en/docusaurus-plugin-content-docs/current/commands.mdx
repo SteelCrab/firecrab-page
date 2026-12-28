@@ -7,10 +7,7 @@ description: The firecrab commands you use most, and the films in the app
 
 # Commands
 
-What you do in the app, you can also do with the `firecrab` command.
-The groups on this page are the groups of the command list in the app.
-Each command has one line and one example.
-The words in bold are the names in the app.
+Find common `firecrab` commands in the app or run them in a terminal on this computer.
 
 ## Find a command in the app \{#in-the-app\}
 
@@ -19,7 +16,8 @@ The words in bold are the names in the app.
 - Pick a command and a short film shows how to use it.
 - The film plays the first time you open that command. **Menu** > **Play instructions automatically** turns this on and off.
 - Choose **Run** to run the command. Dangerous commands ask once more before they run.
-- Choose **Run in a terminal** to run it in a terminal.
+- **Run in a terminal** runs the command on this computer. Its terminal appears below the command in the app window and in the browser.
+- The command keeps running when you leave the page. Choose **Stop** to end it. If the terminal cannot start, choose **Open in the terminal app**.
 
 Add `--help` to a command to see all its options.
 Most commands that show a list also take `--json`.
@@ -54,6 +52,34 @@ Choose a sandbox by its name or ID.
 `NETWORK` is a name or ID from `firecrab network list`.
 `vm create` and `vm run` also take `--cpu`, `--ram` (MiB) and `--disk-gb`.
 
+### Edit a sandbox \{#vm-update\}
+
+Use **Sandbox details** to check the current settings.
+With **Edit a sandbox**, name and port changes take effect immediately.
+These commands rename `dev` to `web` and link port `8080` on this computer to port `80` in the sandbox.
+
+```sh
+firecrab vm show dev
+firecrab vm update dev --name web -p 8080:80
+```
+
+Use the new name in later commands.
+To remove just the port rule, run `firecrab vm update web --unpublish 8080`.
+
+For a running or paused sandbox, add `--restart` to change the CPU count, memory, disk or networks.
+Save your work first. The sandbox stops and starts once.
+Omit `--restart` when the sandbox is off.
+
+```sh
+firecrab vm update web --cpu 4 --ram 4096 --disk-gb 32 --restart
+firecrab network create test
+firecrab vm update web --network test,internet=off --restart
+```
+
+Memory is in MiB and disk size is in GiB. The disk can only grow.
+Use `--network` to add or edit a network. Use `--remove-network test` to detach it.
+Keep at least one [network](./sandbox.mdx#network) and at most four.
+
 ## Terminal \{#terminal\}
 
 Open a terminal in a sandbox, or run one command there.
@@ -74,24 +100,32 @@ The networks that sandboxes use.
 - **List networks**: Show all networks.\
   `firecrab network list`
 - **Create a network**: Create a new network for sandboxes.\
-  `firecrab network create --name lab --subnet-cidr 172.31.20.0/24`
+  `firecrab network create lab`
 - **Delete a network**: Delete an empty network. Use its ID.\
   `firecrab network delete NETWORK_ID`
 
+With only a name, Firecrab picks a free private address range (`/24`).
+To choose one, add `--subnet 172.31.20.0/24`.
+
 ## Linux images \{#image\}
 
-The Linux systems that new sandboxes start from.
+Starting with 0.5.3, Firecrab no longer publishes the default image packages.
+Installed images, staged packages and configured mirrors still work.
+Use `firecrab image import` to import a new image.
 
-- **List images**: Show the images you can use and which ones are installed.\
+The download runs in the background.
+When **Download status** shows `succeeded`, you can create a sandbox with `alpine-3.24`.
+
+- **List images**: Show installed images and staged packages.\
   `firecrab image list`
 - **Look up an image**: Look at an OCI image without downloading it.\
-  `firecrab image inspect nginx:1.27`
+  `firecrab image inspect alpine:3.24`
 - **Download an image**: Download an OCI image so that sandboxes can use it.\
-  `firecrab image import nginx:1.27`
+  `firecrab image import alpine:3.24`
 - **Download status**: Show how far the download of an image is.\
-  `firecrab image import-status nginx-1.27`
+  `firecrab image import-status alpine-3.24`
 - **Delete an image**: Delete an installed image.\
-  `firecrab image delete nginx-1.27`
+  `firecrab image delete alpine-3.24`
 
 ## Volumes \{#volume\}
 
@@ -195,12 +229,23 @@ On macOS and Windows, use `firecrab service status` and `firecrab service doctor
 
 ## Updates \{#update\}
 
-Look for a newer Firecrab and install it.
+Open **Updates** in the sidebar.
+Check the installed version, the new version and the download size.
+Choose **Update** once to update the service, the installed `firecrab` command and the app together.
 
-- **Update**: Check for a new version.\
-  `firecrab update --check`
-- **Install the new version**: Install the new version. The service restarts.\
-  `firecrab update --apply`
+- Running sandboxes stay on. The app closes and reopens.
+- Closing the app ends its terminals, commands and AI tasks. Choose **When they are done** to wait.
+- In the **…** menu, turn **Check automatically** on or off. **Check again** only checks for a new version.
+- If you see **Open the download**, install the app by hand. Update a command in a custom location separately.
 
-In the app, open **Update** from **Find a command**.
-Select **Install the new version** and choose **Run**.
+Select a version to see its new features and short demos.
+**Go there →** opens the feature.
+
+### Update from the command line \{#update-cli\}
+
+- `firecrab update` and `firecrab update --check` check for a new version without installing it.
+- `firecrab update --check --app --json` shows version information and download sizes, including the app.
+- `firecrab update --apply` updates the service and command. On a Linux server, use `sudo firecrab update --apply`.
+- `firecrab update --apply --app` includes the app. Save your work and run it as a normal user.
+- `firecrab update --apply --app --json` runs the same update and prints one JSON event per line.
+- `firecrab-desktop --news` prints the app’s built-in release history as JSON.

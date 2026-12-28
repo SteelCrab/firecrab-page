@@ -7,10 +7,7 @@ description: 자주 쓰는 firecrab 명령과 앱의 사용 방법 영상
 
 # 명령 모음
 
-앱에서 하는 일은 `firecrab` 명령으로도 할 수 있습니다.
-이 문서의 묶음은 앱의 명령 목록과 같습니다.
-명령마다 한 줄의 설명과 예가 하나 있습니다.
-굵은 글씨는 앱에 보이는 이름입니다.
+자주 쓰는 `firecrab` 명령을 앱에서 찾거나 이 컴퓨터의 터미널에서 실행합니다.
 
 ## 앱에서 명령 찾기 \{#in-the-app\}
 
@@ -19,7 +16,8 @@ description: 자주 쓰는 firecrab 명령과 앱의 사용 방법 영상
 - 명령을 고르면 그 명령의 짧은 사용 방법 영상이 함께 나옵니다.
 - 영상은 그 명령을 처음 열 때 재생됩니다. **메뉴** > **사용 방법 자동 재생**으로 켜고 끕니다.
 - **실행**을 누르면 명령이 실행됩니다. 위험한 명령은 실행하기 전에 한 번 더 묻습니다.
-- **터미널에서 실행**을 누르면 터미널에서 실행됩니다.
+- **터미널에서 실행**을 누르면 이 컴퓨터에서 명령을 실행합니다. 앱 창과 브라우저의 명령 아래에 터미널이 열립니다.
+- 다른 페이지에 다녀와도 명령은 계속 실행됩니다. **멈추기**로 중지합니다. 터미널이 열리지 않으면 **터미널 앱에서 열기**를 고릅니다.
 
 명령 뒤에 `--help`를 붙이면 모든 옵션이 보입니다.
 목록을 보여 주는 명령은 대부분 `--json`도 받습니다.
@@ -54,6 +52,34 @@ description: 자주 쓰는 firecrab 명령과 앱의 사용 방법 영상
 `NETWORK`는 `firecrab network list`에 있는 이름이나 ID입니다.
 `vm create`와 `vm run`은 `--cpu`, `--ram`(MiB), `--disk-gb`도 받습니다.
 
+### 샌드박스 수정 \{#vm-update\}
+
+**샌드박스 정보**로 설정을 확인합니다.
+**샌드박스 수정**으로 이름과 포트를 바로 바꿀 수 있습니다.
+아래 명령은 `dev`의 이름을 `web`으로 바꾸고 이 컴퓨터의 `8080`을 샌드박스의 `80`에 연결합니다.
+
+```sh
+firecrab vm show dev
+firecrab vm update dev --name web -p 8080:80
+```
+
+다음 명령부터는 새 이름을 씁니다.
+포트 연결만 삭제하려면 `firecrab vm update web --unpublish 8080`을 실행합니다.
+
+켜져 있거나 일시 정지한 샌드박스의 CPU, 메모리, 디스크, 네트워크를 바꾸려면 `--restart`를 붙입니다.
+하던 일을 먼저 저장합니다. 샌드박스가 한 번 꺼졌다가 다시 켜집니다.
+꺼진 샌드박스에서는 `--restart`를 뺍니다.
+
+```sh
+firecrab vm update web --cpu 4 --ram 4096 --disk-gb 32 --restart
+firecrab network create test
+firecrab vm update web --network test,internet=off --restart
+```
+
+메모리는 MiB, 디스크는 GiB 단위입니다. 디스크는 늘릴 수만 있습니다.
+`--network`로 네트워크를 추가하거나 수정합니다. `--remove-network test`로 연결을 제거합니다.
+[네트워크](./sandbox.mdx#network)는 1개 이상, 최대 4개까지 연결합니다.
+
 ## 터미널 \{#terminal\}
 
 샌드박스의 터미널을 열거나 명령 하나를 실행합니다.
@@ -74,24 +100,32 @@ description: 자주 쓰는 firecrab 명령과 앱의 사용 방법 영상
 - **네트워크 목록**: 모든 네트워크를 보여 줍니다.\
   `firecrab network list`
 - **네트워크 만들기**: 샌드박스가 사용할 새 네트워크를 만듭니다.\
-  `firecrab network create --name lab --subnet-cidr 172.31.20.0/24`
+  `firecrab network create lab`
 - **네트워크 삭제**: 비어 있는 네트워크를 삭제합니다. ID를 씁니다.\
   `firecrab network delete NETWORK_ID`
 
+이름만 입력하면 Firecrab이 비어 있는 사설 주소 범위(`/24`)를 고릅니다.
+직접 정하려면 `--subnet 172.31.20.0/24`를 붙입니다.
+
 ## 리눅스 이미지 \{#image\}
 
-새 샌드박스의 바탕이 되는 리눅스입니다.
+0.5.3부터 Firecrab은 기본 이미지 패키지를 배포하지 않습니다.
+기존에 설치한 이미지, 미리 받아 둔 패키지, 직접 설정한 미러는 계속 쓸 수 있습니다.
+새 이미지는 `firecrab image import`로 가져옵니다.
 
-- **이미지 목록**: 사용할 수 있는 이미지와 설치 상태를 보여 줍니다.\
+이미지는 백그라운드에서 내려받습니다.
+**내려받기 상태**가 `succeeded`가 되면 `alpine-3.24`로 샌드박스를 만들 수 있습니다.
+
+- **이미지 목록**: 설치된 이미지와 미리 받아 둔 패키지를 보여 줍니다.\
   `firecrab image list`
 - **이미지 확인**: 내려받지 않고 OCI 이미지의 정보를 봅니다.\
-  `firecrab image inspect nginx:1.27`
+  `firecrab image inspect alpine:3.24`
 - **이미지 내려받기**: OCI 이미지를 내려받아 샌드박스에 쓸 수 있게 합니다.\
-  `firecrab image import nginx:1.27`
+  `firecrab image import alpine:3.24`
 - **내려받기 상태**: 이미지 내려받기 상태를 보여 줍니다.\
-  `firecrab image import-status nginx-1.27`
+  `firecrab image import-status alpine-3.24`
 - **이미지 삭제**: 설치된 이미지를 삭제합니다.\
-  `firecrab image delete nginx-1.27`
+  `firecrab image delete alpine-3.24`
 
 ## 볼륨 \{#volume\}
 
@@ -195,12 +229,23 @@ macOS와 Windows에서는 `firecrab service status`와 `firecrab service doctor`
 
 ## 업데이트 \{#update\}
 
-새 Firecrab을 확인하고 설치합니다.
+사이드바에서 **업데이트**를 엽니다.
+현재 버전과 새 버전, 내려받을 크기를 확인합니다.
+**업데이트**를 한 번 누르면 서비스, 설치된 `firecrab` 명령, 앱을 함께 업데이트합니다.
 
-- **업데이트**: 새 버전이 있는지 확인합니다.\
-  `firecrab update --check`
-- **새 버전 설치**: 새 버전을 설치합니다. 서비스가 다시 시작됩니다.\
-  `firecrab update --apply`
+- 샌드박스는 켜진 채로 유지됩니다. 앱은 닫혔다가 다시 열립니다.
+- 앱이 닫히면 앱 안의 터미널, 명령, AI 작업이 끝납니다. 기다리려면 **끝나면 업데이트**를 누릅니다.
+- **…** 메뉴에서 **자동으로 확인**을 켜거나 끕니다. **다시 확인**은 새 버전만 확인합니다.
+- **내려받기 열기**가 보이면 앱을 직접 설치합니다. 다른 경로에 설치한 명령은 따로 업데이트합니다.
 
-앱에서는 **명령 찾기**에서 **업데이트**를 엽니다.
-**새 버전 설치**를 고르고 **실행**을 누릅니다.
+버전을 고르면 새 기능과 사용 방법 영상이 보입니다.
+**바로가기 →** 단추를 누르면 해당 화면이 열립니다.
+
+### 명령으로 업데이트 \{#update-cli\}
+
+- `firecrab update`와 `firecrab update --check`는 새 버전만 확인합니다.
+- `firecrab update --check --app --json`으로 앱을 포함한 버전 정보와 내려받을 크기를 확인합니다.
+- `firecrab update --apply`로 서비스와 명령을 업데이트합니다. 리눅스 서버에서는 `sudo firecrab update --apply`를 씁니다.
+- `firecrab update --apply --app`으로 앱까지 업데이트합니다. 하던 일을 저장한 뒤 일반 사용자로 실행합니다.
+- `firecrab update --apply --app --json`은 같은 업데이트를 실행합니다. 진행 상황을 한 줄씩 JSON으로 보여 줍니다.
+- `firecrab-desktop --news`로 앱에 들어 있는 변경 기록을 JSON으로 봅니다.

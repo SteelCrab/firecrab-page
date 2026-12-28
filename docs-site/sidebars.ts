@@ -9,6 +9,7 @@ const sidebars: SidebarsConfig = {
     'start',
     'commands',
     'sandbox',
+    'ssh-keys',
     'linux-apps',
     'containers',
     'ai',

@@ -114,25 +114,26 @@ With four letters or more, one wrong letter is fine.
 | What | Where |
 | --- | --- |
 | The Linux of a sandbox | **Find more** on the New sandbox page |
-| A container image | **Containers** > **Add container** > **Find an image** |
+| A container image | **＋** beside **Containers**, then **Find an image** |
 | A container image to keep in a sandbox | The **Images** tab of the sandbox |
 
 **Manage** > **Linux images** in the sidebar lists the systems that sandboxes can be created from.
 
-The command finds and downloads images too.
+Firecrab no longer offers the default image packages as of 0.5.3.
+Run `firecrab image import` to [import an image](./commands.mdx#image) for a new sandbox.
 `image inspect` only looks; it does not download.
 
 ```sh
 firecrab image list
-firecrab image inspect nginx:1.27
-firecrab image import nginx:1.27
-firecrab image import-status nginx-1.27
+firecrab image inspect alpine:3.24
+firecrab image import alpine:3.24
+firecrab image import-status alpine-3.24
 ```
 
 ## Your first terminal \{#terminal\}
 
 1. Select your sandbox.
-2. Choose **Open terminal**.
+2. Choose **Open terminal**. The [Terminal tab](./screens.mdx#terminal-tabs) opens in the app.
 3. Run `uname -a`. You see the Linux of the sandbox.
 4. Type `exit` to leave the shell. The sandbox stays on.
 
@@ -147,8 +148,8 @@ firecrab shell
 
 Turn off a sandbox that you do not use. Its files stay.
 
-To delete a sandbox, turn it off first.
-Then choose **Delete sandbox…** in the **…** menu of the sandbox.
+Open the sandbox’s **…** menu.
+Choose **Turn off and delete…** if it is running. If it is off, choose **Delete sandbox…**.
 The sandbox and its disk are deleted. This cannot be undone.
 
 ```sh
@@ -161,7 +162,7 @@ What stays after a delete is in [Inside a sandbox](./sandbox.mdx#delete).
 
 ## Remove the app \{#remove\}
 
-1. Remove the launchers of Linux apps first. In **Linux apps**, choose **Remove launcher** for each app that has one.
+1. Remove the launchers of Linux apps first. For each [launcher](./linux-apps.mdx#launchers), clear **Launcher** in the app’s **…** menu. Confirm with **Remove launcher**.
 2. Quit the app.
 3. macOS: move Firecrab from Applications to the Trash.
 4. Windows: use **Installed apps**.

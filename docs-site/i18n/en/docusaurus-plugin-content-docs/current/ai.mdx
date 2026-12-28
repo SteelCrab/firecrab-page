@@ -7,9 +7,8 @@ description: AI agents that work inside a sandbox, and what they may do
 
 # AI and its limits
 
-Give work in a sandbox to Codex or Claude.
-You decide what they may do.
-For the rest they ask first.
+Give an AI agent a task in a sandbox.
+You can use apps and terminals on the same screen while the agent works.
 
 ## Know this first \{#before\}
 
@@ -20,70 +19,81 @@ For the rest they ask first.
 
 ## Sign in \{#sign-in\}
 
-1. Open **AI** > **AI accounts** in the sidebar.
-2. Choose a running sandbox and an agent.
-3. Choose **Install**. It needs 1.5 GB of free disk space and 700 MB of available memory.
-4. Choose **Sign in**.
+1. Open **AI** > **AI accounts** in the sidebar. Choose a running sandbox.
+2. Type a name in **Find a provider** or open **More providers**.
+3. Choose **Add** beside the provider. Choose **Install and sign in** if it appears.
+4. Follow the steps below. Sign-ins and keys stay in that sandbox.
 
-| Agent | How to sign in |
+Installation needs 1.5 GB of free disk space and 700 MB of available memory.
+The Antigravity, Cursor and Kimi agents cannot run on Alpine.
+
+| Provider | How to sign in |
 | --- | --- |
-| Codex | The provider's page opens in the browser. Enter the code that the app shows. |
-| Claude | A terminal opens on the computer running Firecrab. Sign in to Claude there. |
+| Codex, GitHub Copilot, Grok (xAI), Kimi | Open the provider’s page in your browser. Enter the device code shown in Firecrab. |
+| Claude | In the terminal that opens in Firecrab, choose **Sign in with a browser**. After signing in, use **Paste the code** to enter the code you received. |
+| Cursor | Check that the codes in your browser and Firecrab match before you sign in. |
+| Antigravity | Sign in through your browser. Paste the code into Firecrab and choose **OK**. |
+| OpenCode Go | Use a device code or enter an **API key**. |
+| MiniMax, GLM Coding Plan, DeepSeek API, Gemini API, Qwen, Mistral, OpenRouter, Groq, xAI API | Enter the provider’s **API key** and choose **Add**. |
+| Model on my computer | Enter the address of the local model server and choose **Connect**. |
 
-Your sign-in stays inside the sandbox.
-Firecrab does not read passwords or tokens.
-**Sign out** stops the chats of that account.
+For Kimi, choose **Global** or **China** before selecting **Sign in**.
+For a model on this computer, use a local address such as `http://127.0.0.1:11434/v1`.
+
+## Choose a model \{#models\}
+
+Open **Chat** in your sandbox and choose **New chat**.
+Select the model name below the message box.
+One list shows models from every account in this sandbox.
+You can change models after the reply ends.
+Choosing a model from another account opens a new chat.
 
 ## Permissions \{#permissions\}
 
-Choose a mode in **AI** > **Permissions**.
-A change applies at once to every chat in that sandbox.
+Choose a sandbox under **AI** > **Permissions**.
+The default is **Ask me**.
+Changes apply at once to every chat in the sandbox.
 
-| Mode | Meaning |
+| Mode | How Firecrab handles requests |
 | --- | --- |
-| View only | Only read files and logs. |
-| Ask me | Ask every time before making changes. |
-| Approve for me | Run commands and edit files without asking. Ask about containers, ports and turning off the sandbox. |
-| Allow all | Ask only before turning off the sandbox. |
-| Custom | Follow the table below. |
+| View only | Let the agent see the screen. Block screen actions, commands and file changes. |
+| Ask me | Allow screen actions. Ask about other requests, including commands and file changes. |
+| Approve for me | Allow commands and file changes. Ask about containers, ports and turning off or restarting the sandbox. |
+| Allow all | Ask before turning off or restarting the sandbox. |
 
-The table has **Allow**, **Ask** or **Block** for each kind of work.
+You can choose **Ask**, **Allow** or **Block** for each kind of request.
+For **Screen**, the choices include **View only** in place of **Ask**.
+If the settings differ from all four modes, Firecrab shows **Custom**.
 
-| Work | Meaning |
-| --- | --- |
-| Screen | View, click and type |
-| Command | Use the shell inside the sandbox |
-| File | Create, edit and delete |
-| Container | Start, stop and delete; download images |
-| Linux apps | Open apps |
-| Internet | Downloads and external addresses |
-| Port | Open a port to this computer |
-| Sandbox | Turn off and restart |
-
-Codex does not ask for read-only commands.
+- A dot marks work this agent can do without asking. Examples include reading files or running commands.
+- Codex skips prompts for read-only commands and MCP tools inside the sandbox.
+- ChatGPT connectors can use accounts outside the sandbox. They ask every time, even with **Allow all**.
+- Requests for extra access for a single reply also require approval each time.
 
 ## Questions \{#questions\}
 
-Work set to **Ask** waits for your answer.
-These are questions an agent can ask.
-
-- Run this command in dev?
-- Edit the file app.js?
-- Delete the web container in dev?
-- Turn off the dev sandbox?
+A step that needs approval waits for your answer.
 
 | Answer | Meaning |
 | --- | --- |
-| Allow once | Do it this one time. |
-| Always allow | No more questions in that sandbox for the same work. |
-| Deny | Do not do it. |
-| Deny and stop | Do not do it, and stop the task. |
+| Allow once | Allow this request once. |
+| Always allow | Allow future requests of the same kind in this sandbox. |
+| Deny | Skip the requested action. |
+| Deny and stop | Deny the request and stop the current task. |
 
-Blocked work does not run. Firecrab tells the agent why.
+## Work together \{#chats\}
 
-## Chats \{#chats\}
+- In the **Work** tab, choose **Turn on the screen** if it appears. Choose **＋** to open an app or enter a web address.
+- Click the screen to use it at any time. The agent keeps working. Choose **Open terminal** to run commands in the same sandbox.
+- **Chat** shows the steps in order. Select a step to inspect a command or a file change.
+- Choose **Stop** before entering a password. The agent may keep a record of what it saw in the sandbox.
 
-- Give work with **New chat**.
-- Up to six chats can run at once.
-- **AI** > **At a glance** shows what runs now. **Stop all** stops everything.
-- Quitting Firecrab stops all running chats.
+## Stop work \{#stop\}
+
+Up to six chats can run at once.
+**Stop** ends the current task in one chat.
+Under **AI** > **At a glance**, choose **Stop all** to stop all running chats.
+
+**Sign out** stops the chats for that account.
+Turning off a sandbox stops work inside it.
+Quitting Firecrab stops work in every chat.

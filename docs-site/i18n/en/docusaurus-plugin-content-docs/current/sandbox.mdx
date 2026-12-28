@@ -2,13 +2,29 @@
 sidebar_position: 4
 sidebar_label: Inside a sandbox
 title: Inside a sandbox
-description: The kernel, disk and network of a sandbox, and what is kept apart
+description: Edit a sandbox, connect networks, publish ports and change icons
 ---
 
 # Inside a sandbox
 
 A sandbox is a small Linux, apart from this computer.
 Each sandbox has its own kernel, disk and network.
+
+## Edit the name and size \{#edit\}
+
+1. Open the sandbox’s **Overview** tab and choose **Edit**.
+2. Change the name, CPU count, memory or disk size. The disk can only grow.
+3. Choose **Save**.
+
+| What you change | When it takes effect |
+| --- | --- |
+| Name, ports, icon | Immediately, even while the sandbox is running. |
+| CPU, memory, disk, networks | Together on restart. If the sandbox is off, Firecrab saves the changes immediately. |
+
+When you see **Applies on restart**, save your work.
+Choose **Restart** once to apply all pending changes.
+You can choose **Undo** before applying them.
+On the command line, use [`firecrab vm update`](./commands.mdx#vm-update).
 
 ## Its own kernel \{#kernel\}
 
@@ -19,19 +35,54 @@ Firecracker uses KVM to start small virtual machines (MicroVMs).
 ## Its own disk \{#disk\}
 
 When you create a sandbox, it gets a disk of its own.
-You set the size of the disk when you create the sandbox.
+You can increase its size on **Overview**.
 For more data, attach a [volume](./commands.mdx#volume).
 
-## Its own network \{#network\}
+## Networks \{#network\}
 
-A sandbox is connected to a network.
-A network is a subnet that sandboxes use.
+A sandbox needs at least one network. You can connect up to four.
+
+1. On **Overview**, choose **＋** beside **Networks**.
+2. Choose a network. If you enter only a name under **New network…**, Firecrab picks a free address range.
+3. Let Firecrab assign an IPv4 address or enter one. Turn **Internet** on or off.
+4. Choose **Add**. Use **Edit** or **Remove** for an existing connection.
+
+Add another network before removing the last one.
+Restart the sandbox if it is running.
+
 On the command line, `--egress` sets the internet access.
 
 | Value | Meaning |
 | --- | --- |
 | `internet` | Connect to the internet outside. This is the default. |
 | `isolated` | Use only DHCP and DNS of the gateway. |
+
+## Ports \{#ports\}
+
+On **Overview**, **Ports** shows servers found in a sandbox on this computer.
+
+- Choose **Connect** to link a free port on this computer to the sandbox port.
+- For a server that offers a temporary connection through the app, choose **Open**. The connection ends when you quit Firecrab.
+- To choose the ports yourself, select **＋** beside **Ports**. Enter the port on this computer and the sandbox port. Choose **Add**.
+- The port’s **…** menu offers **Change**, **Copy** and **Delete**.
+
+For example, map port `8080` on this computer to port `80` in the sandbox. Connect to `127.0.0.1:8080`.
+On Linux, other computers on the same network can also reach a published port.
+
+## Change an icon \{#icons\}
+
+Select the large icon on a sandbox card or the icon beside a container or network.
+Select a picture to apply it immediately.
+Choose the first tile, **Default**, to restore the original icon.
+
+In the app window or browser, choose **＋** to add a PNG file.
+The limit is 2 MB and 2048 pixels on each side.
+Changing the icon leaves the installed Linux system intact.
+
+## Connect over SSH \{#ssh\}
+
+Use separate keys to connect from this computer to a sandbox and from a sandbox to GitHub.
+See [SSH keys](./ssh-keys.mdx) to set up both connections.
 
 ## Where it runs \{#where\}
 

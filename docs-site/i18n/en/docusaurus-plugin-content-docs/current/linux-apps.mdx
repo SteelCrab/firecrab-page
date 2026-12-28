@@ -7,42 +7,59 @@ description: Open the Linux apps of a sandbox as windows on your screen
 
 # Linux apps
 
-Open the Linux apps of a sandbox as windows on your screen.
-The windows open on the computer that runs Firecrab.
+Each Linux app in a sandbox opens in its own window on this computer.
+Firecrab includes the software that opens the windows.
 
 ## What you need \{#requirements\}
 
-| Computer | What it needs |
-| --- | --- |
-| macOS | Install Homebrew. Install `cocoa-way` and `waypipe-darwin` with the command that the app shows. |
-| Linux | Use a Wayland session. Install `waypipe`. |
-| Windows | Use WSLg. Install `waypipe`. |
+- Open Firecrab on this computer and start a sandbox.
+- On Linux, sign in to a graphical desktop. Both X11 and Wayland desktops work.
+- For the terminal or browser interface, keep `firecrab-desktop` and `firecrab-ui` in the same folder.
 
-The app tells you when something is missing.
-The sandbox needs to be set up too. When the app shows **Set up**, choose it.
+The Windows and Linux apps are still in [preview](./known-limits.md).
 
-## Open \{#open\}
+## Open an app \{#open\}
 
-1. Turn on the sandbox.
-2. Select **Linux apps** in the sandbox.
-3. Choose an app under **Installed**. Its window opens.
+1. Select **Linux apps** in a running sandbox.
+2. If **Set up** appears, select it. Review and install the packages the sandbox needs.
+3. Select an installed app. Its window opens on this computer.
 
-## Add \{#add\}
+Selecting a terminal program takes you to the last terminal for that sandbox in Firecrab.
+If none is open, Firecrab opens one.
+To run the Linux terminal program itself, go to **Manage** > **Linux apps**.
+Choose **Open in a Linux window** from the app’s **…** menu.
 
-1. Choose **Add**.
-2. Type a name in **Find a program**. Linux programs have English names. Try gimp or inkscape.
+Apps normally use the same account as `firecrab shell`.
+They run as root if Firecrab cannot create the account or the app needs root access.
+Files and settings saved as root in earlier versions stay in `/root`.
+
+## Launchers \{#launchers\}
+
+Go to **Manage** > **Linux apps** > **Installed** and open the app’s **…** menu.
+Select the **Launcher** option to add the app to this computer’s menu.
+Select it again and choose **Remove launcher** to confirm.
+
+- On macOS, look in Launchpad and the `Applications` folder in your home folder.
+- On Windows, look under **Firecrab** in the Start menu.
+- On Linux, look in the Applications menu.
+
+A launcher opens a separate Linux window even for a terminal program.
+
+## Add an app \{#add\}
+
+1. Go to **Manage** > **Linux apps** and choose a sandbox.
+2. Choose **Add**. Type a name such as `gimp` or `inkscape` in **Find a program**.
 3. Choose **Install**.
-4. Check the download size and the changes, then go on.
+4. Check the download size and package changes before you install.
 
 ## Update and remove \{#update\}
 
-- **Updates** shows the apps that have a new version. **Update all** updates them at once.
-- **Uninstall** removes an app. Your files and settings in the sandbox home folder stay in place.
-- The launchers of apps are in Launchpad on macOS, in the Start menu on Windows and in the Applications menu on Linux. **Remove launcher** removes one.
+- **Updates** lists apps with a new version. Choose **Update all** to update them together.
+- Under **Installed**, choose **Uninstall** from the app’s **…** menu. Files and settings in the home folder stay in place.
 
-## What does not work yet \{#limits\}
+## Input and window limits \{#limits\}
 
-- Programs that need X11 cannot open. Firecrab does not show X11 windows yet.
-- You cannot type with an input method (Korean, Japanese, Chinese and others) into the window of a Linux app.
-- Packages that redirect to Snap are not installed. Choose the native package of the distribution.
-- No window opens where you are connected over SSH. Windows open only on the computer that runs Firecrab.
+- If the app supports Wayland’s `text-input-v3`, you can use this computer’s input method to type Korean and other languages. Firecrab disables it in password fields.
+- Apps that require X11 in the sandbox cannot open.
+- Firecrab skips packages that redirect to Snap. Choose the distribution’s native package.
+- Over SSH, windows open only on the computer running Firecrab.
