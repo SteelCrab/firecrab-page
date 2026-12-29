@@ -5,6 +5,7 @@ authors: [steelcrab]
 tags: [release, firecracker, guide]
 date: 2026-08-11T12:00
 ---
+> Firecrab 0.6.0 retired the dashboard. [Open the Firecrab app](/docs/screens#window).
 
 > As of 0.5.3, Firecrab no longer offers the published images listed here. Use `firecrab image import alpine:3.24` to import an image. [Image guide](/docs/commands#image)
 

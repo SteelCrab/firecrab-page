@@ -2,7 +2,7 @@
 sidebar_position: 4
 sidebar_label: Inside a sandbox
 title: Inside a sandbox
-description: Edit a sandbox, connect networks, publish ports and change icons
+description: Sandbox size and usage, kernel updates, accounts, networks and ports
 ---
 
 # Inside a sandbox
@@ -10,11 +10,41 @@ description: Edit a sandbox, connect networks, publish ports and change icons
 A sandbox is a small Linux, apart from this computer.
 Each sandbox has its own kernel, disk and network.
 
-## Edit the name and size \{#edit\}
+## Sandbox menu and power switch \{#menu\}
 
-1. Open the sandbox’s **Overview** tab and choose **Edit**.
-2. Change the name, CPU count, memory or disk size. The disk can only grow.
-3. Choose **Save**.
+Right-click a sandbox in the sidebar or open **…** beside its name.
+The **…** menu on the **Overview** card has the same actions.
+
+- Choose **Rename** to edit the name in the row. Press `Enter` to save or `Esc` to cancel.
+- Choose **Change the icon** to [pick a picture](#icons).
+- Choose **Change CPU, memory, disk** to [resize the sandbox](#edit).
+- Choose **Show the log** below **Restart** to read the console log.
+- Choose **Delete…** if the sandbox is off or **Turn off and delete…** if it is on. [Deleting the sandbox](#delete) also deletes its disk.
+
+Use the switch beside the name to turn the sandbox on or off.
+It stays in the middle while the sandbox starts or stops.
+If chats or containers are running, review the list before turning it off.
+In the [terminal interface](./screens.mdx#terminal), press `Space` or `.` on a sidebar row to open the menu.
+Press `s` on the sandbox page to turn it on or off.
+
+## Choose a size \{#edit\}
+
+Choose a size when you create a sandbox.
+For an existing sandbox, choose **Change CPU, memory, disk** from its menu.
+
+| Size | CPUs | Memory |
+| --- | --- | --- |
+| Small | 1 | 2 GB |
+| Medium | 2 | 4 GB |
+| Large | 4 | 8 GB |
+| Extra large | 8 | 16 GB |
+
+To enter your own values, open **Options** for a new sandbox.
+For an existing sandbox, choose **Overview** > **Edit**.
+
+1. Enter values for **CPU**, **Memory** and **Disk**. The service limits appear beside the fields.
+2. Memory ranges from 128 to 32768 MiB. The app rounds to the nearest 128 MiB. Enter `3` GB for 3072 MiB.
+3. The disk can only grow. Choose **Save** when you finish editing.
 
 | What you change | When it takes effect |
 | --- | --- |
@@ -26,11 +56,56 @@ Choose **Restart** once to apply all pending changes.
 You can choose **Undo** before applying them.
 On the command line, use [`firecrab vm update`](./commands.mdx#vm-update).
 
-## Its own kernel \{#kernel\}
+## Check CPU, memory and disk use \{#usage\}
+
+Open **All sandboxes** at the top of the sidebar.
+The three cards show usage on the computer running the sandboxes.
+On macOS and Windows, this is the management VM.
+The operating system and services also use resources, so the totals can differ from the sum of the rows.
+
+- Choose **CPU**, **Memory** or **Disk** to put the highest readings first. Choose the same heading again to restore the original order.
+- Select a sandbox to see usage alongside the configured sizes on **Overview**.
+- Point at the CPU graph to see the time and usage for a reading.
+- A blank field means no reading is available. A stopped sandbox shows only the space its disk file occupies.
+
+In the terminal interface, press `A` to open the list. Use `1`, `2` or `3` to sort by CPU, memory or disk.
+On the command line, use [`firecrab vm stats`](./commands.mdx#stats).
+
+## Update the kernel \{#kernel\}
 
 Firecrab starts one [Firecracker](https://firecracker-microvm.github.io/) process for each sandbox.
-So each sandbox boots its own kernel.
-Firecracker uses KVM to start small virtual machines (MicroVMs).
+Each sandbox starts with its own Linux kernel.
+You can update sandboxes with a Firecrab-managed kernel.
+Distribution and custom kernels keep their settings.
+
+1. On **Overview**, find **Kernel** below **Disk**. If the new version is `7.3.11`, choose **Update to 7.3.11**.
+2. For a running sandbox, choose **At next start** or **Update now**. A stopped sandbox uses the new kernel the next time it starts.
+3. Save your work before updating now. A restart closes terminals and stops chat tasks and containers. Your files stay.
+
+Automatic updates are on by default.
+At startup, Firecrab tries a newer installed kernel if one is available.
+It downloads newer releases in the background for a later start.
+To change this for the whole service, open **Manage** > **Kernels** and use **Automatically update to the newest kernel at startup**.
+This page shows which sandboxes use each version.
+Choose **Update all** to update every eligible sandbox.
+If any of them are running, Firecrab first shows the names it will restart. Check them before restarting.
+To remove an unused version, choose **…** > **Delete** on its row.
+
+If the new kernel fails to start, Firecrab tries the previous kernel once.
+After a successful rollback, automatic updates skip the failed version.
+Choose **Show why** to read the failed boot log.
+If both attempts fail, use **Show the log** to check the second attempt too.
+Use the [kernel commands](./commands.mdx#kernel) to choose a version or read the failed boot log.
+
+## Linux account \{#account\}
+
+On every Linux distribution, the app’s terminals, Linux apps, SSH and `firecrab shell` on macOS share one regular account.
+Run `whoami` to check the account name.
+For commands that need administrator access, use `sudo` without a password.
+
+If account setup fails, Firecrab opens the terminal or Linux app as root and explains why.
+Fix the problem, then open a new terminal or app to try again.
+Files saved as root stay in `/root`. Run `sudo ls /root` to find them.
 
 ## Its own disk \{#disk\}
 

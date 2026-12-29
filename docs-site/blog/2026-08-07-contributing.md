@@ -8,6 +8,7 @@ image: /img/firecrab-icon.png
 # 같은 날 글 정렬용 (표시는 UTC 날짜만 사용)
 date: 2026-08-07T09:11
 ---
+> 0.6.0부터 대시보드는 제공하지 않습니다. [Firecrab 앱을 엽니다](/docs/screens#window).
 
 ![FireCrab](/img/firecrab-icon.png)
 

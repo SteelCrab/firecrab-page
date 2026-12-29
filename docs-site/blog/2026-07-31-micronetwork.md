@@ -6,6 +6,7 @@ tags: [release, firecracker, guide, micronetwork]
 # 같은 날 글 정렬용 (표시는 UTC 날짜만 사용)
 date: 2026-07-31T18:00
 ---
+> 0.6.0부터 대시보드는 제공하지 않습니다. [Firecrab 앱을 엽니다](/docs/screens#window).
 
 Firecrab에 **MicroNetwork** 기능이 추가되었습니다. 이제 VM을 만들기 전에 필요한 가상 네트워크를 직접 생성하고, 각 VM을 원하는 네트워크에 연결할 수 있습니다.
 

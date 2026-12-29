@@ -6,6 +6,7 @@ tags: [release, firecracker, guide]
 # 같은 날 글 정렬용 (표시는 UTC 날짜만 사용)
 date: 2026-08-07T03:06
 ---
+> 0.6.0부터 대시보드는 제공하지 않습니다. [Firecrab 앱을 엽니다](/docs/screens#window).
 
 Firecrab에 **MicroBoot**가 추가되었습니다. 이제 설치된 템플릿이 하나도 없는 새 환경에서도 웹에서 Alpine, Ubuntu, Rocky 템플릿을 부트스트랩할 수 있습니다.
 

@@ -5,6 +5,7 @@ authors: [steelcrab]
 tags: [release, firecracker, guide]
 date: 2026-08-11T12:00
 ---
+> 0.6.0부터 대시보드는 제공하지 않습니다. [Firecrab 앱을 엽니다](/docs/screens#window).
 
 > Firecrab 0.5.3부터 이 글에 나온 이미지는 더 이상 배포하지 않습니다. `firecrab image import alpine:3.24`로 이미지를 가져옵니다. [이미지 가져오기](/docs/commands#image)
 

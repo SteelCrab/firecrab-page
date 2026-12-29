@@ -5,6 +5,7 @@ authors: [steelcrab]
 tags: [release, firecracker, guide]
 date: 2026-08-17T12:00
 ---
+> Firecrab 0.6.0 retired the dashboard. [Open the Firecrab app](/docs/screens#window).
 
 Firecrab can now pull an **OCI image** straight into a bootable MicroVM template. Point it at a familiar container reference like `nginx:1.27` and get a bootable M2Image without preparing a kernel or rootfs by hand.
 

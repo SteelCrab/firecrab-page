@@ -51,6 +51,32 @@ Choose a sandbox by its name or ID.
 `IMAGE` is a name from `firecrab image list`.
 `NETWORK` is a name or ID from `firecrab network list`.
 `vm create` and `vm run` also take `--cpu`, `--ram` (MiB) and `--disk-gb`.
+Memory ranges from 128 to 32768 MiB in steps of 128 MiB.
+For example, use `--ram 3072` for 3 GB.
+
+### Wait for startup \{#startup\}
+
+- For a sandbox that supports kernel updates, `firecrab vm start dev` waits up to 600 seconds for `running`. It reports a rollback to the previous kernel. Startup failure or a timeout returns exit code `1`.
+- `firecrab vm start dev --json` returns as soon as the service accepts the start request.
+- The default wait for `vm run` increased from 120 to 600 seconds. Set the wait in seconds with `--timeout`. Use `--no-wait` to return immediately after the request.
+
+A timeout leaves the start request in progress. Check the state with `firecrab vm list`.
+
+### Show usage \{#stats\}
+
+The app’s **Show usage** command reports [CPU, memory and disk use](./sandbox.mdx#usage).
+Omit names or IDs to see all sandboxes.
+The `HOST` row covers the whole host even if you select only a few sandboxes.
+
+```sh
+firecrab vm stats
+firecrab vm stats dev web --once
+firecrab vm stats dev --json
+```
+
+The terminal refreshes every three seconds. Press `Ctrl+C` to stop.
+Use `--once` for one table.
+Use `--json` for one JSON object containing `host` and `vms`.
 
 ### Edit a sandbox \{#vm-update\}
 
@@ -80,6 +106,33 @@ Memory is in MiB and disk size is in GiB. The disk can only grow.
 Use `--network` to add or edit a network. Use `--remove-network test` to detach it.
 Keep at least one [network](./sandbox.mdx#network) and at most four.
 
+## Kernels \{#kernel\}
+
+Run `firecrab vm show dev` to check the current and pending kernels.
+`kernel update` downloads the newest supported version and selects it for the next start.
+
+```sh
+firecrab kernel list
+firecrab kernel update dev
+firecrab kernel update dev --restart
+```
+
+- Add `--restart` to restart a running sandbox now. Save your work first. A stopped sandbox stays off.
+- You can list several names. Use `--all` in place of names to select every eligible sandbox.
+- Use `--version` followed by a version number to select a release. Older versions must already be installed.
+
+Automatic updates are on by default.
+Run `firecrab kernel auto` to check the setting for this service.
+Use `firecrab kernel auto off` to disable it and `firecrab kernel auto on` to enable it again.
+
+[After a rollback](./sandbox.mdx#kernel), use the first command below to read the failed boot log.
+The second shows the ordinary console log.
+
+```sh
+firecrab vm logs dev --refused-kernel
+firecrab vm logs dev
+```
+
 ## Terminal \{#terminal\}
 
 Open a terminal in a sandbox, or run one command there.
@@ -105,7 +158,7 @@ The networks that sandboxes use.
   `firecrab network delete NETWORK_ID`
 
 With only a name, Firecrab picks a free private address range (`/24`).
-To choose one, add `--subnet 172.31.20.0/24`.
+To choose one, add `--subnet CIDR`. Replace `CIDR` with a private range that does not overlap another network.
 
 ## Linux images \{#image\}
 
@@ -127,6 +180,20 @@ When **Download status** shows `succeeded`, you can create a sandbox with `alpin
 - **Delete an image**: Delete an installed image.\
   `firecrab image delete alpine-3.24`
 
+### Follow a download \{#import\}
+
+Add `--wait` to follow a new or running import until it finishes.
+Press `Ctrl+C` to stop waiting. The download continues.
+With `--wait --json`, each change prints one line of JSON.
+
+```sh
+firecrab image import alpine:3.24 --wait
+firecrab image import --list
+```
+
+Use `--list` to see active and recently failed imports.
+Omit the image reference and `--wait` when listing imports.
+
 ## Volumes \{#volume\}
 
 Data disks to attach to sandboxes.
@@ -144,17 +211,15 @@ Data disks to attach to sandboxes.
 - **Delete a volume**: Delete a volume and its data.\
   `firecrab volume delete data`
 
-## Pools and schedules \{#pool-schedule\}
+## Schedules \{#schedule\}
 
-A pool keeps sandboxes ready to be lent.
 A schedule turns sandboxes on and off at set times.
+Choose **List schedules** to see schedules and their next run times.
 
-- **List pools**: Show all pools and how many sandboxes they have.\
-  `firecrab pool list`
-- **List schedules**: Show all schedules and when they run next.\
-  `firecrab schedule list`
-
-The other commands for pools and schedules are in **Find a command** in the app, or in `--help`.
+```sh
+firecrab schedule list
+firecrab schedule --help
+```
 
 ## Hosts \{#host\}
 
@@ -200,6 +265,12 @@ On macOS and Windows the service runs in a management VM.
   `firecrab service repair`
 - **Remove the service**: Remove the service. With `--purge` the data is deleted too.\
   `firecrab service uninstall`
+
+On macOS and Windows, open **Manage** > **Service** and choose **Change** beside the sizes.
+Choose a size or enter CPU, memory and disk values.
+Choose **Save only** to apply the changes at the next service restart.
+Choose **Save and restart** to apply them now. All running sandboxes turn off.
+On Windows, shared resource settings affect all WSL distributions.
 
 ### Linux \{#service-linux\}
 

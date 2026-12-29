@@ -6,6 +6,7 @@ tags: [release, firecracker, guide, micronetwork]
 # Same-day sort key (display uses UTC date only)
 date: 2026-07-31T18:00
 ---
+> Firecrab 0.6.0 retired the dashboard. [Open the Firecrab app](/docs/screens#window).
 
 FireCrab now includes **MicroNetwork**. You can create a virtual network before creating a VM and
 connect each VM to the network you choose.

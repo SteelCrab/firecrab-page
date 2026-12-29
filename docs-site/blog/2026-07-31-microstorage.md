@@ -6,6 +6,7 @@ tags: [release, firecracker, guide, storage, microstorage]
 # 같은 날 글 정렬용 (표시는 UTC 날짜만 사용)
 date: 2026-07-31T04:00
 ---
+> 0.6.0부터 대시보드는 제공하지 않습니다. [Firecrab 앱을 엽니다](/docs/screens#window).
 
 Firecrab에 **MicroStorage** 기능이 추가되었습니다. 이제 VM 디스크를 저장할 호스트의 물리 디스크 또는 마운트 경로를 직접 등록하고, VM별로 저장 위치를 선택할 수 있습니다.
 

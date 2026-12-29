@@ -5,6 +5,7 @@ authors: [steelcrab]
 tags: [release, firecracker, guide]
 date: 2026-08-08T12:00
 ---
+> Firecrab 0.6.0 retired the dashboard. [Open the Firecrab app](/docs/screens#window).
 
 FireCrab now includes **Metrics Agent**. It runs inside each M2 (microVM) guest, samples CPU and
 memory usage on a short interval, and surfaces those numbers in the dashboard list and detail views.

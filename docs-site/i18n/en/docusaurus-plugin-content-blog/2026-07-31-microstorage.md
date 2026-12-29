@@ -6,6 +6,7 @@ tags: [release, firecracker, guide, storage, microstorage]
 # Same-day sort key (display uses UTC date only)
 date: 2026-07-31T04:00
 ---
+> Firecrab 0.6.0 retired the dashboard. [Open the Firecrab app](/docs/screens#window).
 
 FireCrab now includes **MicroStorage**. You can register a physical disk or mounted path on the host
 and choose where each VM is stored.

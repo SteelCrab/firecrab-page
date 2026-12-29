@@ -62,9 +62,11 @@ sudo apt install ./filename.deb
 sudo dnf install ./filename.rpm
 ```
 
-You can also install only the `firecrab` command and the service.
-This is not a preview.
-Run it as your normal user, without `sudo`.
+For a server without a screen, install the Linux host bundle.
+It needs systemd and `/dev/kvm`.
+The preview label applies to the desktop app. The Linux command and service are available for regular use.
+The bundle also includes `firecrab-ui` for the terminal and browser.
+Run the installer as your normal user, without `sudo`.
 The installer asks for privileges when it needs them.
 
 ```sh
@@ -84,6 +86,13 @@ Windows can block a build that has not been checked.
 First check the file.
 Then choose **More info** > **Run anyway**.
 
+## Open Firecrab \{#open\}
+
+Open the app or run `firecrab-ui` in a terminal.
+Run `firecrab-ui --web` for a browser.
+Firecrab 0.6.0 retired the dashboard on port 5523. The service API is still available.
+See [Three screens](./screens.mdx#ssh) for server access and steps after upgrading from 0.5.3.
+
 ## Setup \{#setup\}
 
 1. Open Firecrab.
@@ -100,10 +109,11 @@ Closing the app stops setup. Start again to continue.
 
 1. In the sidebar, choose **+** (**New sandbox**) beside **Sandboxes**.
 2. Pick a Linux. If it is not in the list, choose **Find more**.
-3. Check the name and the size. The app sets the name, CPU, memory and disk for you. You can change them.
+3. Check the name and [size](./sandbox.mdx#edit). Use **Options** to enter CPU, memory and disk values.
 4. Choose **Create and start**.
 
-A Linux is downloaded once, the first time you pick it. This can take a few minutes.
+Firecrab downloads a Linux distribution the first time you choose it. This can take a few minutes.
+The app shows download progress and speed.
 
 ## Finding images \{#images\}
 
@@ -117,25 +127,33 @@ With four letters or more, one wrong letter is fine.
 | A container image | **＋** beside **Containers**, then **Find an image** |
 | A container image to keep in a sandbox | The **Images** tab of the sandbox |
 
-**Manage** > **Linux images** in the sidebar lists the systems that sandboxes can be created from.
+Open **Manage** > **Sandbox images** in the sidebar to manage images for new sandboxes.
 
-Firecrab no longer offers the default image packages as of 0.5.3.
-Run `firecrab image import` to [import an image](./commands.mdx#image) for a new sandbox.
-`image inspect` only looks; it does not download.
+1. Choose **Add** and select a Linux version. You can also enter an image address such as `alpine:3.24` and press `Enter`.
+2. Downloads continue when you close the app. Reopen the page to see progress or choose **Try again** after a failure.
+3. On the image row, choose **…** > **Create a sandbox…**.
+
+Choose **Clean up unused images** to review the list and the space you can free. Then choose **Delete**.
+Images in use cannot be deleted.
+
+Firecrab stopped publishing default image packages in 0.5.3.
+On the command line, [import an image and wait for installation](./commands.mdx#import).
 
 ```sh
-firecrab image list
 firecrab image inspect alpine:3.24
-firecrab image import alpine:3.24
-firecrab image import-status alpine-3.24
+firecrab image import alpine:3.24 --wait
+firecrab image list
 ```
 
 ## Your first terminal \{#terminal\}
 
 1. Select your sandbox.
-2. Choose **Open terminal**. The [Terminal tab](./screens.mdx#terminal-tabs) opens in the app.
+2. Choose **Open a terminal**. The [Terminal tab](./screens.mdx#terminal-tabs) opens in the app.
 3. Run `uname -a`. You see the Linux of the sandbox.
 4. Type `exit` to leave the shell. The sandbox stays on.
+
+The first terminal sets up a [regular account](./sandbox.mdx#account).
+Run `whoami` to check the account name.
 
 On macOS, `firecrab shell` opens a terminal too.
 The first time, it asks to create the Ubuntu sandbox `ubuntu`.
@@ -146,10 +164,10 @@ firecrab shell
 
 ## Turn off and delete \{#delete\}
 
-Turn off a sandbox that you do not use. Its files stay.
+Use the switch beside the sandbox name to turn it off. Your files stay.
 
-Open the sandbox’s **…** menu.
-Choose **Turn off and delete…** if it is running. If it is off, choose **Delete sandbox…**.
+To delete a sandbox, right-click its name or open its [**…** menu](./sandbox.mdx#menu).
+Choose **Turn off and delete…** if it is running. If it is off, choose **Delete…**.
 The sandbox and its disk are deleted. This cannot be undone.
 
 ```sh

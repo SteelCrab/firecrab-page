@@ -22,6 +22,13 @@ description: What does not work yet
 - The Windows app and the Linux window have not been tested on physical computers in this release.
 - Some Linux desktops need an extension to show a tray. When no icon appears, use the same actions in the window.
 
+## Management screens
+
+The app has no screens to edit an existing sandbox’s environment variables, manage security groups or register storage locations.
+Use the service API for these tasks.
+Firecrab 0.6.0 retired the dashboard on port 5523.
+Manage sandboxes in the [app window, terminal or browser](./screens.mdx).
+
 ## Linux apps
 
 - On a Linux computer, sign in to an X11 or Wayland desktop.

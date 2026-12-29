@@ -5,6 +5,7 @@ authors: [steelcrab]
 tags: [release, firecracker, guide]
 date: 2026-08-08T12:00
 ---
+> 0.6.0부터 대시보드는 제공하지 않습니다. [Firecrab 앱을 엽니다](/docs/screens#window).
 
 Firecrab에 **Metrics Agent**가 추가되었습니다. M2(microVM) 게스트 안에서 CPU · 메모리 사용량을 주기적으로 모아, 대시보드 목록과 상세에 그대로 보여 줍니다.
 

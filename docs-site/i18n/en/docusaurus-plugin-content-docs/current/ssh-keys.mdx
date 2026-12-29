@@ -1,41 +1,78 @@
 ---
 sidebar_label: SSH keys
 title: SSH keys
-description: Connect to a sandbox from this computer and to GitHub from a sandbox
+description: Import a key, choose the sandboxes it can open and connect a separate key to GitHub.
 ---
 
 # SSH keys
 
 Open **Manage** > **SSH keys** in the sidebar.
-Make a separate key for each direction. Share only the public key.
+Use **Sandbox access** to connect from this computer to a sandbox.
+Use **GitHub connection** to connect from a sandbox to GitHub.
+Use separate keys for the two connections.
 
-## Connect from this computer to a sandbox \{#sandbox\}
+## Import an existing key \{#sandbox\}
 
-You need OpenSSH’s `ssh` and `ssh-keygen` on this computer.
-Start the sandbox first.
+Install OpenSSH with `ssh` and `ssh-keygen` on this computer.
+Firecrab automatically lists `.pub` files in `~/.ssh`.
+If you see your key, [choose its sandboxes](#access).
 
-1. Turn on a key on this computer. If you need one, choose **＋** (**Create a new key**).
-2. Choose **Copy SSH command** beside the running sandbox’s name.
-3. Paste the command into a terminal on this computer and run it. For a sandbox named `dev`, use the following command.
+1. Choose **Add** > **Import key file…**.
+2. Select the private key file or its matching `.pub` file. In the browser or terminal interface, enter the path on the computer running Firecrab.
+3. Check the name and choose **Add**. The private key stays on this computer.
+
+For a key in an SSH agent or on a hardware token, choose **Add** > **Paste public key…**.
+Enter a name and one line of public key text.
+Importing a listed key again preserves its name and access settings.
+
+## Rename a key and choose its sandboxes \{#access\}
+
+New keys stay off until you turn them on.
+
+1. To rename a key, choose **…** > **Rename** beside it. Enter 1 to 60 characters in the row. Press `Enter` to save or `Esc` to cancel. The file name stays the same.
+2. Choose **…** > **Choose sandboxes…**. The default is **All sandboxes, including future ones**. To limit access, select one or more sandboxes and choose **Save**.
+3. Turn on the key. Choosing sandboxes alone leaves it off.
+4. Start the sandbox. Choose **Copy SSH command** beside its name.
+5. Paste the command into a terminal on this computer and run it. For a sandbox named `dev`, use the following command.
 
 ```sh
 ssh dev.firecrab
 ```
 
-Firecrab creates an Ed25519 key without a passphrase. The private key stays on this computer.
-Enabled keys work with all local sandboxes, including ones you create later.
-Turning off a key leaves open connections in place.
+Renaming a sandbox preserves your selection.
+Turning a key off leaves open connections intact.
+Choosing **…** > **Remove from list** keeps the original key files.
 
-## Connect from a sandbox to GitHub \{#github\}
+:::note[Updating from 0.5.3]
 
-The sandbox needs Git, `openssh-client` and network access to GitHub.
+Keys that were already on keep access to all sandboxes.
+The first SSH connection or key change saves the key list in a new format.
+Version 0.5.3 cannot read this list.
+If you plan to return to 0.5.3, back up `~/.firecrab/ssh` and `~/.ssh/config` before updating.
+Restore both from that backup before you go back.
 
-1. Choose **Create key** beside the running sandbox.
-2. Choose **Add to GitHub ↗**. Firecrab copies the public key and opens GitHub.
-3. Name the key on GitHub. Paste the public key into **Key** and save it.
-4. Return to Firecrab and choose **Check connection** from the sandbox’s **…** menu.
-5. In the sandbox, use an SSH address such as `git@github.com:owner/repo.git`.
+:::
 
-The GitHub private key stays in the sandbox. AI agents in that sandbox can also use it.
-Choose **…** > **Delete key** before copying the sandbox or making an image.
-Delete the registered key separately on GitHub.
+## Create a new key \{#create\}
+
+Choose **Add** > **Create a new key**.
+Enter a name and choose Ed25519 or RSA 4096.
+Leave the passphrase empty or enter it twice.
+Choose **Create**, then [choose the sandboxes and turn on the key](#access).
+
+## Connect a sandbox to GitHub \{#github\}
+
+Start the sandbox.
+It needs Git, `openssh-client` and network access to GitHub.
+
+1. Under **GitHub connection**, choose **Connect key** beside the sandbox.
+2. Choose **Create a new key** to make a dedicated key in the sandbox. To use an existing private key, choose **Import key file…**. Firecrab copies the private key into the sandbox after you confirm.
+3. Choose **Add to GitHub ↗**. Firecrab copies the public key and opens GitHub.
+4. On GitHub, choose an authentication key. Enter a name, paste the public key into **Key** and save.
+5. In Firecrab, choose **…** > **Check connection**. For a key with a passphrase, run `ssh -T git@github.com` in the sandbox terminal and enter the passphrase.
+
+Use an SSH repository address such as `git@github.com:owner/repo.git`.
+Programs and AI agents in the sandbox can use its private key.
+Before copying the sandbox or making an image, choose **…** > **Delete key**.
+For an imported key, this deletes only the sandbox copy.
+Remove the registered key separately on GitHub.

@@ -9,9 +9,22 @@ description: A light Linux for your own computer
 # Introducing Firecrab
 
 Firecrab is a light Linux for your own computer.
-You create and start sandboxes in the app.
+Create and start sandboxes in the Firecrab app.
 A sandbox is a small Linux computer, apart from this computer.
 Each sandbox has its own kernel, disk and network.
+
+## What changed in 0.6.0 \{#changes\}
+
+Firecrab retired the dashboard on port 5523. The service API is still available.
+Use the [app window, terminal (`firecrab-ui`) or browser (`firecrab-ui --web`)](./screens.mdx) to see the same sandboxes.
+
+- Change a sandbox’s name, icon and size from its [menu](./sandbox.mdx#menu).
+- Check [CPU, memory and disk use](./sandbox.mdx#usage) at a glance.
+- Manage [sandbox images](./start.mdx#images) and update [kernels](./sandbox.mdx#kernel).
+- Import [SSH keys](./ssh-keys.mdx) and choose which sandboxes each key can open.
+
+Sandbox pools are gone. Their sandboxes remain as ordinary sandboxes.
+[Delete](./sandbox.mdx#delete) only those you no longer need.
 
 ## What you can do
 
@@ -19,7 +32,6 @@ Each sandbox has its own kernel, disk and network.
 - Open [Linux apps](./linux-apps.mdx) of a sandbox as windows on your screen.
 - Start [containers](./containers.mdx) from Docker Hub images.
 - Give [work in a sandbox](./ai.mdx) to Codex or Claude.
-- See the same sandboxes in a [window, a terminal or a browser](./screens.mdx).
 - Do the work of the app with the [`firecrab` command](./commands.mdx) too.
 
 ## Computers
@@ -51,6 +63,6 @@ There are no folders that this computer and a sandbox share yet.
 
 - [Get started](./start.mdx): from the install to your first terminal
 - [Commands](./commands.mdx): the `firecrab` commands you use most
-- Tutorial: [Build a three-tier architecture](./three-tier-architecture.mdx). It uses the web dashboard of a Linux server.
+- [Build a three-tier architecture](./three-tier-architecture.mdx) on a Linux server
 - Repository: [SteelCrab/firecrab](https://github.com/SteelCrab/firecrab)
 - This documentation site: [SteelCrab/firecrab-page](https://github.com/SteelCrab/firecrab-page)

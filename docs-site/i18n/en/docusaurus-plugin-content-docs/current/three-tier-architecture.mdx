@@ -3,250 +3,144 @@ slug: /tutorials/three-tier-architecture
 sidebar_position: 2
 sidebar_label: Three-tier architecture
 title: Build a three-tier architecture
-description: Build a three-tier Nginx, Python API, and PostgreSQL service from the FireCrab dashboard
+description: Connect Nginx, a Python API and PostgreSQL in three sandboxes on a Linux host.
 ---
 
 # Build a three-tier architecture
 
-This tutorial creates three Ubuntu MicroVMs from the FireCrab dashboard and connects them as a working
-**Nginx → Python API → PostgreSQL** service. At the end, you will open the web page through port `8080`
-on the host and verify that a request crosses all three tiers.
+Record a visit each time you click a button in a browser.
+The request goes through Nginx and a Python API to PostgreSQL.
+Each program runs in a separate Ubuntu sandbox.
 
-:::warning[Tutorial configuration]
-
-This guide uses a fixed database account and password so that the example can be copied and run as written.
-Before exposing it to the internet or adapting it for production, add proper secret management, TLS, backups,
-and authentication.
-
-:::
-
-## What you will build
-
-![Three-tier architecture with Nginx, Backend, and DB inside FireCrab MicroInfra](/img/firecrab-architecture-3tier.svg)
-
-In this diagram, **MicroInfra** describes the boundary of the host running FireCrab; it is not a resource that
-you create in the product. The dashboard resources used here are M2Image, MicroNetwork, Shell, and MicroVM.
-
-| Path | Protocol | Exposure |
+| From | To | What happens |
 | --- | --- | --- |
-| Host `:8080` → Nginx `:80` | HTTP/TCP | Exposed on the host by port forwarding |
-| Nginx → Backend `:8080` | HTTP/TCP | Internal to `three-tier` |
-| Backend → PostgreSQL `:5432` | PostgreSQL/TCP | Internal to `three-tier` |
+| Host port `8080` | `nginx` port `80` | Serve the web page. |
+| `/api/` on `nginx` | `backend` port `8080` | Forward the request to Python. |
+| `backend` | `db` port `5432` | Record a visit and read the count. |
 
-Do not add port forwards to the Backend or DB VMs. Because all three VMs use the same MicroNetwork, they can
-communicate directly through their persistent private IPv4 addresses.
+The three sandboxes communicate on the `three-tier` network.
+Publish only the Nginx port on the host.
+On Linux, other computers on the same network can reach this port.
+Use a test host with no public exposure.
 
-## Prerequisites
+## 1. Check the host \{#host\}
 
-- FireCrab is installed on a Linux host and its dashboard is available.
-- Initial internet access is available for the M2Image and Ubuntu packages.
-- TCP port `8080` is unused on the host.
-- `curl` is available on the host for the final checks.
+[Install Firecrab on a Linux host](./start.mdx#linux).
+The first setup needs internet access to download the image and packages.
+Install `curl` on the host and leave port `8080` free.
 
-Check the installation and host port first.
+Firecrab 0.6.0 retired the dashboard on port 5523. The service API is still available.
+Check the sandboxes in the [app window, terminal (`firecrab-ui`) or browser (`firecrab-ui --web`)](./screens.mdx).
+Run the following commands in a terminal on the Linux host.
 
 ```sh
-systemctl status firecrab-net-helper firecrab-api
+firecrab status
 curl -fsS http://127.0.0.1:5523/api/host
-ss -lnt | grep ':8080 ' || true
+firecrab image list
+firecrab network list
+firecrab vm list
 ```
 
-If the last command prints nothing, `8080/TCP` is normally available. If another process or FireCrab VM already
-uses it, choose a free host port and update the URLs later in the tutorial.
+Check that the service is running and the API responds.
+If `three-tier`, `db`, `backend` or `nginx` already exists, choose a new name.
+Use that name throughout the tutorial, including cleanup.
 
-The tutorial uses these values:
+## 2. Create three sandboxes \{#sandboxes\}
 
-| Item | Value |
-| --- | --- |
-| M2Image | `ubuntu-26.04` |
-| MicroNetwork name | `three-tier` |
-| Subnet CIDR | `10.77.0.0/24` |
-| DB account / database | `firecrab_app` / `firecrab_demo` |
-| Demo password | `firecrab_demo_password` |
-| External entry point | Host `8080/TCP` |
-
-If `10.77.0.0/24` overlaps a host, VPN, or container route, use another non-overlapping private `/24` network.
-When changing the CIDR, use the same value for `PG_HBA_RULE` in the DB Shell.
-
-## 1. Install the Ubuntu M2Image
-
-1. Open **Images** in the dashboard navigation.
-2. Find `ubuntu-26.04` under **MicroRegistry** and click **Download**.
-3. When its state changes to **Package ready**, click **Install**.
-4. Confirm that its state is **Installed**.
-
-Download and installation are separate steps. A downloaded package does not appear in the MicroVM creation form
-until it has also been installed.
-
-## 2. Create the MicroNetwork
-
-1. Open **Networks** in the navigation.
-2. Enter these values.
-
-| Field | Value |
-| --- | --- |
-| Name | `three-tier` |
-| Subnet CIDR | `10.77.0.0/24` |
-| Internet | **Enabled (NAT)** |
-
-3. Create the MicroNetwork and confirm that its internet state is **Enabled**.
-
-NAT is needed while each Shell installs Ubuntu packages on first boot. After provisioning, you can block outbound
-internet for the Backend and DB as described in [Block outbound internet](#optional-block-outbound-internet).
-
-## 3. Build the DB tier
-
-### 3-1. Create the `10-db-init` Shell
-
-Open **Shells** in the navigation and create a Shell with these values.
-
-| Field | Value |
-| --- | --- |
-| Name | `10-db-init` |
-| Description | `PostgreSQL for the three-tier tutorial` |
-| Content | Script below |
+[Import the Ubuntu image](./commands.mdx#import) on the host.
+Skip the first command if `ubuntu-24.04` is already installed.
+Firecrab chooses the network address range.
 
 ```sh
-#!/bin/sh
-set -eu
+firecrab image import ubuntu:24.04 --wait
+firecrab network create three-tier
+firecrab vm run --name db --template ubuntu-24.04 \
+  --network three-tier --ram 1024 --disk-gb 8
+firecrab vm run --name backend --template ubuntu-24.04 \
+  --network three-tier --ram 1024 --disk-gb 8
+firecrab vm run --name nginx --template ubuntu-24.04 \
+  --network three-tier --ram 1024 --disk-gb 8 -p 8080:80
+firecrab vm list
+```
 
-NETWORK_CIDR="10.77.0.0/24"
-DB_NAME="firecrab_demo"
-DB_USER="firecrab_app"
-DB_PASSWORD="firecrab_demo_password"
-export DEBIAN_FRONTEND=noninteractive
+In the `IPV4` column of `firecrab vm list`, note the addresses of `db` and `backend`.
+Replace `<DB_IP>` and `<BACKEND_IP>` below with those addresses.
+Remove the angle brackets too.
 
-if ! dpkg-query -W -f='${Status}' postgresql 2>/dev/null | grep -q 'ok installed'; then
-  apt-get update
-  apt-get install -y postgresql
+A sandbox can reach `running` while it is still installing packages on first boot.
+When it is ready, select the sandbox in the app window or browser and choose **Open a terminal**.
+On a server, you can also enable an [SSH key](./ssh-keys.mdx#access) and connect with a command such as `ssh db.firecrab`.
+Use the [regular account](./sandbox.mdx#account) in each sandbox.
+
+## 3. Set up PostgreSQL in db \{#database\}
+
+Run these commands in the `db` terminal.
+
+```sh
+sudo apt-get update
+sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y postgresql
+pg_lsclusters
+```
+
+Look for a row named `main` in `pg_lsclusters`.
+The commands below read the PostgreSQL version from this row.
+Set `<BACKEND_IP>` to the address of `backend` to allow it to connect to the database.
+
+```sh
+BACKEND_IP="<BACKEND_IP>"
+PG_VERSION=$(pg_lsclusters -h | awk '$2 == "main" {print $1; exit}')
+sudo pg_conftool "$PG_VERSION" main set listen_addresses '*'
+printf 'host firecrab_demo firecrab_app %s/32 scram-sha-256\n' "$BACKEND_IP" |
+  sudo tee -a "/etc/postgresql/$PG_VERSION/main/pg_hba.conf"
+if sudo pg_ctlcluster --skip-systemctl-redirect "$PG_VERSION" main status; then
+  sudo pg_ctlcluster --skip-systemctl-redirect "$PG_VERSION" main stop
 fi
+sudo pg_ctlcluster --skip-systemctl-redirect "$PG_VERSION" main start
+pg_isready
+```
 
-PG_VERSION=$(find /etc/postgresql -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort -V | tail -n 1)
-PG_CONF="/etc/postgresql/$PG_VERSION/main/postgresql.conf"
-PG_HBA="/etc/postgresql/$PG_VERSION/main/pg_hba.conf"
+When you see `accepting connections`, create the demo account and database.
+Enter a new password twice. Use the same password in the next step.
+Run the next two blocks only once.
 
-if grep -Eq '^[#[:space:]]*listen_addresses[[:space:]]*=' "$PG_CONF"; then
-  sed -i "s/^[#[:space:]]*listen_addresses[[:space:]]*=.*/listen_addresses = '*'/" "$PG_CONF"
-else
-  printf "\nlisten_addresses = '*'\n" >>"$PG_CONF"
-fi
+```sh
+sudo -u postgres createuser --pwprompt firecrab_app
+```
 
-PG_HBA_RULE="host $DB_NAME $DB_USER $NETWORK_CIDR scram-sha-256"
-grep -Fqx "$PG_HBA_RULE" "$PG_HBA" || printf '%s\n' "$PG_HBA_RULE" >>"$PG_HBA"
-
-systemctl enable --now postgresql
-
-runuser -u postgres -- psql --set=ON_ERROR_STOP=1 \
-  --set=db_user="$DB_USER" --set=db_password="$DB_PASSWORD" <<'SQL'
-SELECT format('CREATE ROLE %I LOGIN PASSWORD %L', :'db_user', :'db_password')
-WHERE NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = :'db_user') \gexec
-SELECT format('ALTER ROLE %I WITH LOGIN PASSWORD %L', :'db_user', :'db_password') \gexec
-SQL
-
-if ! runuser -u postgres -- psql -tAc \
-  "SELECT 1 FROM pg_database WHERE datname = '$DB_NAME'" | grep -q 1; then
-  runuser -u postgres -- createdb --owner="$DB_USER" "$DB_NAME"
-fi
-
-runuser -u postgres -- psql --set=ON_ERROR_STOP=1 --dbname="$DB_NAME" \
-  --set=db_user="$DB_USER" <<'SQL'
-CREATE TABLE IF NOT EXISTS visits (
+```sh
+sudo -u postgres createdb --owner=firecrab_app firecrab_demo
+sudo -u postgres psql -d firecrab_demo -v ON_ERROR_STOP=1 <<'SQL'
+SET ROLE firecrab_app;
+CREATE TABLE visits (
   id BIGSERIAL PRIMARY KEY,
   visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
-SELECT format('GRANT SELECT, INSERT ON TABLE visits TO %I', :'db_user') \gexec
-SELECT format('GRANT USAGE, SELECT ON SEQUENCE visits_id_seq TO %I', :'db_user') \gexec
 SQL
-
-systemctl restart postgresql
-systemctl is-active --quiet postgresql
-ss -lnt | grep ':5432 '
 ```
 
-The script installs the package only when needed and checks for the role, database, table, and access rule before
-applying them. Restarting the VM and running the Shell again therefore does not create duplicate resources.
+## 4. Start the Python API in backend \{#api\}
 
-### 3-2. Create the DB MicroVM
-
-Create a VM under **MicroVM** with these values.
-
-| Field | Value |
-| --- | --- |
-| Name | `db` |
-| Image | `ubuntu-26.04` |
-| CPU | `1` |
-| RAM | `1024 MiB` |
-| Disk | `4 GiB` |
-| Storage location | `default` |
-| MicroNetwork | `three-tier` |
-| Egress | `Internet access` |
-| Shell | `10-db-init` |
-| Port forwarding | None |
-
-Open the new `db` VM's detail view and record its **IP**. Replace `<DB_IP>` with this address in the next section.
-The IP is allocated when the VM is created and persists across stop and start.
-
-Start the DB VM and wait for these markers in its detail log or terminal.
-
-```text
-FIRECRAB_SHELL_OK 00.sh
-FIRECRAB_SHELL_DONE ok
-```
-
-A VM can reach `running` while its Shell is still installing packages, so wait for the completion marker.
-
-## 4. Build the Backend tier
-
-### 4-1. Create the `20-api-init` Shell
-
-Replace `<DB_IP>` near the start of this script with the actual DB IP recorded in the previous step, then create
-the Shell.
-
-| Field | Value |
-| --- | --- |
-| Name | `20-api-init` |
-| Description | `Python API connected to PostgreSQL` |
-| Content | Script below |
+Run this in the `backend` terminal.
+Replace `<DB_IP>` with the address of `db`.
+Enter the password from the previous step when prompted.
 
 ```sh
-#!/bin/sh
-set -eu
-
-DB_HOST="<DB_IP>"
-DB_PORT="5432"
-DB_NAME="firecrab_demo"
-DB_USER="firecrab_app"
-DB_PASSWORD="firecrab_demo_password"
-export DEBIAN_FRONTEND=noninteractive
-
-if ! python3 -c 'import psycopg2' >/dev/null 2>&1; then
-  apt-get update
-  apt-get install -y python3 python3-psycopg2
-fi
-
-if ! id -u three-tier-api >/dev/null 2>&1; then
-  useradd --system --home /nonexistent --shell /usr/sbin/nologin three-tier-api
-fi
-
-install -d -m 0755 /opt/three-tier-api
-
-cat >/opt/three-tier-api/app.py <<'PY'
+sudo apt-get update
+sudo apt-get install -y python3 python3-psycopg2
+cat > app.py <<'PYTHON'
 import json
-import os
+from getpass import getpass
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import psycopg2
 
-
-def open_database():
-    return psycopg2.connect(
-        host=os.environ["DB_HOST"],
-        port=os.environ.get("DB_PORT", "5432"),
-        dbname=os.environ["DB_NAME"],
-        user=os.environ["DB_USER"],
-        password=os.environ["DB_PASSWORD"],
-        connect_timeout=3,
-    )
+database_config = dict(
+    host="<DB_IP>",
+    dbname="firecrab_demo",
+    user="firecrab_app",
+    password=getpass("Database password: "),
+    connect_timeout=3,
+)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -261,7 +155,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             if self.path == "/health":
-                connection = open_database()
+                connection = psycopg2.connect(**database_config)
                 try:
                     with connection.cursor() as cursor:
                         cursor.execute("SELECT current_database()")
@@ -272,7 +166,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
 
             if self.path == "/visits":
-                connection = open_database()
+                connection = psycopg2.connect(**database_config)
                 try:
                     with connection.cursor() as cursor:
                         cursor.execute("INSERT INTO visits DEFAULT VALUES RETURNING id")
@@ -286,163 +180,55 @@ class Handler(BaseHTTPRequestHandler):
                 return
 
             self.send_json(404, {"status": "not_found"})
-        except Exception as error:
-            self.send_json(503, {"status": "error", "detail": str(error)})
+        except psycopg2.Error:
+            self.send_json(503, {"status": "error", "detail": "Database unavailable"})
 
     def log_message(self, message_format, *args):
         print("api:", message_format % args, flush=True)
 
 
 ThreadingHTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
-PY
-
-cat >/etc/three-tier-api.env <<EOF
-DB_HOST=$DB_HOST
-DB_PORT=$DB_PORT
-DB_NAME=$DB_NAME
-DB_USER=$DB_USER
-DB_PASSWORD=$DB_PASSWORD
-EOF
-chmod 0600 /etc/three-tier-api.env
-
-cat >/etc/systemd/system/three-tier-api.service <<'UNIT'
-[Unit]
-Description=FireCrab three-tier tutorial API
-After=network-online.target
-Wants=network-online.target
-
-[Service]
-Type=simple
-User=three-tier-api
-EnvironmentFile=/etc/three-tier-api.env
-ExecStart=/usr/bin/python3 /opt/three-tier-api/app.py
-Restart=on-failure
-RestartSec=2
-NoNewPrivileges=true
-PrivateTmp=true
-
-[Install]
-WantedBy=multi-user.target
-UNIT
-
-systemctl daemon-reload
-systemctl enable --now three-tier-api
-systemctl restart three-tier-api
-
-attempt=0
-until /usr/bin/python3 -c \
-  'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8080/health", timeout=2).read()'; do
-  attempt=$((attempt + 1))
-  if [ "$attempt" -ge 15 ]; then
-    journalctl -u three-tier-api --no-pager -n 30
-    exit 1
-  fi
-  sleep 2
-done
+PYTHON
+python3 app.py
 ```
 
-The API cannot connect if `<DB_IP>` is left unchanged. This Shell waits until `/health` completes a real
-PostgreSQL query, so an incorrect address is reported as a Shell failure.
+Keep this terminal open until you finish.
+To start the API again, run `python3 app.py` from the same folder.
 
-### 4-2. Create the Backend MicroVM
+## 5. Serve the page from nginx \{#web\}
 
-| Field | Value |
-| --- | --- |
-| Name | `backend` |
-| Image | `ubuntu-26.04` |
-| CPU | `1` |
-| RAM | `512 MiB` |
-| Disk | `4 GiB` |
-| Storage location | `default` |
-| MicroNetwork | `three-tier` |
-| Egress | `Internet access` |
-| Shell | `20-api-init` |
-| Port forwarding | None |
-
-After creating it, record the Backend **IP** from the detail view. Use it for `<BACKEND_IP>` in the next step.
-
-Wait for `FIRECRAB_SHELL_DONE ok` on the DB, then start the Backend and wait for its completion marker.
-
-## 5. Build the Web tier
-
-The Web tier registers the Nginx configuration and static page as separate Shells. Both are attached to the same
-`nginx` VM.
-
-### 5-1. Create the `30-nginx-init` Shell
-
-Replace `<BACKEND_IP>` with the address from the Backend detail view.
-
-| Field | Value |
-| --- | --- |
-| Name | `30-nginx-init` |
-| Description | `Nginx reverse proxy for the Python API` |
-| Content | Script below |
+Run this in the `nginx` terminal.
+Replace `<BACKEND_IP>` with the address of `backend`.
+Nginx forwards requests starting with `/api/` to the Python API.
 
 ```sh
-#!/bin/sh
-set -eu
-
-BACKEND_IP="<BACKEND_IP>"
-export DEBIAN_FRONTEND=noninteractive
-
-if ! command -v nginx >/dev/null 2>&1; then
-  apt-get update
-  apt-get install -y nginx
-fi
-
-install -d -m 0755 /var/www/three-tier
-
-cat >/etc/nginx/sites-available/three-tier <<EOF
+sudo apt-get update
+sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y nginx
+sudo tee /etc/nginx/sites-available/default >/dev/null <<'NGINX'
 server {
     listen 80 default_server;
     server_name _;
-
-    root /var/www/three-tier;
+    root /var/www/html;
     index index.html;
 
     location /api/ {
-        proxy_pass http://$BACKEND_IP:8080/;
-        proxy_http_version 1.1;
-        proxy_set_header Host \$host;
-        proxy_set_header X-Real-IP \$remote_addr;
-        proxy_set_header X-Forwarded-For \$proxy_add_x_forwarded_for;
-    }
-
-    location / {
-        try_files \$uri \$uri/ /index.html;
+        proxy_pass http://<BACKEND_IP>:8080/;
     }
 }
-EOF
-
-rm -f /etc/nginx/sites-enabled/default
-ln -sfn /etc/nginx/sites-available/three-tier /etc/nginx/sites-enabled/three-tier
-nginx -t
-systemctl enable nginx
-systemctl restart nginx
-systemctl is-active --quiet nginx
+NGINX
+sudo nginx -t
 ```
 
-### 5-2. Create the `40-web-content` Shell
-
-| Field | Value |
-| --- | --- |
-| Name | `40-web-content` |
-| Description | `Static page for the three-tier tutorial` |
-| Content | Script below |
+When the configuration check passes, save the page in the same terminal and start or reload Nginx.
 
 ```sh
-#!/bin/sh
-set -eu
-
-install -d -m 0755 /var/www/three-tier
-
-cat >/var/www/three-tier/index.html <<'HTML'
+sudo tee /var/www/html/index.html >/dev/null <<'HTML'
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FireCrab three-tier demo</title>
+  <title>Firecrab three-tier demo</title>
   <style>
     :root { color-scheme: light; font-family: system-ui, sans-serif; }
     body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #fff7ed; color: #431407; }
@@ -455,7 +241,7 @@ cat >/var/www/three-tier/index.html <<'HTML'
 </head>
 <body>
   <main>
-    <p>FireCrab tutorial</p>
+    <p>Firecrab tutorial</p>
     <h1>Nginx → Python API → PostgreSQL</h1>
     <p id="health">Checking all three tiers…</p>
     <p id="status"></p>
@@ -499,42 +285,16 @@ cat >/var/www/three-tier/index.html <<'HTML'
 </body>
 </html>
 HTML
-
-chmod 0644 /var/www/three-tier/index.html
+if [ -s /run/nginx.pid ]; then
+  sudo nginx -s reload
+else
+  sudo nginx
+fi
 ```
 
-### 5-3. Create the Nginx MicroVM
+## 6. Check all three tiers \{#verify\}
 
-| Field | Value |
-| --- | --- |
-| Name | `nginx` |
-| Image | `ubuntu-26.04` |
-| CPU | `1` |
-| RAM | `512 MiB` |
-| Disk | `4 GiB` |
-| Storage location | `default` |
-| MicroNetwork | `three-tier` |
-| Egress | `Internet access` |
-| Shell | `30-nginx-init`, `40-web-content` |
-| VM Guest Port | `80` |
-| Host Port | `8080` |
-| Protocol | `TCP` |
-
-Click **Add Port Forward Rule** and enter `VM Guest Port 80 → Host Port 8080/TCP`. The form displays the guest
-port first, but requests flow from host port `8080` to guest port `80`.
-
-After the Backend completion marker appears, start the Nginx VM and wait for both Shell success markers and the
-final completion marker.
-
-```text
-FIRECRAB_SHELL_OK 00.sh
-FIRECRAB_SHELL_OK 01.sh
-FIRECRAB_SHELL_DONE ok
-```
-
-## 6. Verify the complete path
-
-Run these commands on the FireCrab host.
+Return to the terminal on the Linux host.
 
 ```sh
 curl -fsS http://127.0.0.1:8080/api/health
@@ -542,83 +302,60 @@ curl -fsS http://127.0.0.1:8080/api/visits
 curl -I http://127.0.0.1:8080/
 ```
 
-The first two commands should return JSON similar to this:
+The first request checks the database connection.
+The second records a visit.
+The first run should give results like these.
 
 ```json
 {"status": "ok", "tier": "api", "database": "firecrab_demo"}
 {"status": "ok", "visitId": 1, "totalVisits": 1}
 ```
 
-Open `http://127.0.0.1:8080/` in a browser and click **Record a database visit**. When connecting from another
-computer, replace `127.0.0.1` with the FireCrab host IP and allow `8080/TCP` through the host firewall.
+The last request shows the HTTP status of the web page.
+Open `http://127.0.0.1:8080/` in a browser on the host.
+Choose **Record a database visit** and check that the total increases with each click.
 
-This verifies the complete request path:
+## Turn off internet access (optional) \{#optional-block-outbound-internet\}
 
-1. Port forwarding sends host `8080` traffic to Nginx port `80`.
-2. Nginx proxies `/api/` to port `8080` at the Backend private IP.
-3. The Python API writes to PostgreSQL port `5432` at the DB private IP and returns the result.
+After installing packages, you can turn off internet access for `db` and `backend`.
+First press `Ctrl+C` in the API terminal.
+Run these commands on the host.
 
-## Optional: block outbound internet
+```sh
+firecrab vm update db --network three-tier,internet=off --restart
+firecrab vm update backend --network three-tier,internet=off --restart
+```
 
-After initial package installation, the Backend and DB can continue communicating inside the MicroNetwork without
-internet access.
+Restarting a sandbox stops its programs.
+Run `pg_lsclusters` in `db` to find the version.
+Replace `VERSION` in `sudo pg_ctlcluster --skip-systemctl-redirect VERSION main start` with that version and run it.
+Run `python3 app.py` again in `backend`.
+[Repeat the checks](#verify) to confirm that the three sandboxes can still communicate.
 
-For each VM:
+## Troubleshooting \{#troubleshooting\}
 
-1. Stop the Backend or DB.
-2. Click **Edit** in its detail view.
-3. Change **Egress** to `Isolated (gateway only)` and save.
-4. Start the DB and wait for completion, then start the Backend.
+- If the image is missing, run `firecrab image import --list` on the host to see active and failed imports.
+- If a sandbox fails to start, run `firecrab vm logs db --tail 50`. Replace `db` with the sandbox name.
+- For `502 Bad Gateway`, check that the API terminal is still open. Compare the address in the Nginx configuration with the address of `backend`.
+- For `503`, run `pg_isready` in `db`. Check the `backend` address in the access rule and the `db` address in `app.py`. If the password was wrong, restart the API and enter the correct password.
 
-The tutorial Shells skip `apt-get` when the required packages are already installed, so they still work on an
-isolated restart. This tutorial leaves Nginx egress unchanged and focuses the isolation step on the internal tiers.
+## Cleanup \{#cleanup\}
 
-## Troubleshooting
+Press `Ctrl+C` in the API terminal.
+Deleting the sandboxes removes the demo data.
+On the host, check the sandbox names before running these commands.
 
-### `ubuntu-26.04` is missing from the VM creation form
+```sh
+firecrab vm stop nginx
+firecrab vm delete nginx
+firecrab vm stop backend
+firecrab vm delete backend
+firecrab vm stop db
+firecrab vm delete db
+firecrab network list
+```
 
-Check whether you downloaded the image without installing it. Its MicroRegistry state must be **Installed**.
-
-### A Shell fails
-
-Inspect the lines immediately before `FIRECRAB_SHELL_FAILED` in the VM detail log or terminal. On first boot,
-confirm that both the MicroNetwork and VM allow internet access. Do not treat `running` as Shell completion; wait
-for `FIRECRAB_SHELL_DONE ok`.
-
-### Nginx returns `502 Bad Gateway`
-
-- Confirm that `BACKEND_IP` in `30-nginx-init` matches the Backend detail view.
-- Confirm that all three VMs use the `three-tier` MicroNetwork.
-- Check the Backend logs for a running `three-tier-api` service and a successful Shell.
-- Confirm that the Backend was not started before the DB Shell finished.
-
-### `/api/health` returns `503`
-
-Compare `DB_HOST` in `20-api-init` with the DB detail view. If you changed the subnet, confirm that
-`NETWORK_CIDR` in `10-db-init` uses the same CIDR.
-
-### Host port `8080/TCP` is already in use
-
-Only one VM can own a host-port and protocol combination. Remove the existing process or VM rule, or choose a free
-host port such as `8081` and update the verification URLs.
-
-### A new Shell revision is not applied to an existing VM
-
-A VM pins the latest Shell revision at the time it is attached. Publishing a new revision does not move an existing
-VM to that revision automatically.
-
-1. Stop the VM.
-2. Click **Edit** in its detail view.
-3. Clear and reselect the Shell so that the latest revision is pinned, then save.
-4. Restart the VM and check the completion marker.
-
-## Cleanup
-
-Remove the tutorial resources in reverse dependency order.
-
-1. Stop and delete `nginx`, `backend`, and `db`, in that order.
-2. Delete the `10-db-init`, `20-api-init`, `30-nginx-init`, and `40-web-content` Shells.
-3. Delete the `three-tier` MicroNetwork.
-4. Delete the `ubuntu-26.04` M2Image only if no other VM uses it.
-
-A MicroNetwork that still has member VMs and a Shell that is still pinned to a VM cannot be deleted.
+Find the ID of `three-tier`.
+Replace `NETWORK_ID` in `firecrab network delete NETWORK_ID` with that ID and run the command.
+Keep any image that another sandbox uses or that was present before the tutorial.
+If you imported the image only for this tutorial, remove it with `firecrab image delete ubuntu-24.04`.

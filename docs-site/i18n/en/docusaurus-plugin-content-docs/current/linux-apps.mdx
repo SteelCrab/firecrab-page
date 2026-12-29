@@ -29,8 +29,11 @@ If none is open, Firecrab opens one.
 To run the Linux terminal program itself, go to **Manage** > **Linux apps**.
 Choose **Open in a Linux window** from the app’s **…** menu.
 
-Apps normally use the same account as `firecrab shell`.
-They run as root if Firecrab cannot create the account or the app needs root access.
+On every Linux distribution, apps share the [regular account used by the terminal](./sandbox.mdx#account).
+If you open an app first, Firecrab shows when it is creating the account.
+If setup fails, the app opens as root and Firecrab explains why.
+It tries again the next time you open an app or terminal.
+Apps that require administrator access still open as root.
 Files and settings saved as root in earlier versions stay in `/root`.
 
 ## Launchers \{#launchers\}
@@ -50,7 +53,7 @@ A launcher opens a separate Linux window even for a terminal program.
 1. Go to **Manage** > **Linux apps** and choose a sandbox.
 2. Choose **Add**. Type a name such as `gimp` or `inkscape` in **Find a program**.
 3. Choose **Install**.
-4. Check the download size and package changes before you install.
+4. Check the download size and package changes before you install. The app shows download progress and speed.
 
 ## Update and remove \{#update\}
 

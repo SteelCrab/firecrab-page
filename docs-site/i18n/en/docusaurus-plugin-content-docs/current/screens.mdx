@@ -7,8 +7,10 @@ description: See the same sandboxes in a window, a terminal or a browser
 
 # Three screens
 
-See the same sandboxes in a window, a terminal or a browser.
-All three show the same sandboxes.
+Use the Firecrab app window, a terminal (`firecrab-ui`) or a browser (`firecrab-ui --web`) to see the same sandboxes.
+Firecrab 0.6.0 retired the dashboard on port 5523.
+The service API still uses that port.
+Choose **Menu** > **Open in a browser** for the browser interface.
 
 ## Window \{#window\}
 
@@ -19,12 +21,14 @@ Without a tray, closing the window exits the app. It asks first if work is unfin
 
 ## Open a terminal in the app \{#terminal-tabs\}
 
-1. Choose **Open terminal** in a running sandbox. The **Terminal** tab opens.
+1. Choose **Open a terminal** in a running sandbox. The **Terminal** tab opens.
 2. Choose **＋** to add a terminal. You can open up to eight per sandbox.
 3. Select a terminal by name to switch to it. Choose **×** beside its name to close it.
 
 **Open terminal inside** on a container opens a terminal in the same tab.
 The browser and the app window share the same terminals.
+If you switch sandboxes while a browser terminal opens, look for it in the original sandbox.
+If closing fails, the tab reappears when the terminal is still open.
 Turning off the sandbox or quitting Firecrab ends its open terminals.
 
 For a separate window, choose **Open in the terminal app** at the right of the tab.
@@ -64,21 +68,27 @@ firecrab-ui --web
 
 - Use **＋** and **×** to open and close sandbox terminals. Tab shortcuts stay with the browser.
 - If you started the browser from a terminal, keep that terminal open.
-- Press `Ctrl+C` in the terminal to stop the browser service.
+- Press `Ctrl+C` in the terminal to stop the browser service. If work is unfinished, it asks first. Press `Ctrl+C` again to quit, or `Enter` to keep it running.
 - `--web --no-open` prints the address and opens no browser.
 - `--web --port 7070` uses the port you choose.
 - This page opens on this computer only.
 
 ## A server over SSH \{#ssh\}
 
-On a server that you reach over SSH, use the terminal screen.
-`firecrab-ui` comes with the Linux app package (preview).
-A server set up with `install.sh` has only the command and the service, so it does not have `firecrab-ui`.
-First install the Linux app package on that server. See [Install on Linux](./start.mdx#linux).
-Then run `firecrab-ui` in the SSH session.
+The [Linux host installer](./start.mdx#linux) includes `firecrab-ui`.
+Connect over SSH and run `firecrab-ui` to open the terminal interface.
+If the command is missing after an update from 0.5.3, run `firecrab status`.
+Run the `firecrab service install` command it shows.
+Keep `PREFIX` if shown.
 
-- The browser view opens only on that server.
-- The windows of Linux apps open only on the computer that runs Firecrab, not in the SSH session.
+To use a browser on your computer, forward the port over SSH.
+
+1. In the SSH session on the server, run `firecrab-ui --web --no-open --port 7777`.
+2. In another terminal on your computer, run `ssh -L 7777:127.0.0.1:7777 server`. Replace `server` with the SSH name for the same account and server.
+3. Keep both terminals open. Open the address printed in the first terminal in the browser on your computer.
+
+Use the same port at both ends. Keep the printed address private.
+Linux app windows open only on the computer running Firecrab.
 
 ## Language \{#language\}
 

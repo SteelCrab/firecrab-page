@@ -6,6 +6,7 @@ tags: [release, firecracker, guide]
 # Same-day sort key (display uses UTC date only)
 date: 2026-08-07T03:06
 ---
+> Firecrab 0.6.0 retired the dashboard. [Open the Firecrab app](/docs/screens#window).
 
 FireCrab now includes **MicroBoot**. Even a fresh installation with no templates can bootstrap
 Alpine, Ubuntu, and Rocky templates from the web interface.

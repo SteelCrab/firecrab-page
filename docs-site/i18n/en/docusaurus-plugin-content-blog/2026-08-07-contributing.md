@@ -8,6 +8,7 @@ image: /img/firecrab-icon.png
 # Same-day sort key (display uses UTC date only)
 date: 2026-08-07T09:11
 ---
+> Firecrab 0.6.0 retired the dashboard. [Open the Firecrab app](/docs/screens#window).
 
 ![FireCrab](/img/firecrab-icon.png)
 
